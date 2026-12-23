@@ -16,6 +16,11 @@ interface Props {
   siteAnahtari?: string;
   /** Turnstile kutusunun dili. */
   dil?: string;
+  /**
+   * Yedek yol: robot denetimi açılamazsa (`uyari`) ya da betik kapalıysa (`metinler.jsGerekli`) formun başında
+   * e-posta bağlantılı uyarı çıkar ve "Gönder" gizlenir. Betikli hâlde bağlantı yazılanlarla dolu e-posta açar.
+   */
+  yedek?: { eposta: string; uyari: string; konu?: string };
   metinler: {
     dugme: string;
     gonderiliyor: string;
@@ -27,10 +32,16 @@ interface Props {
   };
 }
 
-const { uc, kimlik, gizli = {}, durumlar, siteAnahtari, dil, metinler } = Astro.props;
+const { uc, kimlik, gizli = {}, durumlar, siteAnahtari, dil, metinler, yedek } = Astro.props;
+const yedekAcik = siteAnahtari !== undefined && yedek !== undefined;
+/** Cümledeki adres bağlantı olur; cümlede yoksa sonuna eklenir. */
+const bol = (cumle: string): [once: string, sonra: string] => {
+  const i = yedek ? cumle.indexOf(yedek.eposta) : -1;
+  return i < 0 ? [`${cumle} `, ""] : [cumle.slice(0, i), cumle.slice(i + (yedek?.eposta.length ?? 0))];
+};
 ---
 
-<div class="as-formkabugu">
+<div class="as-formkabugu" data-yedek={yedekAcik ? "" : undefined}>
   <div role="status" data-durumlar>
     {
       durumlar.map(([ileti, cumle, iyi]) => (
@@ -40,6 +51,28 @@ const { uc, kimlik, gizli = {}, durumlar, siteAnahtari, dil, metinler } = Astro.
       ))
     }
   </div>
+  {metinler.jsGerekli && (
+    <noscript>
+      <p class="as-not as-not--uyari">
+        {yedek ? (
+          <Fragment>
+            {bol(metinler.jsGerekli)[0]}
+            <a href={`mailto:${yedek.eposta}`}>{yedek.eposta}</a>
+            {bol(metinler.jsGerekli)[1]}
+          </Fragment>
+        ) : (
+          metinler.jsGerekli
+        )}
+      </p>
+    </noscript>
+  )}
+  {yedekAcik && (
+    <p class="as-not as-not--uyari" data-yedek-uyari data-robot-yok data-eposta={yedek.eposta} data-konu={yedek.konu} tabindex="-1" hidden>
+      {bol(yedek.uyari)[0]}
+      <a href={`mailto:${yedek.eposta}`}>{yedek.eposta}</a>
+      {bol(yedek.uyari)[1]}
+    </p>
+  )}
   <form method="post" action={uc} accept-charset="utf-8" class="as-yigin" data-gonderiliyor={metinler.gonderiliyor}>
     {Object.entries(gizli).map(([ad, deger]) => <input type="hidden" name={ad} value={deger} />)}
     <slot />
@@ -48,7 +81,6 @@ const { uc, kimlik, gizli = {}, durumlar, siteAnahtari, dil, metinler } = Astro.
       <input id={`${kimlik}-web`} name="website" type="text" tabindex="-1" autocomplete="off" />
     </div>
     {siteAnahtari && <div class="cf-turnstile" data-sitekey={siteAnahtari} data-language={dil} />}
-    {metinler.jsGerekli && <noscript><p class="as-not as-not--uyari">{metinler.jsGerekli}</p></noscript>}
     {metinler.bilgi && <p>{metinler.bilgi}</p>}
     <p><button type="submit" class="as-dugme as-dugme--birincil as-dugme--buyuk">{metinler.dugme}</button></p>
   </form>

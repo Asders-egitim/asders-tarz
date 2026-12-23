@@ -24,7 +24,8 @@ export interface IletisimYolu {
 }
 
 export function epostaAdresi(ayar: IletisimAyari, alanAdi: string): string {
-  return ayar.eposta === "" ? "" : `${ayar.eposta}@${alanAdi}`;
+  const yerel = ayar.eposta.trim();
+  return yerel === "" ? "" : `${yerel}@${alanAdi}`;
 }
 
 const rakamlar = (v: string): string => v.replace(/\D/g, "");
@@ -40,7 +41,7 @@ export function iletisimYollari(
   etiket: IletisimEtiketleri,
 ): IletisimYolu[] {
   const satir = (tur: IletisimYolu["tur"], deger: string, href: string): IletisimYolu[] =>
-    deger === "" ? [] : [{ tur, etiket: etiket[tur], deger, href }];
+    deger.trim() === "" ? [] : [{ tur, etiket: etiket[tur], deger, href }];
   const adres = epostaAdresi(ayar, alanAdi);
   return [
     ...satir("eposta", adres, `mailto:${adres}`),
