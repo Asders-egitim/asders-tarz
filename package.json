@@ -34,6 +34,7 @@
     "node": ">=22.18"
   },
   "devDependencies": {
-    "@astrojs/compiler": "^4.0.0"
+    "@astrojs/compiler": "^4.0.0",
+    "playwright-core": "^1.65.1"
   }
 }

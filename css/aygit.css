@@ -6,7 +6,7 @@
    </figure>
 
    İçerik küçültülmez: doğal boyunda durur, çerçeve ona sarılır. Gövdeye `overflow: hidden` verilmez (yapışkan
-   satırlar ve odak halkaları bozulur). Süs parçaları (ayak, hoparlör, iğne, bant) `aria-hidden` taşır. */
+   satırlar ve odak halkaları bozulur). Süs parçaları (ayak, hoparlör, bant) `aria-hidden` taşır. */
 
 .as-aygit {
   --aygit-cerceve: var(--as-cerceve);
@@ -215,7 +215,7 @@
   padding: var(--as-bosluk-4);
 }
 
-/* Panoya tutturma: iki iğne ya da iki bant. */
+/* Panoya tutturma: iki bant. 320 px'te ve baskıda yoktur. */
 .as-aygit__tutturma {
   position: absolute;
   top: 0;
@@ -239,16 +239,6 @@
   right: 1.25rem;
 }
 
-.as-aygit__tutturma--igne::before,
-.as-aygit__tutturma--igne::after {
-  top: 0.625rem;
-  width: 0.875rem;
-  height: 0.875rem;
-  border-radius: var(--as-kose-tam);
-  background: var(--as-kenar);
-  box-shadow: var(--as-kot-2);
-}
-
 .as-aygit__tutturma--bant::before,
 .as-aygit__tutturma--bant::after {
   top: -0.625rem;
@@ -264,13 +254,6 @@
 
 .as-aygit__tutturma--bant::after {
   transform: rotate(4deg);
-}
-
-/* İğne yazının üstüne binmesin. 320 px'te ve baskıda tutturma yoktur. */
-@media screen and (min-width: 20.01rem) {
-  .as-aygit--kagit > .as-aygit__govde > .as-aygit__tutturma--igne ~ .as-aygit__ic {
-    padding-top: 2rem;
-  }
 }
 
 /* Koyu görünümde kâğıt yumuşak beyazdır: üstündeki görselin beyazı da kâğıdın tonunu alır (çıktı gibi), yazısı ve
@@ -446,8 +429,6 @@
     border-top: 3px solid CanvasText;
   }
 
-  .as-aygit__tutturma--igne::before,
-  .as-aygit__tutturma--igne::after,
   .as-aygit__tutturma--bant::before,
   .as-aygit__tutturma--bant::after {
     border: 2px solid CanvasText;

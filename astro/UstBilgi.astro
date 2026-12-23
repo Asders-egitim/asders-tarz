@@ -89,7 +89,7 @@ for (const satir of [genel, urun]) {
 {
   genel ? (
     <header>
-      <div class="as-ustbilgi as-ustbilgi--genel">
+      <div class:list={["as-ustbilgi", "as-ustbilgi--genel", { "as-ustbilgi--ustte": urun }]}>
         <div class="as-sayfa as-ustbilgi__ic">
           <a class="as-ad as-ad--ust" href={genel.adHref} aria-label={genel.adEtiketi}>
             <slot name="simge" />

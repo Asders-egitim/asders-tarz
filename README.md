@@ -5,9 +5,9 @@ ASDers’in ortak tarz paketi. Tasarım dilinin adı "Masa ve Kâğıt". Siteler
 İçinde:
 
 - `css/`: belirteçler (açık ve koyu), temel, parçalar, aygıt çerçeveleri ve ürün vurguları
-- `astro/`: üst ve alt bilgi, form parçaları, iletişim listesi, görsel büyütme (betiği `buyut-istemci.ts`), aygıt çerçevesi, "Açık renk / Koyu renk" düğmesi
+- `astro/`: üst ve alt bilgi, form parçaları, iletişim listesi, görsel büyütme (betiği `buyut-istemci.ts`), aygıt çerçevesi, "Açık renk / Koyu renk" düğmesi, "Bağlantıyı kendinize gönderin"
 - `form/`: form kuralları, iletişim yolları, Turnstile anahtarı kuralı ve form istemci betiği (TypeScript)
-- `js/`: tema düğmesinin betiği (`tema.js`) ve boyamadan önce çalışan küçük betik (`tema-erken.js`)
+- `js/`: tema düğmesinin betiği (`tema.js`), boyamadan önce çalışan küçük betik (`tema-erken.js`) ve bağlantı gönderme betiği (`gonder.js`)
 - `metin/`: Türkçe yazım düzeni (`yazimDuzelt`, isteğe bağlı)
 - `yazi/`: IBM Plex yazı yüzleri ve Türkçe alt kümeleri (lisansı yanında)
 - `kimlik.json`: uygulamanın 36 kimlik rengi
@@ -15,7 +15,7 @@ ASDers’in ortak tarz paketi. Tasarım dilinin adı "Masa ve Kâğıt". Siteler
 - `docs/`: [tasarım dili](docs/TASARIM-DILI.md) ve [uygulama geçiş planı](docs/UYGULAMA-GECIS.md)
 - `ornek/`: canlı örnek sayfalar. `index.html` bir ürün sayfasıdır (ASDers Çizelge vurgusu, iki satırlı üst bilgi), `asders.html` ASDers sayfasıdır (tek satır). Dosyayı tarayıcıda açmak yeter.
 
-Derleme adımı ve çalışma bağımlılığı yoktur (testte yalnız `@astrojs/compiler`).
+Derleme adımı ve çalışma bağımlılığı yoktur (testte yalnız `@astrojs/compiler` ve `playwright-core`).
 
 ## Kurulum
 
@@ -37,13 +37,14 @@ import "@asders/tarz/css/hepsi.css";
 import "@asders/tarz/css/urun/cizelge.css";
 import UstBilgi from "@asders/tarz/astro/UstBilgi.astro";
 import AltBilgi from "@asders/tarz/astro/AltBilgi.astro";
+import BaglantiGonder from "@asders/tarz/astro/BaglantiGonder.astro";
 
 /* Genel satır her sayfada aynıdır; ürün satırı yalnız ürün sayfalarında verilir. */
 const genel = {
   ad: "ASDers",
   adHref: "/tr/",
   menu: [
-    { ad: "Ders programı", href: "/tr/cizelge/" },
+    { ad: "Ürünler", href: "/tr/#urunler" },
     { ad: "Biz kimiz", href: "/tr/#biz" },
     { ad: "İletişim", href: "/tr/iletisim/" },
   ],
@@ -63,7 +64,7 @@ const urun = {
 
 <a class="as-atla" href="#icerik">İçeriğe atla</a>
 <UstBilgi genel={genel} urun={urun} suAn={Astro.url.pathname}>
-  <BaglantiGonder slot="eylem-dokunmatik" />
+  <BaglantiGonder slot="eylem-dokunmatik" adres={adres} kisaAdres="asders.net/tr/cizelge" baslik="ASDers Çizelge" birincil />
 </UstBilgi>
 
 <main id="icerik"><slot /></main>
@@ -86,9 +87,9 @@ ASDers sayfasında `urun` verilmez ve üst bilgi tek satır olur. Koyu görünü
 | `simge`, `ust-sag` yuvaları | Genel satırdadır (adın önü ve satırın sonu). |
 
 - Satır başına **en çok dört** bağlantı; beşincide derleme kırılır.
-- Menü gizlenmez, yazı 18 px’in altına inmez. Ada sığmayan menü alt satıra geçer, kendi satırına da sığmazsa yatay kayar. 320 px’ten dar ekranda (büyük yakınlaştırma) alt alta dizilir.
-- Yükseklik (örnek sayfanın üç ve dört ögesiyle ölçüldü): 320 ve 360 px’te 179 px, 390 px’te 135 px, 44rem’den geniş ekranda 127 px; tek satır 390’da 45, 320’de 89 px.
-- 384-703 px arasında genel satır tek satırdır. Dört uzun öge verilirse 390 px’te dördüncüsü kaydırmanın arkasında kalır: genel satıra kısa üç öge verin.
+- Menü gizlenmez, kesilmez, kaymaz; yazı 18 px’in altına inmez. Ada sığmayan menü alt satıra geçer, kendi satırına da sığmazsa ögeleri de sarar (metin aralığı artırılınca da).
+- Yükseklik ("Ürünler / Biz kimiz / İletişim" ve dört ürün bağlantısıyla ölçüldü): iki satır 1366 ve 820’de 111 px, 390 ve 360’ta 119, 320’de 163; tek satır 1366’da 63, 820’de 61, 390 ve 360’ta 45, 320’de 89. Ölçüler [tasarım dili, "Üst bilgi: iki satır"](docs/TASARIM-DILI.md) bölümünde.
+- Ürün eylemi telefonda gizlidir; fareli ekranda 448 px ve üstünde (büyük yakınlaştırma) görünür ve sığmazsa alt satıra iner. Dar tabletteki dokunmatik yuvası "Bağlantıyı kendinize gönderin" ile 744 px’in altında kendi satırına geçer.
 - Paket `<html>` üstünde sınıf (`.js` gibi) istemez; betiksiz hâl `@media (scripting: none)` ve `<noscript>` ile çözülür, satır içi betik ve stil yoktur.
 
 `ad` + `menu` ile yapılan 0.2.2 çağrıları (`adEtiketi`, `menuSigdir`, `eylem`, `eylem-dokunmatik`, `ustMarka`) aynı çıktıyı verir.
@@ -111,7 +112,7 @@ import Aygit from "@asders/tarz/astro/Aygit.astro";
   </Aygit>
 </div>
 
-<Aygit tur="kagit" yatay tutturma="igne" ad="Panodaki kâğıt" adGorunur>
+<Aygit tur="kagit" yatay tutturma="bant" ad="Panodaki kâğıt" adGorunur>
   <img src={kagit.src} alt="Mezun Sayısal A’nın haftalık programı" width="560" height="396" />
 </Aygit>
 ```
@@ -122,7 +123,7 @@ import Aygit from "@asders/tarz/astro/Aygit.astro";
 | `ad` | Çerçevenin adı. Görünmez okunur; `adGorunur` verilirse altında yazar. |
 | `baslik` | Yalnız ekran: üst çubuktaki pencere adı. |
 | `kaydir` | Yalnız telefon, öntanım `true`: uzun içerik çerçevenin içinde kayar ve kaydırma kabı klavyeyle odaklanır (`role="region"`). `false`: telefon içerik kadar uzar, odak durağı olmaz. |
-| `tutturma`, `yatay` | Yalnız kâğıt: `"igne"` ya da `"bant"`; A4 yatay. |
+| `tutturma`, `yatay` | Yalnız kâğıt: `"bant"` (`"igne"` kaldırıldı, verilirse yok sayılır); A4 yatay. |
 | `class` | Sitenin kendi sınıfı. |
 
 Düz HTML ile (bileşenin çıktısı):
@@ -158,6 +159,34 @@ Düz HTML ile (bileşenin çıktısı):
 - 40rem’den dar ekranda ekran ince bir kenara iner, telefon çerçevesiz bir karta döner; 320 px’te çerçeve yoktur. 30rem’den alçak pencerede telefon içinde kaydırılmaz.
 - `.as-sahne` bir ekran ile bir telefonu 1320 px ve üstünde yan yana, altında alt alta dizer. `.as-sayfa`’nın **içine** koymayın: kendi yan boşluğu vardır ve yan yanayken 1272 px’e genişler.
 
+## Bağlantıyı gönder (`BaglantiGonder.astro`)
+
+Telefonda ve tablette asıl iş, sayfanın adresini bilgisayara taşımaktır. Stil `css/parca.css` `.as-gonder`, betik `js/gonder.js` (CSP: dış dosya).
+
+```astro
+---
+import BaglantiGonder from "@asders/tarz/astro/BaglantiGonder.astro";
+---
+
+<BaglantiGonder
+  adres={new URL("/tr/cizelge/", Astro.site).href}
+  kisaAdres="asders.net/tr/cizelge"
+  baslik="ASDers Çizelge, haftalık ders programı"
+  birincil
+/>
+```
+
+| Özellik | Anlamı |
+|---|---|
+| `adres` | Gönderilen ve kopyalanan tam adres. Verilmezse `Astro.site` ile şu anki yoldan kurulur. |
+| `kisaAdres` | "ya da bilgisayarınızda … yazın" satırındaki şemasız adres. Verilmezse `adres`ten çıkar. |
+| `baslik` | Giden iletinin başı ve e-posta konusu. |
+| `metin` | Giden iletinin tamamı. Öntanım "{baslik}. Bunu bilgisayarda açın: {adres}". |
+| `birincil`, `class` | Dolu (vurgu) düğme; sitenin sınıfı. |
+| `sozler` | Görünen sözler (başka dil için). `dil` eski imzadan kalır ve kullanılmaz. |
+
+Basınca `navigator.share` varsa paylaşım penceresi açılır. Yoksa, ya da pencere kapatılırsa, aynı yerde "WhatsApp’la gönder", "E-postayla gönder", "Bağlantıyı kopyala" görünür ve odak ilkine gider (Esc kapatır). Kopyalanınca "Kopyalandı" duyurulur; pano yoksa adres seçili bir kutuda durur. Betik yoksa düğmenin yerinde "E-postayla gönder" bağlantısı ve kısa adres satırı kalır.
+
 ## Sürümleme
 
 - Değer düzeltmesi: yama (0.1.1)
@@ -170,7 +199,7 @@ Düz HTML ile (bileşenin çıktısı):
 npm test
 ```
 
-Node 22.18 ya da üstü ve `npm ci` gerekir. Test açık ve koyu karşıtlık oranlarını, renk ve vurgu kurallarını, CSS’te belirteçsiz renk kalmadığını, tema düğmesini ve betiklerini, Türkçe harf kapsamasını, form kurallarını (`alanHatasi`, `durumKimligi`, `iletisimYollari`), form ve büyütme betiklerini (sahte DOM ile), yazım düzenini, `exports` yollarını, Astro bileşenlerinin derlendiğini ve `UstBilgi` ile `FormKabugu` çıktısını (küçük bir çalışma zamanı taslağıyla çizerek) sınar. Görünüş ve gerçek tarayıcı davranışı burada sınanmaz; onu sitelerin uçtan uca testleri sınar.
+Node 22.18 ya da üstü ve `npm ci` gerekir. Yerleşim ölçüleri (`test/tarayici.test.mjs`) görünmez Chromium ya da kurulu Chrome ile koşar; tarayıcı yoksa yerelde atlanır (`npx playwright-core install chromium`), CI’de atlanmaz. Test açık ve koyu karşıtlık oranlarını, renk ve vurgu kurallarını, CSS’te belirteçsiz renk kalmadığını, tema düğmesini ve betiklerini, Türkçe harf kapsamasını, form kurallarını (`alanHatasi`, `durumKimligi`, `iletisimYollari`), form ve büyütme betiklerini (sahte DOM ile), yazım düzenini, `exports` yollarını, Astro bileşenlerinin derlendiğini ve `UstBilgi` ile `FormKabugu` çıktısını (küçük bir çalışma zamanı taslağıyla çizerek) sınar. Gerçek tarayıcıda yalnız üst bilginin yerleşimi ölçülür; geri kalan görünüşü sitelerin uçtan uca testleri sınar.
 
 ## Türkçe yazı yüzü alt kümeleri
 
@@ -205,7 +234,7 @@ Node 22.18 ya da üstü ve `npm ci` gerekir. Test açık ve koyu karşıtlık or
 
 ## 0.3.0’dan 0.4.0’a
 
-**Koyu görünüm.** Site açık renkle başlar ve makinenin `prefers-color-scheme` tercihini izlemez; ziyaretçi "Koyu renk"e basar, seçim `localStorage` içinde `asders-tema` anahtarında kalır. Etiketi `#v0.4.0` yapmak tek başına hiçbir şeyin görünüşünü değiştirmez (düğme eklenene kadar koyu görünüm açılmaz). İlkeler: [tasarım dili, bölüm 11](docs/TASARIM-DILI.md).
+**Koyu görünüm.** Site açık renkle başlar ve makinenin `prefers-color-scheme` tercihini izlemez; ziyaretçi "Koyu renk"e basar, seçim `localStorage` içinde `asders-tema` anahtarında kalır. Etiketi `#v0.4.0` yapmak koyu görünümü tek başına açmaz (düğme eklenmeli); üst bilgi, menü ve kâğıt iğnesindeki değişiklikler ise hemen görünür (aşağıda). İlkeler: [tasarım dili, bölüm 11](docs/TASARIM-DILI.md).
 
 **Sitede yapılacaklar:**
 
@@ -251,13 +280,28 @@ import TemaDugmesi from "@asders/tarz/astro/TemaDugmesi.astro";
 
 5. Koyu hâli her sayfada gözle gezin; uçtan uca testte en az: makine koyu isterken site açık açılır, "Koyu renk" seçimi yeniden yüklemede korunur, konsolda CSP uyarısı yoktur.
 
+**Üst bilgi, gönderme ve kâğıt (yine 0.4.0):**
+
+- Ürün sayfasında genel satır alçaldı: ad 18 px, satır 44 px, bağlantılar düz ağırlık, geçerli olan alttan çizili; "Açık renk / Koyu renk" bu satırda çerçevesiz. Ürün adı aynı boyda kaldı. Tek satırlı kullanım değişmedi. `UstBilgi` genel satıra `as-ustbilgi--ustte` sınıfını kendi ekler.
+- Menü artık kaymaz, sarar. Ürün eylemi büyük yakınlaştırmada görünür.
+- "Bağlantıyı gönder" pakete geldi (`BaglantiGonder.astro`, yukarıda).
+- Kâğıt çerçevesinde `tutturma="igne"` kaldırıldı.
+
+Sitede ayrıca yapılacaklar:
+
+- `components/cizelge/BaglantiGonder.astro` silinir, paketinki kullanılır; bütün çağrılara (üst bilgi, `TarayicidaAc`, İndir) `adres` (`kok` değerinden), `kisaAdres` ve `baslik` verilir. `dil` kalabilir. `eylem.baglantiyiGonder` ve `paylas.*` sözleri silinir.
+- Sitenin stilinde `.gonder` seçicisi `.as-gonder` olur; `> a` yerine `> .as-dugme`.
+- `a[data-paylas]`, "Bağlantıyı gönder" adı ve eski kopyalama cümlesini arayan testler güncellenir (yeni işaretler `[data-gonder]`, `[data-gonder-dugme]`, `[data-gonder-yedek]`; sızıntı testindeki `data-paylas` yerine `data-gonder`).
+- Üst bilginin yüksekliğine ya da menünün kaymasına bağlı testler yeni ölçülerle güncellenir; 448 px’ten geniş fareli ekranda ürün eylemini gizli bekleyen test de.
+- `tutturma="igne"` kullanımları silinir.
+
 **Davranışı değişenler** (kod istemez):
 - Koyu değerler yenilendi (lacivert-kömür aile; saf siyah ve beyaz kalktı). `data-tema="koyu"`yu kendisi yazan sayfa yeni renkleri görür.
 - Koyu görünüm yalnız ekranda geçerlidir (`@media screen`): yazdırma açık renktir.
 - Kâğıt çerçevesinin içi koyuda da açık kalır. Kendi stilinizde o kutunun içine `:root[data-tema="koyu"]` kuralı yazmayın.
 - Ürün dosyaları (`css/urun/*.css`) ikinci bir seçici ve `@media screen` sarmalı taşır. Dosyayı ham okuyup `:root`’u ürün sınıfıyla değiştiren kod (`urunler.css`) aynen çalışır.
 
-**Yeni adlar:** `--as-kutu-cizgi`, `--as-karartma`, `--as-karartma-zemin`, `--as-cerceve`, `--as-cerceve-cizgi`; `.as-tema`, `.as-altbilgi__tema`, `.as-gorsel--yumusat`; `AltBilgi` `tema` yuvası; `./js/*`.
+**Yeni adlar:** `.as-gonder` (ve `__dugme`, `__secenekler`, `__durum`, `__kutu`, `__adres`), `.as-ustbilgi--ustte`, `--as-kutu-cizgi`, `--as-karartma`, `--as-karartma-zemin`, `--as-cerceve`, `--as-cerceve-cizgi`; `.as-tema`, `.as-altbilgi__tema`, `.as-gorsel--yumusat`; `AltBilgi` `tema` yuvası; `./js/*`.
 
 ## 0.5.0 için
 

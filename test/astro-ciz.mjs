@@ -15,8 +15,9 @@ export async function bilesen(kaynak, ad) {
   await writeFile(dosya, code.replace(/(from |import )(["'])(\.\.?\/[^"']+)\2/g, (_, once, __, yol) => `${once}"${new URL(yol, kok).href}"`));
   const { default: ciz } = await import(pathToFileURL(dosya).href);
   await rm(dizin, { recursive: true, force: true });
-  return (ozellikler = {}, yuvalar = {}) => {
-    const sonuc = { createAstro: (props, slots) => ({ props, slots: { has: (y) => y in slots } }) };
+  return (ozellikler = {}, yuvalar = {}, astro = {}) => {
+    // `astro`: bileşenin okuduğu öbür `Astro` alanları (ör. `site`, `url`).
+    const sonuc = { createAstro: (props, slots) => ({ props, slots: { has: (y) => y in slots }, ...astro }) };
     // Boşluk farkı sayılmaz: etiketlerin ve sözlerin sırası karşılaştırılır.
     return yaz(ciz(sonuc, ozellikler, yuvalar))
       .replace(/\s+/g, ' ')

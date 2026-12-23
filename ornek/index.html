@@ -48,12 +48,12 @@
     <a class="as-atla" href="#icerik">İçeriğe atla</a>
     <header>
       <!-- UstBilgi `genel` + `urun` çağrısının çıktısı: genel satır her sayfada aynı, altında ürün satırı. -->
-      <div class="as-ustbilgi as-ustbilgi--genel">
+      <div class="as-ustbilgi as-ustbilgi--genel as-ustbilgi--ustte">
         <div class="as-sayfa as-ustbilgi__ic">
           <a class="as-ad as-ad--ust" href="asders.html">ASDers</a>
           <nav aria-label="Site">
             <ul class="as-menu">
-              <li><a href="index.html" aria-current="true">Ders programı</a></li>
+              <li><a href="index.html" aria-current="true">Ürünler</a></li>
               <li><a href="asders.html#biz">Biz kimiz</a></li>
               <li><a href="#form">İletişim</a></li>
             </ul>
@@ -73,7 +73,8 @@
               <li><a href="#internet">Yardım</a></li>
             </ul>
           </nav>
-          <div class="as-ustbilgi__dokunmatik"><button type="button" class="as-dugme as-dugme--birincil">Bağlantıyı gönder</button></div>
+          <!-- BaglantiGonder.astro çıktısı (eylem-dokunmatik yuvası). -->
+          <div class="as-ustbilgi__dokunmatik"><div class="as-gonder" data-gonder data-adres="https://asders.net/tr/cizelge/" data-metin="ASDers Çizelge. Bunu bilgisayarda açın: https://asders.net/tr/cizelge/"><button type="button" class="as-dugme as-dugme--buyuk as-dugme--birincil as-gonder__dugme" data-gonder-dugme hidden>Bağlantıyı kendinize gönderin</button><a class="as-dugme as-dugme--buyuk as-dugme--birincil" href="mailto:?subject=ASDers%20%C3%87izelge&amp;body=ASDers%20%C3%87izelge.%20Bunu%20bilgisayarda%20a%C3%A7%C4%B1n%3A%20https%3A%2F%2Fasders.net%2Ftr%2Fcizelge%2F" data-gonder-yedek>E-postayla gönder</a><div class="as-gonder__secenekler" role="group" aria-label="Gönderme yolu" data-gonder-secenekler hidden><a class="as-dugme" href="https://wa.me/?text=ASDers%20%C3%87izelge.%20Bunu%20bilgisayarda%20a%C3%A7%C4%B1n%3A%20https%3A%2F%2Fasders.net%2Ftr%2Fcizelge%2F" target="_blank" rel="noopener noreferrer">WhatsApp’la gönder</a><a class="as-dugme" href="mailto:?subject=ASDers%20%C3%87izelge&amp;body=ASDers%20%C3%87izelge.%20Bunu%20bilgisayarda%20a%C3%A7%C4%B1n%3A%20https%3A%2F%2Fasders.net%2Ftr%2Fcizelge%2F">E-postayla gönder</a><button type="button" class="as-dugme" data-gonder-kopyala>Bağlantıyı kopyala</button></div><p class="as-gonder__durum" role="status" data-kopyalandi="Kopyalandı" data-elle="Adresi seçip kopyalayın."></p><input class="as-girdi as-gonder__kutu" type="text" value="https://asders.net/tr/cizelge/" aria-label="Bağlantı adresi" data-gonder-kutu readonly hidden><p class="as-gonder__adres">ya da bilgisayarınızda <strong>asders.net/tr/cizelge</strong> yazın</p></div></div>
           <a class="as-dugme as-dugme--birincil as-ustbilgi__eylem" href="#duzlemler">Tarayıcıda aç</a>
         </div>
       </div>
@@ -131,7 +132,6 @@
         <div class="as-sayfa as-izgara as-izgara--2 kagitlar">
           <figure class="as-aygit as-aygit--kagit">
             <div class="as-aygit__govde">
-              <span class="as-aygit__tutturma as-aygit__tutturma--igne" aria-hidden="true"></span>
               <div class="as-aygit__ic">
                 <div class="as-yigin">
                   <h3>Mezun Sayısal A</h3>
@@ -139,7 +139,7 @@
                 </div>
               </div>
             </div>
-            <figcaption class="as-aygit__ad">Panodaki kâğıt (iğneli)</figcaption>
+            <figcaption class="as-aygit__ad">Panodaki kâğıt</figcaption>
           </figure>
           <figure class="as-aygit as-aygit--kagit as-aygit--yatay">
             <div class="as-aygit__govde">
@@ -178,6 +178,14 @@
         <div class="as-sayfa as-yigin">
           <h2>Burası araç zemini</h2>
           <p class="as-soluk">Burada <a href="#renkler">bağlantı</a> bir ton koyu yazılır (7:1).</p>
+        </div>
+      </section>
+
+      <section class="as-bolum" id="gonder">
+        <div class="as-sayfa as-yigin">
+          <h2>Bağlantıyı gönder</h2>
+          <!-- BaglantiGonder.astro çıktısı (betik: js/gonder.js). Betik yoksa düğmenin yerinde e-posta bağlantısı durur. -->
+          <div style="max-width: 28rem"><div class="as-gonder" data-gonder data-adres="https://asders.net/tr/cizelge/" data-metin="ASDers Çizelge. Bunu bilgisayarda açın: https://asders.net/tr/cizelge/"><button type="button" class="as-dugme as-dugme--buyuk as-gonder__dugme" data-gonder-dugme hidden>Bağlantıyı kendinize gönderin</button><a class="as-dugme as-dugme--buyuk" href="mailto:?subject=ASDers%20%C3%87izelge&amp;body=ASDers%20%C3%87izelge.%20Bunu%20bilgisayarda%20a%C3%A7%C4%B1n%3A%20https%3A%2F%2Fasders.net%2Ftr%2Fcizelge%2F" data-gonder-yedek>E-postayla gönder</a><div class="as-gonder__secenekler" role="group" aria-label="Gönderme yolu" data-gonder-secenekler hidden><a class="as-dugme" href="https://wa.me/?text=ASDers%20%C3%87izelge.%20Bunu%20bilgisayarda%20a%C3%A7%C4%B1n%3A%20https%3A%2F%2Fasders.net%2Ftr%2Fcizelge%2F" target="_blank" rel="noopener noreferrer">WhatsApp’la gönder</a><a class="as-dugme" href="mailto:?subject=ASDers%20%C3%87izelge&amp;body=ASDers%20%C3%87izelge.%20Bunu%20bilgisayarda%20a%C3%A7%C4%B1n%3A%20https%3A%2F%2Fasders.net%2Ftr%2Fcizelge%2F">E-postayla gönder</a><button type="button" class="as-dugme" data-gonder-kopyala>Bağlantıyı kopyala</button></div><p class="as-gonder__durum" role="status" data-kopyalandi="Kopyalandı" data-elle="Adresi seçip kopyalayın."></p><input class="as-girdi as-gonder__kutu" type="text" value="https://asders.net/tr/cizelge/" aria-label="Bağlantı adresi" data-gonder-kutu readonly hidden><p class="as-gonder__adres">ya da bilgisayarınızda <strong>asders.net/tr/cizelge</strong> yazın</p></div></div>
         </div>
       </section>
 
@@ -410,6 +418,7 @@
       </div>
     </footer>
     <script src="../js/tema.js"></script>
+    <script src="../js/gonder.js"></script>
     <script>
       // Buyut.astro’nun betiğinin (astro/buyut-istemci.ts) kısa eşi: dosyadan açılan sayfa modül yükleyemez.
       for (const kok of document.querySelectorAll(".as-buyut")) {

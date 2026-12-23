@@ -106,9 +106,10 @@ test('kâğıt: tutturma yalnız istenince ve süs; A4 dik ve yatay', () => {
   const duz = cerceve({ tur: 'kagit' });
   assert.match(duz, /^<figure class="as-aygit as-aygit--kagit"><div class="as-aygit__govde"><div class="as-aygit__ic">/);
   assert.doesNotMatch(duz, /tutturma|__ayak|hoparlor|tabindex/);
-  for (const tutturma of ['igne', 'bant']) {
-    assert.match(cerceve({ tur: 'kagit', tutturma }), new RegExp(`<span class="as-aygit__tutturma as-aygit__tutturma--${tutturma}" aria-hidden="true"></span>`));
-  }
+  assert.match(cerceve({ tur: 'kagit', tutturma: 'bant' }), /<span class="as-aygit__tutturma as-aygit__tutturma--bant" aria-hidden="true"><\/span>/);
+  // İğne kaldırıldı: eski çağrı kırılmaz, sessizce düz kâğıt olur; stili de yoktur.
+  assert.equal(cerceve({ tur: 'kagit', tutturma: 'igne' }), duz);
+  assert.doesNotMatch(css + oku('ornek/index.html'), /igne/);
   assert.match(cerceve({ tur: 'kagit', yatay: true }), /class="as-aygit as-aygit--kagit as-aygit--yatay"/);
   assert.match(css, /aspect-ratio: 210 \/ 297;/);
   assert.match(css, /aspect-ratio: 297 \/ 210;/);

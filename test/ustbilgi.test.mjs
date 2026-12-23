@@ -102,13 +102,30 @@ test('satır başına en çok dört bağlantı: beşincisinde derleme kırılır
   assert.throws(() => ciz({ genel: GENEL, urun: { ...URUN, menu: bes } }), /en çok dört/);
 });
 
-test('sözleşme, iki satır: menü gizlenmez, küçülmez; sığmazsa kayar, çok dar ekranda alt alta', () => {
-  const kurallar = parca.slice(parca.indexOf('/* İki satırlı gezinti'), parca.indexOf('/* Üst marka şeridi'));
-  assert.doesNotMatch(kurallar, /display:\s*none/);
+const ikiSatir = parca.slice(parca.indexOf('/* İki satırlı gezinti'), parca.indexOf('/* Üst marka şeridi')).replace(/\/\*[\s\S]*?\*\//g, '');
+
+test('sözleşme, iki satır: menü gizlenmez, küçülmez, kaymaz; sığmayan sarar', () => {
+  assert.doesNotMatch(ikiSatir, /display:\s*none/);
   // Yazı yalnız 18 ve 21 px'lik basamaklarla yazılır (--as-boy-3, --as-boy-4).
-  for (const [, boy] of kurallar.matchAll(/font-size:\s*([^;]+);/g)) assert.match(boy, /^var\(--as-boy-[34]\)$/);
-  assert.match(kurallar, /overflow-x: auto;/);
-  assert.match(kurallar, /@media \(max-width: 19\.99rem\) \{[^@]*flex-wrap: wrap;/);
+  for (const [, boy] of ikiSatir.matchAll(/font-size:\s*([^;]+);/g)) assert.match(boy, /^var\(--as-boy-[34]\)$/);
+  assert.match(parca, /\n\.as-menu \{\s*display: flex;\s*flex-wrap: wrap;/);
+  // Hiçbir kural sarmayı geri almaz ya da menüyü kaydırma kabına çevirmez (tarayıcı ölçümü: tarayici.test.mjs).
+  assert.doesNotMatch(ikiSatir, /nowrap;\s*[^}]*overflow|overflow(-x|-y)?:|flex-wrap: nowrap/);
+});
+
+test('`genel` satırı yalnız ürün sayfasında alçak (`--ustte`); tek satırda bugünkü hâli', () => {
+  assert.match(ciz({ genel: GENEL, urun: URUN }), /class="as-ustbilgi as-ustbilgi--genel as-ustbilgi--ustte"/);
+  assert.match(ciz({ genel: GENEL }), /class="as-ustbilgi as-ustbilgi--genel"/);
+  assert.match(ikiSatir, /\.as-ustbilgi--ustte > \.as-ustbilgi__ic \{\s*padding-block: 0;/);
+  assert.match(ikiSatir, /\.as-ustbilgi--ustte \.as-ad \{\s*font-size: var\(--as-boy-3\);/);
+  // Seçili bağlantı düz ağırlığın altında kalmasın: kalın yazan kural sonra gelir.
+  assert.ok(ikiSatir.indexOf('.as-ustbilgi--ustte .as-menu a[aria-current]') > ikiSatir.indexOf('.as-ustbilgi--ustte .as-menu a {'));
+  // Ürün adı alçaltılmaz.
+  assert.doesNotMatch(ikiSatir, /\.as-ustbilgi--urun \.as-ad \{[^}]*--as-boy-3/);
+});
+
+test('sözleşme: ürünün eylemi fareli dar ekranda (büyük yakınlaştırma) gizlenmez, alt satıra iner', () => {
+  assert.match(ikiSatir, /@media \(hover: hover\) and \(min-width: 28rem\) and \(max-width: 43\.99rem\) \{\s*\.as-ustbilgi--urun \.as-ustbilgi__eylem \{\s*display: inline-flex;/);
 });
 
 test('sözleşme, UstBilgi: `menuSigdir` öntanım kapalı, sıkı düzen sınıfı yalnız onunla basılır', () => {

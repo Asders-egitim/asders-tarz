@@ -170,7 +170,8 @@ Kaynak `css/belirtec.css`. Bu tablo ondan üretildi. Kullanan taraf ham değeri 
 | `.as-rozet`, `--olur`, `--uyari`, `--engel` | Kısa durum sözü | Tıklanacak şey |
 | `.as-not`, `--uyari`, `--olur` | Atlanmaması gereken tek cümle | Her paragrafı çerçevelemek |
 | `.as-ustbilgi`, `.as-ustbilgi__ic`, `__eylem`, `.as-ad`, `--ust`, `.as-menu` | Sitenin başı; satırda en çok dört öğe (tek satırlı eski çağrıda beşincisi `menuSigdir` ile). Dokunmatik tablette düğmenin yerine `eylem-dokunmatik` yuvası | Uygulamanın içi |
-| `.as-ustbilgi--genel`, `--urun` | Tek sitede iki satır: her sayfada aynı genel satır, ürün sayfasında altında ürün satırı | İkiden çok satır |
+| `.as-ustbilgi--genel`, `--urun` | Tek sitede iki satır: her sayfada aynı genel satır, ürün sayfasında altında ürün satırı (ölçüler aşağıda) | İkiden çok satır |
+| `.as-gonder` (`BaglantiGonder.astro`) | Telefonda ve tablette sayfanın adresini bilgisayara göndermek | Bilgisayarda; paylaşma süsü olarak |
 | `.as-ustserit`, `__ic` | Ayrı ürün sitesinde "Bir ASDers ürünü" | asders.net sayfaları |
 | `.as-altbilgi`, `__ic`, `.as-imza` | Sitenin sonu | Uygulamanın içi |
 | `.as-adimlar` | Gerçek bir sıra | Sırasız özellik listesi |
@@ -188,6 +189,22 @@ Kaynak `css/belirtec.css`. Bu tablo ondan üretildi. Kullanan taraf ham değeri 
 | `.as-tablo` | Satır ve sütunlu veri | Sayfa düzeni |
 | `.as-gorunmez` | Yalnız ekran okuyucuya söz | Gizli menü |
 | `.as-atla` | Sayfanın ilk bağlantısı: içeriğe atla | Başka yerde |
+
+### Üst bilgi: iki satır
+
+Ürün satırı sayfanın asıl adıdır; genel satır geri durur. `urun` yokken genel satır sitenin adıdır ve eski hâlindedir.
+
+| | Genel satır (ürün sayfasında) | Ürün satırı |
+|---|---|---|
+| Ad | Serif 600, **18 px**, mürekkep | Sans 700, 24 px (dar ekranda 21), vurgu |
+| Bağlantı | 18 px, 400; geçerli olan 600 ve alttan 3 px çizili | 18 px, 500; geçerli olan 600 ve vurgu çizgisi |
+| Satır | **44 px**, dikey boşluk yok | 64 px (dar ekranda ad 28 + menü 44) ve 2 px vurgu çizgisi |
+| Sağ uç | "Açık renk / Koyu renk", çerçevesiz (64rem ve üstü) | Tek eylem düğmesi; dokunmatik tablette gönderme düğmesi |
+
+- Ölçülen toplam boy: 1366 ve 820’de 111 px, 390 ve 360’ta 119, 320’de 163. Sınırlar: 112, 120 (390), 124 (360), 168 (320).
+- 360 px’te ad ile "Ürünler", "Biz kimiz", "İletişim" tek satırdır. Sığmayan menü adın altına iner ve sarar: kesilmez, kaymaz, yana taşmaz.
+- 32rem’den dar ekranda ürün adının 44 px’lik bağlantı kutusu 4 px üstteki satıra, 12 px menünün iç boşluğuna biner (yazılar binmez). Adın tek başına kalan basma payı 32 px’tir.
+- Fareli ekranda 448 px ve üstünde (büyük yakınlaştırma) eylem düğmesi görünür, sığmazsa alt satıra iner.
 
 ## 5. Ürün başına ne değişir, ne sabit kalır
 
@@ -249,7 +266,7 @@ Bordo elendi: kırmızıya yakın durur ve hata gibi okunabilir.
 
 ## 10. Aygıt çerçeveleri
 
-Çerçeve, görülen şeyin nerede görüldüğünü anlatır: program bilgisayarda hazırlanır, PDF telefonda okunur, kâğıt panoya asılır. Üç tür vardır: **ekran** (ince koyu kenar, boyun ve ayak; istenirse pencere adı), **telefon** (yuvarlak gövde, hoparlör çizgisi), **kâğıt** (A4, hafif gölge; istenirse iki iğne ya da bant). Akıllı tahta için `tahta` ileride eklenecek.
+Çerçeve, görülen şeyin nerede görüldüğünü anlatır: program bilgisayarda hazırlanır, PDF telefonda okunur, kâğıt panoya asılır. Üç tür vardır: **ekran** (ince koyu kenar, boyun ve ayak; istenirse pencere adı), **telefon** (yuvarlak gövde, hoparlör çizgisi), **kâğıt** (A4, hafif gölge; istenirse iki bant; iğne yoktur: gri yuvarlaklar vida deliği gibi okunuyordu). Akıllı tahta için `tahta` ileride eklenecek.
 
 **Ne zaman:** ürünün kendisini gösterirken (canlı örnek, gerçek ekran görüntüsü, gerçek çıktı).
 

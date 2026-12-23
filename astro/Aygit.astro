@@ -16,8 +16,8 @@ interface Props {
    * `false` verilirse telefon içerik kadar uzar ve odak durağı eklenmez.
    */
   kaydir?: boolean;
-  /** Yalnız kâğıt: panoya tutturma izi. */
-  tutturma?: "igne" | "bant";
+  /** Yalnız kâğıt: panoya tutturma bandı. "igne" kaldırıldı: verilirse yok sayılır. */
+  tutturma?: "bant" | "igne";
   /** Yalnız kâğıt: A4 yatay. */
   yatay?: boolean;
   class?: string;
@@ -35,7 +35,7 @@ const cerceveAdi = !adGorunur && !kayar ? ad : undefined;
 <figure class:list={["as-aygit", `as-aygit--${tur}`, { "as-aygit--uzar": telefon && !kaydir, "as-aygit--yatay": tur === "kagit" && yatay }, sinif]} aria-label={cerceveAdi}>
   <div class="as-aygit__govde">
     {telefon && <span class="as-aygit__hoparlor" aria-hidden="true"></span>}
-    {tur === "kagit" && tutturma && <span class={`as-aygit__tutturma as-aygit__tutturma--${tutturma}`} aria-hidden="true"></span>}
+    {tur === "kagit" && tutturma === "bant" && <span class="as-aygit__tutturma as-aygit__tutturma--bant" aria-hidden="true"></span>}
     {tur === "ekran" && baslik && <p class="as-aygit__baslik">{baslik}</p>}
     <div class="as-aygit__ic" tabindex={kayar ? "0" : undefined} role={kayar ? "region" : undefined} aria-label={kayar ? ad || "Telefon ekranı" : undefined}>
       <slot />

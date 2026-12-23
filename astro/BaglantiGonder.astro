@@ -1,0 +1,62 @@
+---
+// "Bağlantıyı kendinize gönderin": telefonda ve tablette asıl iş, sayfanın adresini bilgisayara taşımaktır (stil
+// css/parca.css `.as-gonder`, betik js/gonder.js). Paylaşım penceresi varsa o açılır; yoksa (ya da vazgeçilirse)
+// aynı yerde üç yol görünür: WhatsApp, e-posta, kopyala. Altında her zaman elle yazılacak kısa adres durur. Betik
+// yoksa düğmenin yerinde "E-postayla gönder" bağlantısı kalır. Adres pakette yazılmaz: çağrıdan gelir.
+// CSP: satır içi betik yok; kullanan site vite.build.assetsInlineLimit = 0 ile derlemeli.
+interface Props {
+  /** Gönderilecek tam adres (https://…). Verilmezse `Astro.site` ile şu anki yoldan kurulur. */
+  adres?: string;
+  /** Elle yazılacak kısa adres, şemasız ("asders.net/tr/cizelge"). Verilmezse `adres`ten çıkarılır. */
+  kisaAdres?: string;
+  /** Giden iletinin başında ve e-posta konusunda yazan ad (ör. "ASDers Çizelge, haftalık ders programı"). */
+  baslik?: string;
+  /** Giden iletinin tamamı. Öntanım: "{baslik}. Bunu bilgisayarda açın: {adres}". */
+  metin?: string;
+  birincil?: boolean;
+  /** Eski imzadan kalır (kullanılmaz): başka dil için `sozler` verilir. */
+  dil?: string;
+  class?: string;
+  /** Görünen sözler. */
+  sozler?: Partial<Record<"dugme" | "grup" | "whatsapp" | "eposta" | "kopyala" | "kopyalandi" | "elle" | "adres" | "onceAdres" | "sonraAdres", string>>;
+}
+
+const { adres: verilen, kisaAdres, baslik, metin, birincil = false, class: sinif, sozler = {} } = Astro.props;
+const adres = verilen ?? (Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined);
+if (!adres) throw new Error("BaglantiGonder: `adres` verin (ya da astro.config içinde `site` tanımlayın).");
+const kisa = kisaAdres ?? adres.replace(/^[a-z]+:\/\//i, "").replace(/\/+$/, "");
+const ad = baslik?.replace(/[.\s]+$/, "");
+const ileti = metin ?? `${ad ? `${ad}. ` : ""}Bunu bilgisayarda açın: ${adres}`;
+const {
+  dugme = "Bağlantıyı kendinize gönderin",
+  grup = "Gönderme yolu",
+  whatsapp = "WhatsApp’la gönder",
+  eposta = "E-postayla gönder",
+  kopyala = "Bağlantıyı kopyala",
+  kopyalandi = "Kopyalandı",
+  elle = "Adresi seçip kopyalayın.",
+  adres: adresSozu = "Bağlantı adresi",
+  onceAdres = "ya da bilgisayarınızda",
+  sonraAdres = "yazın",
+} = sozler;
+const whatsappAdresi = `https://wa.me/?text=${encodeURIComponent(ileti)}`;
+const epostaAdresi = `mailto:?subject=${encodeURIComponent(ad || "Bağlantı")}&body=${encodeURIComponent(ileti)}`;
+const dugmeSinifi = ["as-dugme", "as-dugme--buyuk", { "as-dugme--birincil": birincil }];
+---
+
+<div class:list={["as-gonder", sinif]} data-gonder data-adres={adres} data-metin={ileti}>
+  <button type="button" class:list={[...dugmeSinifi, "as-gonder__dugme"]} data-gonder-dugme hidden>{dugme}</button>
+  <a class:list={dugmeSinifi} href={epostaAdresi} data-gonder-yedek>{eposta}</a>
+  <div class="as-gonder__secenekler" role="group" aria-label={grup} data-gonder-secenekler hidden>
+    <a class="as-dugme" href={whatsappAdresi} target="_blank" rel="noopener noreferrer">{whatsapp}</a>
+    <a class="as-dugme" href={epostaAdresi}>{eposta}</a>
+    <button type="button" class="as-dugme" data-gonder-kopyala>{kopyala}</button>
+  </div>
+  <p class="as-gonder__durum" role="status" data-kopyalandi={kopyalandi} data-elle={elle}></p>
+  <input class="as-girdi as-gonder__kutu" type="text" value={adres} aria-label={adresSozu} data-gonder-kutu readonly hidden />
+  <p class="as-gonder__adres">{onceAdres} <strong>{kisa}</strong> {sonraAdres}</p>
+</div>
+
+<script>
+  import "../js/gonder.js";
+</script>
