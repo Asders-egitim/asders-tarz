@@ -286,7 +286,7 @@
 
 .as-kutu > small {
   overflow: hidden;
-  font-size: 0.8125rem;
+  font-size: var(--as-boy-1);
   font-weight: 400;
   text-overflow: ellipsis;
   white-space: nowrap;

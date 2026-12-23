@@ -50,7 +50,7 @@ Okura "siz" denir. Düğme fiille başlar. Teknik söz kullanılmaz. İddia yeri
 
 ### Az gören için ölçü
 
-Gövde yazısı 18 px'tir. Yazı zemine karşı en az 7:1 okunur; vurgu dolgusu ve bağlantı en az 4.5:1. Kontrol kenarı en az 3:1'dir. Düğme en az 48 px yüksektir. Odak her yerde görünür. 14 px'in altında yazı olmaz. Türkçe başlıkta satır aralığı en az 1.14'tür ve büyük harfli etiket yoktur. Bugün bilinen tek istisna ders kutusunun ikinci satırıdır (`.as-kutu > small`, 13 px).
+Gövde yazısı 18 px'tir. Yazı zemine karşı en az 7:1 okunur; vurgu dolgusu ve bağlantı en az 4.5:1. Kontrol kenarı en az 3:1'dir. Düğme en az 48 px yüksektir. Odak her yerde görünür. 14 px'in altında yazı olmaz. Türkçe başlıkta satır aralığı en az 1.14'tür ve büyük harfli etiket yoktur.
 
 - Böyle yapılır: hata alanın altında, sözle ve kalın yazılır.
 - Böyle yapılmaz: hatayı yalnız kırmızı kenarla anlatmak.
