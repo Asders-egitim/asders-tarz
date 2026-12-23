@@ -1,32 +1,32 @@
 {
   "ilkeler": [
     {
-      "baslik": "Üç düzlem",
-      "cumle": "Zemin masadır, düğmeler ve şeritler araçtır, okuduğunuz her şey beyaz bir kâğıdın üstündedir."
+      "baslik": "Masa, gereç, kâğıt",
+      "cumle": "Ekranın zemini masa, düğmeler masadaki gereçler, okuduğunuz her şey de kâğıt gibidir."
     },
     {
       "baslik": "Renk kimliktir",
-      "cumle": "Her ürünün tek bir ana rengi vardır; yeşil, sarı ve kırmızı yalnız olur, dikkat ve olmaz demek için kullanılır ve yanlarında işaret ya da yazı bulunur."
+      "cumle": "Her ürünün tek bir ana rengi vardır. Durum bildirirken yeşil, sarı ve kırmızının yanına işaret ya da yazı koyarız."
     },
     {
-      "baslik": "İki ses",
-      "cumle": "Başlıklar ve mektuplar IBM Plex Serif ile, düğmeler, tablolar ve metinler IBM Plex Sans ile yazılır."
+      "baslik": "İki yazı tipi",
+      "cumle": "Sitelerimizde başlıklar harf uçları çıkıntılı yazıyla (IBM Plex Serif); düğmeler, tablolar ve metinler çıkıntısız, sade yazıyla (IBM Plex Sans) yazılır."
     },
     {
       "baslik": "Tek hareket",
-      "cumle": "Siz dokunmadan sayfada bir şey oynamaz; hareketi azalttıysanız hareketlerin hepsi durur."
+      "cumle": "Siz dokunmadan sayfada hiçbir şey oynamaz. Bilgisayarınızda hareketi azalttıysanız hareketlerin hepsi durur."
     },
     {
       "baslik": "Düzen",
-      "cumle": "İçerik iki genişlikten birine oturur, gözünüz bir sonraki satırı aynı yerde bulur."
+      "cumle": "Metinler hep aynı hizadan başlar, gözünüz bir sonraki satırı aynı yerde bulur."
     },
     {
       "baslik": "Söz",
-      "cumle": "“Siz” deriz, düğmeye yapacağı işin adını yazarız ve yalnız ölçtüğümüz sayıyı söyleriz."
+      "cumle": "“Siz” deriz. Düğmeye yapacağı işin adını yazarız. Yalnız ölçtüğümüz sayıyı söyleriz."
     },
     {
-      "baslik": "Az gören için ölçü",
-      "cumle": "Okunan metin en az 18 pikseldir (ders kutuları 16), dokunulacak yer en az 44 pikseldir ve odak her yerde görünür."
+      "baslik": "Az gören okur",
+      "cumle": "Yazıyı büyük, düğmeyi geniş tutarız. Klavyeyle gezerken nerede olduğunuz her zaman görünür."
     }
   ],
   "renkler": [
