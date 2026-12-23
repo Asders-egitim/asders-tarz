@@ -1,4 +1,4 @@
-# Paketin kendi denetimi: karşıtlık ve yazı ölçümleri, form yardımcıları, exports, Astro derlemesi.
+# Paketin kendi denetimi: karşıtlık ve yazı yüzü, form kuralları ve betikleri, yazım, exports, Astro derlemesi.
 name: test
 on:
   push:
