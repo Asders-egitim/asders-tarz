@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Tarz örneği: Derzaman</title>
+    <title>Tarz örneği: ASDers Çizelge</title>
     <link rel="stylesheet" href="../css/hepsi.css" />
-    <link rel="stylesheet" href="../css/urun/derzaman.css" />
+    <link rel="stylesheet" href="../css/urun/cizelge.css" />
     <style>
       /* Yalnız bu sayfanın düzeni. Durum sınıfları (ustunde, odakli, basili) gerçek :hover, :focus-visible ve
          :active kurallarını yan yana göstermek için taklit eder. */
@@ -32,17 +32,28 @@
   <body>
     <a class="as-atla" href="#icerik">İçeriğe atla</a>
     <header>
-      <div class="as-ustserit"><div class="as-sayfa as-ustserit__ic"><span>Bir <a href="asders.html">ASDers</a> ürünü</span></div></div>
-      <div class="as-ustbilgi">
-        <div class="as-sayfa as-ustbilgi__ic as-ustbilgi__ic--sigdir">
-          <a class="as-ad" href="#">Derzaman</a>
-          <nav aria-label="Ana menü">
+      <!-- UstBilgi `genel` + `urun` çağrısının çıktısı: genel satır her sayfada aynı, altında ürün satırı. -->
+      <div class="as-ustbilgi as-ustbilgi--genel">
+        <div class="as-sayfa as-ustbilgi__ic">
+          <a class="as-ad as-ad--ust" href="asders.html">ASDers</a>
+          <nav aria-label="Site">
+            <ul class="as-menu">
+              <li><a href="index.html" aria-current="true">Ders programı</a></li>
+              <li><a href="asders.html#biz">Biz kimiz</a></li>
+              <li><a href="#form">İletişim</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+      <div class="as-ustbilgi as-ustbilgi--urun">
+        <div class="as-sayfa as-ustbilgi__ic">
+          <a class="as-ad" href="index.html">ASDers Çizelge</a>
+          <nav aria-label="ASDers Çizelge">
             <ul class="as-menu">
               <li><a href="#duzlemler" aria-current="page">Özellikler</a></li>
               <li><a href="#renkler">İndir</a></li>
               <li><a href="#durumlar">Lisans</a></li>
               <li><a href="#internet">Yardım</a></li>
-              <li><a href="#form">İletişim</a></li>
             </ul>
           </nav>
           <div class="as-ustbilgi__dokunmatik"><button type="button" class="as-dugme as-dugme--birincil">Bağlantıyı gönder</button></div>
@@ -54,7 +65,7 @@
     <main id="icerik">
       <section class="as-bolum as-bolum--masa" id="duzlemler">
         <div class="as-sayfa as-yigin as-yigin--genis as-ortali">
-          <h1 class="as-ilk-baslik">Masa ve Kâğıt: Derzaman örneği</h1>
+          <h1 class="as-ilk-baslik">Masa ve Kâğıt: ASDers Çizelge örneği</h1>
           <p class="as-giris">Burası masa. Üstünde yalnız başlık, kısa bir giriş cümlesi ve <a href="#renkler">mürekkep bağlantı</a> okunur.</p>
           <div class="as-dugmeler">
             <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href="#renkler">Renkleri görün</a>
@@ -246,7 +257,7 @@
         <div class="as-sayfa as-yigin as-yigin--genis">
           <h2>Ayrılmış vurguyla bir ekran (Petrol)</h2>
           <div class="petrol as-kagit as-kagit--yuksek as-kagit--genis as-yigin">
-            <p class="as-serit-baslik">Nöbet çizelgesi</p>
+            <p class="as-serit-baslik">Nöbet listesi</p>
             <p><span class="as-rozet">Örnek ekran</span></p>
             <div class="dersler uclu"><div class="as-kutu" data-renk="8">Pazartesi<small>Ayşe Hoca</small></div><div class="as-kutu" data-renk="7">Salı<small>Murat Hoca</small></div><div class="as-kutu" data-renk="3">Çarşamba<small>Yeliz Hoca</small></div></div>
             <div class="as-not"><strong>Bilgi:</strong> vurgu yalnız eylemde, bağlantıda ve seçilide görünür. <a href="#renkler">Ayrıntı</a></div>
@@ -301,12 +312,12 @@
       <div class="as-mozaik" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
       <div class="as-sayfa">
         <nav class="as-altbilgi__ic" aria-label="Alt bilgi">
-          <div><p class="as-altbilgi__baslik" id="alt-0">Derzaman</p><ul aria-labelledby="alt-0"><li><a href="#renkler">Renkler</a></li><li><a href="#form">Form</a></li></ul></div>
+          <div><p class="as-altbilgi__baslik" id="alt-0">ASDers Çizelge</p><ul aria-labelledby="alt-0"><li><a href="#renkler">Renkler</a></li><li><a href="#form">Form</a></li></ul></div>
           <div><p class="as-altbilgi__baslik" id="alt-1">Yardım</p><ul aria-labelledby="alt-1"><li><a href="#internet">Sık sorulanlar</a></li><li><a href="#form">Bize yazın</a></li></ul></div>
           <div><p class="as-altbilgi__baslik" id="alt-2">Kurum</p><ul aria-labelledby="alt-2"><li><a href="#">Hakkımızda</a></li><li><a href="#">Gizlilik</a></li></ul></div>
         </nav>
         <div class="as-imza">
-          <p>Derzaman’ı <a href="asders.html">ASDers</a> tasarlıyor, geliştiriyor ve destekliyor.</p>
+          <p>ASDers Çizelge’yi <a href="asders.html">ASDers</a> tasarlıyor, geliştiriyor ve destekliyor.</p>
           <p>© 2026 ASDers</p>
         </div>
       </div>

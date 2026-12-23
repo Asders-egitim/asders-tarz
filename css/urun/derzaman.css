@@ -1,5 +1,6 @@
-/* Derzaman'ın vurgusu: çivit. Uygulamadaki --accent dörtlüsünün aynısı.
-   Bir ürün dosyası yalnız bu dört satırı (ve koyu temadaki eşlerini) yazar. */
+/* Eski vurgu adı: cizelge.css'in takma adı, 0.4.0'da kalkacak. Kurallar kopyadır (@import değil): sitenin biri bu
+   dosyayı ham metin olarak okuyup seçicisini değiştiriyor. İki dosyanın eşitliğini test/takma-ad.test.mjs tutar. */
+
 :root {
   --as-vurgu: #373bdb;
   --as-vurgu-koyu: #2a20bc;

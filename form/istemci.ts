@@ -232,6 +232,9 @@ function yedekYol(
     uyari.hidden = false;
     // Düğmenin kendisi `display` kuralı taşır; sarmalı gizlenir.
     if (dugme?.parentElement) dugme.parentElement.hidden = true;
+    // Gönderim kapandı: robot denetimi için ayrılan yer de boş kalmasın.
+    const kutu = form.querySelector<HTMLElement>(".cf-turnstile");
+    if (kutu) kutu.hidden = true;
     yaz();
     // Uyarı artık form doldurulurken çıkar: gizlenen düğmedeki odak uyarıya gider, yoksa odak yerinde kalır ve
     // uyarı ekran okuyucuya okunur.
@@ -267,12 +270,9 @@ function kur(kabuk: HTMLElement): void {
   const denetimiIste = (): void => {
     if (!kutu || istendi) return;
     istendi = true;
-    // Kutunun yeri betik yüklenirken ayrılır: çizilince sayfa kaymasın.
-    kutu.setAttribute("data-yer", "");
     void betigiYukle().then((acildi) => {
       if (acildi) return;
       acilamadi = true;
-      kutu.removeAttribute("data-yer");
       yedek.kapat();
     });
   };

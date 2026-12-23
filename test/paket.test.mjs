@@ -53,6 +53,18 @@ for (const ad of readdirSync(new URL('astro/', kok)).filter((d) => d.endsWith('.
   });
 }
 
+test('ürünün eski adı paketin hiçbir metninde, örneğinde ve belgesinde geçmez', () => {
+  const dosyalar = ['README.md', 'package.json', 'kimlik.json', 'tarz.json'];
+  for (const dizin of ['astro', 'css', 'docs', 'form', 'metin', 'ornek']) {
+    for (const d of readdirSync(new URL(`${dizin}/`, kok), { recursive: true })) {
+      if (/\.(astro|css|md|ts|html|svg)$/.test(d)) dosyalar.push(`${dizin}/${d.replaceAll('\\', '/')}`);
+    }
+  }
+  assert.ok(dosyalar.length > 20);
+  // Küçük harfli `derzaman` yalnız takma ad olarak kalır (dosya adı); görünen ad büyük harfle yazılırdı.
+  for (const dosya of dosyalar) assert.doesNotMatch(oku(dosya), /Derzaman|derzaman\.com|derszaman/, dosya);
+});
+
 test('tarz.json: yedi ilke, her birinde başlık ve cümle', () => {
   const { ilkeler } = JSON.parse(oku('tarz.json'));
   assert.equal(ilkeler.length, 7);
@@ -60,8 +72,8 @@ test('tarz.json: yedi ilke, her birinde başlık ve cümle', () => {
 });
 
 test('yazım: kesme ’, sayı ile birim ve "ders programı" bölünmez, "e-posta" tireden kopmaz', () => {
-  const sonuc = yazimDuzelt("Derzaman'da 1024 x 640 ekranda 5 adım; ders programı ve e-posta. 6.1'de.");
-  assert.equal(sonuc, 'Derzaman’da 1024\u00a0×\u00a0640\u00a0ekranda 5\u00a0adım; ders\u00a0programı ve e-\u2060posta. 6.1’de.');
+  const sonuc = yazimDuzelt("Çizelge'de 1024 x 640 ekranda 5 adım; ders programı ve e-posta. 6.1'de.");
+  assert.equal(sonuc, 'Çizelge’de 1024\u00a0×\u00a0640\u00a0ekranda 5\u00a0adım; ders\u00a0programı ve e-\u2060posta. 6.1’de.');
   assert.equal(yazimDuzelt(sonuc), sonuc);
   assert.equal(yazimDuzelt("'tek tırnak' ve https://ornek.com/a-b"), "'tek tırnak' ve https://ornek.com/a-b");
 });

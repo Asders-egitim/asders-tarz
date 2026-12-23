@@ -11,7 +11,7 @@ const satirlar = [
 ].map(([, ad, tema, vurgu, koyu, zemin, ustu]) => ({ ad, tema, vurgu, koyu, zemin, ustu }));
 
 const TEMA = { açık: 'acik', koyu: 'koyu' };
-const civit = temalar(urunler.find((u) => u.ad === 'derzaman'));
+const civit = temalar(urunler.find((u) => u.ad === 'cizelge'));
 
 function enAz(baslik, deger, esik, birim) {
   test(`${baslik} >= ${esik}${birim}`, () => {

@@ -22,6 +22,11 @@
   max-width: calc(var(--as-sayfa-dar) - 2 * var(--as-kenar-boslugu));
 }
 
+/* Not kutusu genişlik sınırını kaldırır (`.as-not`); sola hizalı sütunun doğrudan çocuğuyken sütunda kalır. */
+.as-sayfa--sola > .as-not {
+  max-width: calc(var(--as-sayfa-dar) - 2 * var(--as-kenar-boslugu));
+}
+
 /* İç sayfa başlığı: sola yaslı, okuma sütununda; dikey boşluk ilk ekranın yarısı. */
 .as-sayfa-basi {
   padding-block: var(--as-bosluk-6);
@@ -118,6 +123,11 @@
 
 .as-ortali > p {
   margin-inline: auto;
+}
+
+/* Ortalı sütunda başlık içeriği kadar genişler; uzun sözcük sütunu aşmasın diye sınır yazılır. */
+.as-ortali > :is(h1, h2) {
+  max-width: 100%;
 }
 
 /* Eşit modüllü ızgara. Dar ekranda tek sütun; sütun sayısı hep simetrik. */
@@ -221,6 +231,8 @@
 /* ------------------------------------------------------------------ yazı */
 
 .as-ilk-baslik {
+  overflow-wrap: break-word;
+  hyphens: manual;
   font-size: var(--as-boy-8);
 }
 
@@ -543,7 +555,7 @@
 }
 
 /* Ad yazısı: simge + ad. Simge yoksa yalnız ad; yer tutucu çizilmez.
-   Yazımı tektir: "ASDers", "Derzaman" (büyük harfe çevrilmez, "AS" ayrı renklenmez).
+   Yazımı tektir: "ASDers", "ASDers Çizelge" (büyük harfe çevrilmez, "AS" ayrı renklenmez).
    Ürün adı: Sans 700, ürünün vurgusunda. Üst marka (--ust): Serif 600, mürekkep. */
 .as-ad {
   display: inline-flex;
@@ -650,7 +662,8 @@
 }
 
 /* Seçili sayfa: uygulamadaki seçili sekme gibi 3 px vurgu alt çizgisi. */
-.as-menu a[aria-current="page"] {
+.as-menu a[aria-current="page"],
+.as-menu a[aria-current="true"] {
   border-bottom-color: var(--as-vurgu);
   font-weight: 600;
 }
@@ -709,6 +722,169 @@
 
   .as-ustbilgi__ic--sigdir .as-menu a {
     padding-inline: var(--as-bosluk-1);
+  }
+}
+
+/* İki satırlı gezinti (UstBilgi `genel` + `urun`). Genel satır her sayfada aynı görünür (seçili çizgisi ve odak
+   mürekkep); ürün satırı ürünün vurgusunu taşır. Dar ekranda menü gizlenmez ve yazı 18 px'in altına inmez: ada
+   sığmayan menü alt satıra geçer, kendi satırına da sığmazsa yatay kayar. Satır başına en çok dört öğe olduğu
+   için üst bilgi en çok dört 44 px'lik satırdır (320 px'te 180 px'in altı). */
+.as-ustbilgi--genel > .as-ustbilgi__ic,
+.as-ustbilgi--urun > .as-ustbilgi__ic {
+  justify-content: flex-start;
+  gap: 0 var(--as-bosluk-4);
+  min-height: 0;
+  padding-block: 0;
+}
+
+.as-ustbilgi--genel:has(+ .as-ustbilgi--urun) {
+  border-bottom: 0;
+}
+
+.as-ustbilgi--urun {
+  border-top: 2px solid var(--as-vurgu);
+  background: var(--as-kagit);
+}
+
+.as-ustbilgi--genel .as-menu,
+.as-ustbilgi--urun .as-menu {
+  flex-wrap: nowrap;
+  column-gap: var(--as-bosluk-3);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.as-ustbilgi--genel .as-menu li,
+.as-ustbilgi--urun .as-menu li {
+  flex: none;
+}
+
+.as-ustbilgi--genel .as-menu a,
+.as-ustbilgi--urun .as-menu a {
+  justify-content: center;
+  min-width: 2.75rem;
+  padding-inline: var(--as-bosluk-1);
+  white-space: nowrap;
+}
+
+/* Kayan kap dışarı taşan halkayı keser: halka bağlantının içine çizilir. */
+.as-ustbilgi--genel .as-menu a:focus-visible,
+.as-ustbilgi--urun .as-menu a:focus-visible {
+  outline-offset: -3px;
+}
+
+.as-ustbilgi--genel :focus-visible {
+  outline-color: var(--as-metin);
+}
+
+.as-ustbilgi--genel .as-menu a[aria-current] {
+  border-bottom-color: var(--as-metin);
+}
+
+/* Telefon: sözler arası tam 12 px. Bağlantının kutusu sözden iki yana 3 px taşar (odak halkasının ve seçili
+   çizgisinin yeri) ve yerleşimde yer tutmaz; kap da aynı 3 px'i açar ki uçlar kesilmesin. */
+@media (max-width: 43.99rem) {
+  .as-ustbilgi--genel .as-menu,
+  .as-ustbilgi--urun .as-menu {
+    column-gap: var(--as-bosluk-3);
+    margin-inline: -3px;
+    padding-inline: 3px;
+  }
+
+  /* Dikey boşluk olmadığı için seçili çizgisi kutunun dibinde satır çizgisine değerdi: sözün altında durur. */
+  .as-ustbilgi--genel .as-menu a,
+  .as-ustbilgi--urun .as-menu a {
+    margin-inline: -3px;
+    padding-inline: 3px;
+    border-bottom: 0;
+    text-underline-offset: 0.5em;
+    text-decoration-thickness: 3px;
+  }
+
+  .as-ustbilgi--genel .as-menu a:is(:hover, [aria-current]),
+  .as-ustbilgi--urun .as-menu a:is(:hover, [aria-current]) {
+    text-decoration-line: underline;
+  }
+
+  .as-ustbilgi--genel .as-menu a[aria-current] {
+    text-decoration-color: var(--as-metin);
+  }
+
+  .as-ustbilgi--urun .as-menu a[aria-current] {
+    text-decoration-color: var(--as-vurgu);
+  }
+
+  .as-ustbilgi--genel .as-ad,
+  .as-ustbilgi--urun .as-ad {
+    font-size: var(--as-boy-4);
+  }
+}
+
+/* Büyük telefon (390 px): genel satır tek satırda kalır, böylece iki satırlı üst bilgi 160 px'i geçmez. Marka adı
+   menüyle aynı boya iner; menü yerine yine sığmazsa (dört uzun öge) yatay kayar. Daha dar ekranda menü adın
+   altına iner. */
+@media (min-width: 24rem) and (max-width: 43.99rem) {
+  .as-ustbilgi--genel > .as-ustbilgi__ic {
+    flex-wrap: nowrap;
+    column-gap: var(--as-bosluk-2);
+  }
+
+  /* Ad solda, menü sağda: aradaki boşluk menü sözlerinin arasından geniş kalır, ad menüye karışmaz. */
+  .as-ustbilgi--genel > .as-ustbilgi__ic > nav {
+    display: flex;
+    flex: 1 1 0;
+    justify-content: flex-end;
+  }
+
+  .as-ustbilgi--genel .as-menu {
+    min-width: 0;
+    column-gap: 0.625rem;
+  }
+
+  .as-ustbilgi--genel .as-ad {
+    font-size: var(--as-boy-3);
+  }
+}
+
+/* 320 px'ten dar (yalnız büyük yakınlaştırmada): yükseklik sınırı yok, hiçbir öge kaydırmanın arkasında kalmaz. */
+@media (max-width: 19.99rem) {
+  .as-ustbilgi--genel .as-menu,
+  .as-ustbilgi--urun .as-menu {
+    flex-wrap: wrap;
+  }
+}
+
+/* Geniş ekran: adlar solda, iki satırın menüsü (ve ürün düğmesi) sağ kenarda hizalı. */
+@media (min-width: 44rem) {
+  .as-ustbilgi--genel > .as-ustbilgi__ic,
+  .as-ustbilgi--urun > .as-ustbilgi__ic {
+    padding-block: var(--as-bosluk-2);
+  }
+
+  .as-ustbilgi--genel > .as-ustbilgi__ic > nav,
+  .as-ustbilgi--urun > .as-ustbilgi__ic > nav {
+    margin-inline-start: auto;
+  }
+}
+
+/* Dar tablet (44-52rem): ürün adı, dört bağlantı ve düğme tek satırda kalsın diye aralar kısılır. */
+@media (min-width: 44rem) and (max-width: 51.99rem) {
+  .as-ustbilgi--urun > .as-ustbilgi__ic {
+    column-gap: var(--as-bosluk-3);
+  }
+
+  .as-ustbilgi--urun .as-menu {
+    column-gap: var(--as-bosluk-1);
+  }
+
+  .as-ustbilgi--genel .as-ad,
+  .as-ustbilgi--urun .as-ad {
+    font-size: var(--as-boy-4);
+  }
+
+  .as-ustbilgi--urun .as-dugme {
+    padding-inline: var(--as-bosluk-4);
   }
 }
 
@@ -1220,7 +1396,7 @@ textarea.as-girdi {
 }
 
 /* Form kabuğu (FormKabugu.astro): sonuç iletileri, sonra form. Yedek yolu (`yedek`) olan formda betik yoksa
-   "Gönder" gizlidir: robot denetimi betiksiz geçilemez. */
+   alanlar ve "Gönder" gösterilmez: robot denetimi betiksiz geçilemez, yerine e-posta yolu görünür. */
 .as-formkabugu > [data-yedek-uyari],
 .as-formkabugu > noscript > p {
   margin-bottom: var(--as-bosluk-5);
@@ -1235,14 +1411,15 @@ textarea.as-girdi {
 }
 
 @media (scripting: none) {
-  .as-formkabugu[data-yedek] button[type="submit"] {
+  .as-formkabugu[data-yedek] > form {
     display: none;
   }
 }
 
-/* Robot denetimi kutusunun yeri, betiği yüklenirken ayrılır (betik `data-yer` koyar). Satır yüksekliği 0:
-   çerçevenin altında satır boşluğu kalmaz, kutu ayrılan boyda kalır. */
-.as-formkabugu .cf-turnstile[data-yer] {
+/* Robot denetimi kutusunun yeri form çizilirken ayrılır: kutu ilk dokunuşta gelince "Gönder" kaymaz. Satır
+   yüksekliği 0: çerçevenin altında satır boşluğu kalmaz, kutu ayrılan boyda kalır. Yedek yola geçilince betik
+   kutuyu `hidden` yapar. */
+.as-formkabugu .cf-turnstile {
   min-height: 65px;
   line-height: 0;
 }
@@ -1371,7 +1548,9 @@ textarea.as-girdi {
     border-bottom-color: LinkText;
   }
 
-  .as-menu a[aria-current="page"] {
+  .as-menu a[aria-current="page"],
+  .as-menu a[aria-current="true"],
+  .as-ustbilgi--genel .as-menu a[aria-current] {
     border-bottom-color: Highlight;
   }
 

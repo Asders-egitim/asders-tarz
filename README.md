@@ -12,53 +12,85 @@ ASDers’in ortak tarz paketi. Tasarım dilinin adı "Masa ve Kâğıt". Siteler
 - `kimlik.json`: uygulamanın 36 kimlik rengi
 - `tarz.json`: herkese gösterilebilecek ilke cümleleri, renk ve yazı tablosu
 - `docs/`: [tasarım dili](docs/TASARIM-DILI.md) ve [uygulama geçiş planı](docs/UYGULAMA-GECIS.md)
-- `ornek/`: canlı örnek sayfalar. `index.html` Derzaman vurgusuyla, `asders.html` ASDers vurgusuyla. Dosyayı tarayıcıda açmak yeter.
+- `ornek/`: canlı örnek sayfalar. `index.html` bir ürün sayfasıdır (ASDers Çizelge vurgusu, iki satırlı üst bilgi), `asders.html` ASDers sayfasıdır (tek satır). Dosyayı tarayıcıda açmak yeter.
 
 Derleme adımı ve çalışma bağımlılığı yoktur (testte yalnız `@astrojs/compiler`).
 
 ## Kurulum
 
-Depo GitHub’a çıkana kadar yan klasörden bağlanır:
+Siteler paketi etiketle bağlar:
 
 ```json
-{ "dependencies": { "@asders/tarz": "file:../asders-tarz" } }
+{ "dependencies": { "@asders/tarz": "git+https://github.com/Asders-egitim/asders-tarz.git#v0.3.0" } }
 ```
 
-GitHub’a çıktıktan sonra etiketle:
-
-```json
-{ "dependencies": { "@asders/tarz": "github:Asders-egitim/asders-tarz#v0.2.2" } }
-```
+Yayımlanmamış bir değişikliği denemek için yan klasörden: `"file:../asders-tarz"`.
 
 ## Astro’da kullanım
 
-Ortak layout’ta önce hepsi, sonra ürün dosyası:
+Ortak layout’ta önce hepsi, sonra vurgu dosyası: ürün sayfasında `css/urun/cizelge.css`, öbür sayfalarda `css/urun/asders.css`.
 
 ```astro
 ---
 import "@asders/tarz/css/hepsi.css";
-import "@asders/tarz/css/urun/derzaman.css";
+import "@asders/tarz/css/urun/cizelge.css";
 import UstBilgi from "@asders/tarz/astro/UstBilgi.astro";
 import AltBilgi from "@asders/tarz/astro/AltBilgi.astro";
+
+/* Genel satır her sayfada aynıdır; ürün satırı yalnız ürün sayfalarında verilir. */
+const genel = {
+  ad: "ASDers",
+  adHref: "/tr/",
+  menu: [
+    { ad: "Ders programı", href: "/tr/cizelge/" },
+    { ad: "Biz kimiz", href: "/tr/#biz" },
+    { ad: "İletişim", href: "/tr/iletisim/" },
+  ],
+};
+const urun = {
+  ad: "ASDers Çizelge",
+  adHref: "/tr/cizelge/",
+  menu: [
+    { ad: "Özellikler", href: "/tr/cizelge/ozellikler/" },
+    { ad: "İndir", href: "/tr/cizelge/indir/" },
+    { ad: "Lisans", href: "/tr/cizelge/lisans/" },
+    { ad: "Yardım", href: "/tr/cizelge/yardim/" },
+  ],
+  eylem: { ad: "Tarayıcıda aç", href: "https://cizelge.asders.net/" },
+};
 ---
 
-<UstBilgi
-  ad="Derzaman"
-  adHref="/"
-  menu={[{ ad: "Özellikler", href: "/ozellikler" }]}
-  suAn={Astro.url.pathname}
-  eylem={{ ad: "Şimdi deneyin", href: "https://app.derzaman.com" }}
-  ustMarka={{ once: "Bir", ad: "ASDers", href: "https://asders.net", sonra: "ürünü" }}
-/>
+<a class="as-atla" href="#icerik">İçeriğe atla</a>
+<UstBilgi genel={genel} urun={urun} suAn={Astro.url.pathname}>
+  <BaglantiGonder slot="eylem-dokunmatik" />
+</UstBilgi>
 
 <main id="icerik"><slot /></main>
 
-<AltBilgi sutunlar={[{ baslik: "Yardım", baglantilar: [{ ad: "Bize yazın", href: "/iletisim" }] }]} telif="© 2026 ASDers">
-  <Fragment slot="imza">Derzaman'ı <a href="https://asders.net">ASDers</a> tasarlıyor, geliştiriyor ve destekliyor.</Fragment>
+<AltBilgi sutunlar={[{ baslik: "Yardım", baglantilar: [{ ad: "Bize yazın", href: "/tr/iletisim/" }] }]} telif="© 2026 ASDers">
+  <Fragment slot="imza">ASDers Çizelge’yi ASDers tasarlıyor, geliştiriyor ve destekliyor.</Fragment>
 </AltBilgi>
 ```
 
-ASDers sitesinde ürün dosyası `css/urun/asders.css` olur ve `ustMarka` verilmez. Koyu tema yalnız `<html data-tema="koyu">` ile açılır.
+ASDers sayfasında `urun` verilmez ve üst bilgi tek satır olur. Koyu tema yalnız `<html data-tema="koyu">` ile açılır.
+
+### `UstBilgi` sözleşmesi (`genel` / `urun`)
+
+| Özellik | Anlamı |
+|---|---|
+| `genel` | `{ ad, adHref, adEtiketi?, menu?, menuAdi? }`. İki satırlı düzeni açar. `menuAdi` öntanımı "Site". |
+| `urun` | `{ ad, adHref, adEtiketi?, menu?, menuAdi?, eylem? }`. İkinci satır. `menuAdi` öntanımı ürünün adı. `eylem` `{ ad, href, tur? }`; `tur` "birincil" (öntanım) ya da "ikincil". |
+| `suAn` | Şu anki yol. Eşleşen bağlantı `aria-current="page"` alır. Ürün sayfasında genel satırın ürün bağlantısı (`urun.adHref`) `aria-current="true"` alır. |
+| `eylem-dokunmatik` yuvası | Ürün satırındadır; dokunmatik tablette eylem düğmesinin yerine geçer. |
+| `simge`, `ust-sag` yuvaları | Genel satırdadır (adın önü ve satırın sonu). |
+
+- Satır başına **en çok dört** bağlantı; beşincide derleme kırılır.
+- Menü gizlenmez, yazı 18 px’in altına inmez. Ada sığmayan menü alt satıra geçer, kendi satırına da sığmazsa yatay kayar. 320 px’ten dar ekranda (büyük yakınlaştırma) alt alta dizilir.
+- Yükseklik (örnek sayfanın üç ve dört ögesiyle ölçüldü): 320 ve 360 px’te 179 px, 390 px’te 135 px, 44rem’den geniş ekranda 127 px; tek satır 390’da 45, 320’de 89 px.
+- 384-703 px arasında genel satır tek satırdır. Dört uzun öge verilirse 390 px’te dördüncüsü kaydırmanın arkasında kalır: genel satıra kısa üç öge verin.
+- Paket `<html>` üstünde sınıf (`.js` gibi) istemez; betiksiz hâl `@media (scripting: none)` ve `<noscript>` ile çözülür, satır içi betik ve stil yoktur.
+
+`ad` + `menu` ile yapılan 0.2.2 çağrıları (`adEtiketi`, `menuSigdir`, `eylem`, `eylem-dokunmatik`, `ustMarka`) aynı çıktıyı verir.
 
 ## Sürümleme
 
@@ -72,11 +104,41 @@ ASDers sitesinde ürün dosyası `css/urun/asders.css` olur ve `ustMarka` verilm
 npm test
 ```
 
-Node 22.18 ya da üstü ve `npm ci` gerekir. Test karşıtlık oranlarını, renk ve vurgu kurallarını, Türkçe harf kapsamasını, form kurallarını (`alanHatasi`, `durumKimligi`, `iletisimYollari`), form ve büyütme betiklerini (sahte DOM ile), yazım düzenini, `exports` yollarını ve Astro bileşenlerinin derlendiğini sınar. Görünüş ve gerçek tarayıcı davranışı burada sınanmaz; onu sitelerin uçtan uca testleri sınar.
+Node 22.18 ya da üstü ve `npm ci` gerekir. Test karşıtlık oranlarını, renk ve vurgu kurallarını, Türkçe harf kapsamasını, form kurallarını (`alanHatasi`, `durumKimligi`, `iletisimYollari`), form ve büyütme betiklerini (sahte DOM ile), yazım düzenini, `exports` yollarını, Astro bileşenlerinin derlendiğini ve `UstBilgi` ile `FormKabugu` çıktısını (küçük bir çalışma zamanı taslağıyla çizerek) sınar. Görünüş ve gerçek tarayıcı davranışı burada sınanmaz; onu sitelerin uçtan uca testleri sınar.
 
 ## Türkçe yazı yüzü alt kümeleri
 
 `yazi/ibm-plex-sans-turkce-wght-normal.woff2` (100-700) ve `yazi/ibm-plex-serif-turkce-{400,500,600}-normal.woff2`, latin-ext dosyalarından `pyftsubset` ile kesildi. Kapsadıkları: Ğ ğ (U+011E-011F), İ (U+0130), Ş ş (U+015E-015F), ₺ (U+20BA). ı ve öteki Türkçe harfler latin dosyasındadır. latin-ext dosyaları başka diller için durur ve Türkçe sayfada inmez. Alt kümeleri ön yüklemeyin (ölçümde ilk boyamayı geciktirdi).
+
+## 0.2.2’den 0.3.0’a
+
+Ürünün adı **ASDers Çizelge** oldu (kısa adı "Çizelge") ve ürün sayfaları asders.net altına taşınıyor. Etiketi `#v0.3.0` yapmak kod değişikliği istemez: eski çağrılar ve eski vurgu adı çalışır. Davranışı değişen tek yer betiksiz formdur (aşağıda).
+
+**Takma adlar:**
+
+| Eski | Yeni |
+|---|---|
+| `css/urun/derzaman.css` | `css/urun/cizelge.css` |
+| yapılandırmada `vurgu: "derzaman"` | `vurgu: "cizelge"` |
+
+`derzaman` adı (dosya ve `vurgu` değeri) 0.4.0’da kalkacak; o sürüme geçmeden sitede `cizelge` yazılmış olmalı.
+
+**Sitede yapılacaklar:**
+
+- Vurgu adını ve görünen adı değiştirin (yukarıdaki tablo). `kimlik === "derzaman"` gibi karşılaştırmalar sitenin kendi kodudur.
+- Tek sitede `UstBilgi` çağrısını `genel` / `urun` biçimine geçirin (yukarıda).
+- **Silinecek geçici kural:** `Taban.astro` içindeki `.as-formkabugu .cf-turnstile { min-height: 65px; line-height: 0 }`. Yeri artık paket, form çizilirken ayırıyor.
+- Silinecek kopya kurallar (ürün sitesinden taşınırken): `.as-sayfa--sola > .as-not` genişliği ve `menuSigdir` için telefon düzeni (15 px’lik menü yazısı dahil).
+- Büyük başlıklar (`h1`, `h2`, `.as-ilk-baslik`) paketten `overflow-wrap: break-word` ve `hyphens: manual` alır; sitedeki başlık kuralları silinebilir.
+
+**Betik kapalıyken form:** `yedek` verilen ve robot denetimi olan formda alanlar ve "Gönder" artık hiç gösterilmez; formun yerinde `metinler.jsGerekli` cümlesi e-posta bağlantısıyla durur (verilmemişse paketin cümlesi). Betiksiz hâlde alan arayan uçtan uca test güncellenir. `scripting` medya sorgusunu tanımayan eski tarayıcıda (Chrome 120, Firefox 113, Safari 17 öncesi) alanlar eskisi gibi görünür, uyarı yine çıkar.
+
+**Robot denetimi:** betik açılamayıp yedek yola geçilince ayrılan yer de kapanır (kutu `hidden` olur). Kutudaki `data-yer` özelliği kaldırıldı.
+
+## 0.4.0 için
+
+- `derzaman` takma adı kalkacak (`css/urun/derzaman.css` ve `test/takma-ad.test.mjs`).
+- Türkçe alt küme yazı yüzlerinin ön yüklenmesi canlıda ölçülecek; sonuç bu dosyadaki öneriyi doğrular ya da değiştirir.
 
 ## 0.2.1’den 0.2.2’ye
 
@@ -122,7 +184,7 @@ Kaldırılan ya da adı değişen sınıf, özellik ve yol yoktur; eski çağrı
 **`UstBilgi` (beş menü ögesi ve dokunmatik yuvası):** ikisi de istemeyen çağrıyı değiştirmez.
 
 ```astro
-<UstBilgi ad="Derzaman" adHref="/tr/" menu={besOge} menuSigdir eylem={{ ad: "Tarayıcıda aç", href: uygulama }}>
+<UstBilgi ad="ASDers Çizelge" adHref="/tr/" menu={besOge} menuSigdir eylem={{ ad: "Tarayıcıda aç", href: uygulama }}>
   <BaglantiGonder slot="eylem-dokunmatik" />
 </UstBilgi>
 ```

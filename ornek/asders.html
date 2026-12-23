@@ -32,18 +32,17 @@
   <body>
     <a class="as-atla" href="#icerik">İçeriğe atla</a>
     <header>
-      <div class="as-ustbilgi">
+      <!-- UstBilgi `genel` çağrısının çıktısı (ürün satırı yok): tek satır. -->
+      <div class="as-ustbilgi as-ustbilgi--genel">
         <div class="as-sayfa as-ustbilgi__ic">
-          <a class="as-ad as-ad--ust" href="#">ASDers</a>
-          <nav aria-label="Ana menü">
+          <a class="as-ad as-ad--ust" href="asders.html">ASDers</a>
+          <nav aria-label="Site">
             <ul class="as-menu">
-              <li><a href="index.html">Derzaman</a></li>
-              <li><a href="asders.html" aria-current="page">ASDers</a></li>
-              <li><a href="#durumlar">Durumlar</a></li>
-              <li><a href="#form">Form</a></li>
+              <li><a href="index.html">Ders programı</a></li>
+              <li><a href="#biz">Biz kimiz</a></li>
+              <li><a href="#form">İletişim</a></li>
             </ul>
           </nav>
-          <a class="as-dugme as-dugme--birincil as-ustbilgi__eylem" href="#duzlemler">Parçalara bakın</a>
         </div>
       </div>
     </header>
@@ -243,7 +242,7 @@
         <div class="as-sayfa as-yigin as-yigin--genis">
           <h2>Ayrılmış vurguyla bir ekran (Petrol)</h2>
           <div class="petrol as-kagit as-kagit--yuksek as-kagit--genis as-yigin">
-            <p class="as-serit-baslik">Nöbet çizelgesi</p>
+            <p class="as-serit-baslik">Nöbet listesi</p>
             <p><span class="as-rozet">Örnek ekran</span></p>
             <div class="dersler uclu"><div class="as-kutu" data-renk="8">Pazartesi<small>Ayşe Hoca</small></div><div class="as-kutu" data-renk="7">Salı<small>Murat Hoca</small></div><div class="as-kutu" data-renk="3">Çarşamba<small>Yeliz Hoca</small></div></div>
             <div class="as-not"><strong>Bilgi:</strong> vurgu yalnız eylemde, bağlantıda ve seçilide görünür. <a href="#renkler">Ayrıntı</a></div>
@@ -301,7 +300,7 @@
           <div><p class="as-altbilgi__baslik" id="alt-2">Kurum</p><ul aria-labelledby="alt-2"><li><a href="#">Hakkımızda</a></li><li><a href="#">Gizlilik</a></li></ul></div>
         </nav>
         <div class="as-imza">
-          <p>ASDers, dershane ve kurs araçları yapar.</p>
+          <p id="biz">ASDers, dershane ve kurs araçları yapar.</p>
           <p>© 2026 ASDers</p>
         </div>
       </div>

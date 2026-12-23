@@ -57,7 +57,7 @@ Okunan her metin en az 18 px’tir: gövde, menü, alt bilgi, form etiketi, yard
 
 ## 3. Belirteçler
 
-Kaynak `css/belirtec.css`. Bu tablo ondan üretildi. Kullanan taraf ham değeri kopyalamaz, adı kullanır. Koyu tema yalnız `<html data-tema="koyu">` ile açılır. Koyu sütununda "aynı" yazan değer temayla değişmez. Ürün dosyası vurgu dörtlüsünü ezer; tablodaki vurgu ASDers’in mürekkebidir. Derzaman: `#373bdb`, `#2a20bc`, `#e1ecff`, `#ffffff` (koyu: `#8eb2ff`, `#b5d5ff`, `#1b2857`, `#070d25`).
+Kaynak `css/belirtec.css`. Bu tablo ondan üretildi. Kullanan taraf ham değeri kopyalamaz, adı kullanır. Koyu tema yalnız `<html data-tema="koyu">` ile açılır. Koyu sütununda "aynı" yazan değer temayla değişmez. Ürün dosyası vurgu dörtlüsünü ezer; tablodaki vurgu ASDers’in mürekkebidir. ASDers Çizelge: `#373bdb`, `#2a20bc`, `#e1ecff`, `#ffffff` (koyu: `#8eb2ff`, `#b5d5ff`, `#1b2857`, `#070d25`).
 
 | Ad | Açık | Koyu | Görev |
 |---|---|---|---|
@@ -164,8 +164,9 @@ Kaynak `css/belirtec.css`. Bu tablo ondan üretildi. Kullanan taraf ham değeri 
 | `.as-mozaik` | ASDers imzası, alt bilginin üstünde; `aria-hidden` | İlerleme çubuğu ya da veri grafiği |
 | `.as-rozet`, `--olur`, `--uyari`, `--engel` | Kısa durum sözü | Tıklanacak şey |
 | `.as-not`, `--uyari`, `--olur` | Atlanmaması gereken tek cümle | Her paragrafı çerçevelemek |
-| `.as-ustbilgi`, `.as-ustbilgi__ic`, `__eylem`, `.as-ad`, `--ust`, `.as-menu` | Sitenin başı; menü en çok dört öğe, beşincisi `menuSigdir` ile. Dokunmatik tablette düğmenin yerine `eylem-dokunmatik` yuvası | Uygulamanın içi |
-| `.as-ustserit`, `__ic` | Ürün sitesinde "Bir ASDers ürünü" | ASDers’in kendi sitesi |
+| `.as-ustbilgi`, `.as-ustbilgi__ic`, `__eylem`, `.as-ad`, `--ust`, `.as-menu` | Sitenin başı; satırda en çok dört öğe (tek satırlı eski çağrıda beşincisi `menuSigdir` ile). Dokunmatik tablette düğmenin yerine `eylem-dokunmatik` yuvası | Uygulamanın içi |
+| `.as-ustbilgi--genel`, `--urun` | Tek sitede iki satır: her sayfada aynı genel satır, ürün sayfasında altında ürün satırı | İkiden çok satır |
+| `.as-ustserit`, `__ic` | Ayrı ürün sitesinde "Bir ASDers ürünü" | asders.net sayfaları |
 | `.as-altbilgi`, `__ic`, `.as-imza` | Sitenin sonu | Uygulamanın içi |
 | `.as-adimlar` | Gerçek bir sıra | Sırasız özellik listesi |
 | `.as-ekran` | Gerçek uygulama görüntüsü ve sözü | Stok çizim, küçültülmüş tam ekran |
@@ -186,7 +187,7 @@ Kaynak `css/belirtec.css`. Bu tablo ondan üretildi. Kullanan taraf ham değeri 
 | Ad | Nötr renkler ve üç düzlem |
 | Simge | Yazı yüzleri ve merdiveni |
 | Tek vurgu dörtlüsü (`css/urun/<ad>.css`) | İş gören renkler ve kimlik renkleri |
-| İmza nesnesi (Derzaman’da haftalık ızgara) | Köşe, boşluk, gölge, hareket |
+| İmza nesnesi (Çizelge’de haftalık ızgara) | Köşe, boşluk, gölge, hareket |
 | Gerçek ekran görüntüsü | Parçalar, üst ve alt bilginin sırası |
 | Metin | Söz kuralları ve az gören ölçüleri |
 
@@ -209,9 +210,12 @@ Bordo elendi: kırmızıya yakın durur ve hata gibi okunabilir.
 
 ## 7. Üst marka
 
-- Ürün sitesinin en üstünde ince şerit durur: "Bir ASDers ürünü".
-- Ad yazısı yalnız yazıdır (simge henüz seçilmedi). Yazımı tektir: "ASDers" ve "Derzaman"; büyük harfe çevrilmez, "AS" ayrı renklenmez. Üst marka IBM Plex Serif 600 ve mürekkep, ürün adı IBM Plex Sans 700, ürünün vurgusunda ve -0.015em harf aralığıyla yazılır.
-- Alt bilgide imza cümlesi yazar: "<Ürün>'ı ASDers tasarlıyor, geliştiriyor ve destekliyor." Ek, ürün adının sesine göre yazılır (Derzaman’ı).
+- Tek site asders.net’tir. Üst bilginin ilk satırı her sayfada aynıdır: "ASDers" ve en çok dört bağlantı. Ürün sayfalarında altında ürün satırı durur: ürün adı, en çok dört bağlantı ve sitenin ana işi olan düğme. Böylece ziyaretçi İletişim’e gidince menü değişmez.
+- Ürün satırı ürünün vurgusunu taşır: üst çizgi, ad, seçili çizgisi ve düğme. Genel satır her sayfada mürekkeptir.
+- Ayrı bir ürün sitesi olursa en üstte ince şerit durur: "Bir ASDers ürünü".
+- Ad yazısı yalnız yazıdır (simge henüz seçilmedi). Yazımı tektir: "ASDers" ve "ASDers Çizelge" (cümle içinde, karışmayacağı yerde "Çizelge"); büyük harfe çevrilmez, "AS" ayrı renklenmez. Üst marka IBM Plex Serif 600 ve mürekkep, ürün adı IBM Plex Sans 700, ürünün vurgusunda ve -0.015em harf aralığıyla yazılır.
+- Ürün adı "Çizelge" olduğu için sitenin kendi metninde "çizelge" sözü başka anlamda kullanılmaz ("nöbet listesi").
+- Alt bilgide imza cümlesi yazar: "<Ürün adı ve eki> ASDers tasarlıyor, geliştiriyor ve destekliyor." Ek, ürün adının sesine göre yazılır (ASDers Çizelge’yi).
 - Uygulamanın içinde ASDers yalnız Hakkında’da anılır.
 - ASDers’in kendi rengi yoktur, mürekkep kullanır. Mozaik şeridi onun imzasıdır.
 

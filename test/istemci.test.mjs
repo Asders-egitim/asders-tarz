@@ -395,15 +395,17 @@ test('yedek yol verilmemiş ve betik açılamamışsa form gönderilir: karar su
   assert.equal(sayfa.istekler.length, 1);
 });
 
-test('kutunun yeri betik istenirken ayrılır, açılamazsa bırakılır', async () => {
-  const { kutu } = robotKur();
-  assert.equal(kutu.hasAttribute('data-yer'), false);
-  yay(sayfa.form, 'focusin');
-  assert.equal(kutu.hasAttribute('data-yer'), true);
-  yay(sayfa.betikler[0], 'error');
-  await tur();
-  assert.equal(kutu.hasAttribute('data-yer'), false);
-});
+// Yer CSS'te form çizilirken ayrılır (kabuk.test.mjs); betik yalnız yedek yola geçince kutuyu gizler.
+for (const yedek of [true, false]) {
+  test(`betik açılamazsa kutu ${yedek ? 'gizlenir (gönderim kapandı)' : 'yerinde kalır (yedek yol yok, düğme kaymaz)'}`, async () => {
+    const { kutu } = robotKur({ yedek });
+    yay(sayfa.form, 'focusin');
+    assert.equal(kutu.hidden, false);
+    yay(sayfa.betikler[0], 'error');
+    await tur();
+    assert.equal(kutu.hidden, yedek);
+  });
+}
 
 test('beklerken betik açılamazsa süre beklenmeden yedek yol', async (t) => {
   t.mock.timers.enable({ apis: ['setTimeout'] });

@@ -171,6 +171,13 @@ h4 {
   text-wrap: balance;
 }
 
+/* Büyük başlık: satıra sığmayan tek sözcük taşmaz, sığan sözcük ortasından bölünmez, tire konmaz. */
+h1,
+h2 {
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+
 h1 {
   font-size: var(--as-boy-7);
 }

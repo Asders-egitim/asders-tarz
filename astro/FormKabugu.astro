@@ -1,6 +1,8 @@
 ---
 // Formların ortak kabuğu: sonuç iletileri (`#<durum>`, betiksiz de görünür), bal kovası, Turnstile ve gönder
 // düğmesi. Alanlar yuvaya yazılır (Alan.astro). Ortam değişkeni okumaz: her şey özellikle gelir.
+// Betik kapalıyken (`siteAnahtari` ve `yedek` varsa) alanlar ve "Gönder" gösterilmez, e-posta yolu kalır: bunu
+// CSS `@media (scripting: none)` yapar; sayfanın köküne sınıf ya da satır içi betik ve stil istemez.
 // Sunucu sözleşmesi: form gönderimine 303 `…#<durum>`, JSON isteğine `{ durum, alanlar? }`.
 import type { Durum } from "../form/durumlar.ts";
 
@@ -17,15 +19,16 @@ interface Props {
   /** Turnstile kutusunun dili. */
   dil?: string;
   /**
-   * Yedek yol: robot denetimi açılamazsa (`uyari`) ya da betik kapalıysa (`metinler.jsGerekli`) formun başında
-   * e-posta bağlantılı uyarı çıkar ve "Gönder" gizlenir. Betikli hâlde bağlantı yazılanlarla dolu e-posta açar.
+   * Yedek yol: robot denetimi açılamazsa (`uyari`) formun başında e-posta bağlantılı uyarı çıkar ve "Gönder"
+   * gizlenir; bağlantı yazılanlarla dolu e-posta açar. Betik kapalıysa formun yerine `metinler.jsGerekli`
+   * (verilmemişse paketin cümlesi) e-posta bağlantısıyla görünür.
    */
   yedek?: { eposta: string; uyari: string; konu?: string };
   metinler: {
     dugme: string;
     gonderiliyor: string;
     balKovasi: string;
-    /** Betik kapalıyken gösterilen uyarı (yalnız Turnstile varken gerekir). */
+    /** Betik kapalıyken formun yerinde gösterilen söz (yalnız Turnstile varken gerekir). */
     jsGerekli?: string;
     /** Düğmenin üstündeki söz (ör. yazılanla ne yapılacağı). */
     bilgi?: string;
@@ -40,6 +43,12 @@ interface Props {
 
 const { uc, kimlik, gizli = {}, durumlar, siteAnahtari, dil, metinler, yedek } = Astro.props;
 const yedekAcik = siteAnahtari !== undefined && yedek !== undefined;
+/** Betik kapalıyken form gizlenir: yerinde e-postalı bir söz mutlaka kalır. */
+const jsGerekli =
+  metinler.jsGerekli ??
+  (yedekAcik
+    ? `Bu formu göndermek için tarayıcıda JavaScript açık olmalı. Bize ${yedek.eposta} adresine yazabilirsiniz.`
+    : undefined);
 /** Cümledeki adres bağlantı olur; cümlede yoksa sonuna eklenir. */
 const bol = (cumle: string): [once: string, sonra: string] => {
   const i = yedek ? cumle.indexOf(yedek.eposta) : -1;
@@ -57,17 +66,17 @@ const bol = (cumle: string): [once: string, sonra: string] => {
       ))
     }
   </div>
-  {metinler.jsGerekli && (
+  {jsGerekli && (
     <noscript>
       <p class="as-not as-not--uyari">
         {yedek ? (
           <Fragment>
-            {bol(metinler.jsGerekli)[0]}
+            {bol(jsGerekli)[0]}
             <a href={`mailto:${yedek.eposta}`}>{yedek.eposta}</a>
-            {bol(metinler.jsGerekli)[1]}
+            {bol(jsGerekli)[1]}
           </Fragment>
         ) : (
-          metinler.jsGerekli
+          jsGerekli
         )}
       </p>
     </noscript>

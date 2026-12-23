@@ -1,12 +1,115 @@
-// Üst bilgi ve sık sorulanlar: beş öğeli menü ile dokunmatik yuvası yalnız isteyen çağrıda açılır; çapası
-// yanıtın içindeki soru da işaretlenir. Yerleşim tarayıcıdadır; burada yalnız kaynak metni okunur ("sözleşme"
-// testleri): kuralın sonradan ezilmediğini sitelerin uçtan uca testleri sınar.
+// Üst bilgi ve sık sorulanlar: 0.2.2 çağrıları aynı çıktıyı verir; `genel` ve `urun` iki satırlı düzeni açar;
+// beş öğeli menü ile dokunmatik yuvası yalnız isteyen çağrıda; çapası yanıtın içindeki soru da işaretlenir.
+// Bileşen gerçekten çizilir (astro-ciz.mjs). Yerleşim tarayıcıdadır; stil için yalnız kaynak metni okunur
+// ("sözleşme" testleri): kuralın sonradan ezilmediğini sitelerin uçtan uca testleri sınar.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { bilesen as derle } from './astro-ciz.mjs';
 import { oku } from './renk.mjs';
 
 const bilesen = oku('astro/UstBilgi.astro');
 const parca = oku('css/parca.css');
+const ciz = await derle(bilesen, 'UstBilgi');
+
+const menu = (n) => ['Özellikler', 'İndir', 'Lisans', 'Yardım', 'İletişim'].slice(0, n).map((ad, i) => ({ ad, href: `/tr/${i}/` }));
+const GENEL = {
+  ad: 'ASDers',
+  adHref: '/tr/',
+  menu: [
+    { ad: 'Ders programı', href: '/tr/cizelge/' },
+    { ad: 'Biz kimiz', href: '/tr/#biz' },
+    { ad: 'İletişim', href: '/tr/iletisim/' },
+  ],
+};
+const URUN = {
+  ad: 'ASDers Çizelge',
+  adHref: '/tr/cizelge/',
+  menu: [
+    { ad: 'Özellikler', href: '/tr/cizelge/ozellikler/' },
+    { ad: 'İndir', href: '/tr/cizelge/indir/' },
+    { ad: 'Lisans', href: '/tr/cizelge/lisans/' },
+    { ad: 'Yardım', href: '/tr/cizelge/yardim/' },
+  ],
+  eylem: { ad: 'Tarayıcıda aç', href: 'https://ornek.com/' },
+};
+/** `etiket` ile başlayan ögelerin `ozellik` değerleri, sırayla. */
+const hepsi = (html, etiket, ozellik) => [...html.matchAll(new RegExp(`<${etiket}\\b[^>]*?\\s${ozellik}="([^"]*)"`, 'g'))].map((e) => e[1]);
+
+// Beklenen metinler v0.2.2 bileşeninden aynı çizimle alındı.
+test('geriye uyum: 0.2.2 tek satır çağrısı (ASDers sitesi) aynı çıktıyı verir', () => {
+  const html = ciz({ ad: 'ASDers', adHref: '/tr/', adEtiketi: 'ASDers, ana sayfa', menu: menu(4), suAn: '/tr/2/', menuAdi: 'Ana menü' });
+  assert.equal(
+    html,
+    '<header><div class="as-ustbilgi"><div class="as-sayfa as-ustbilgi__ic"><a class="as-ad as-ad--ust" href="/tr/" aria-label="ASDers, ana sayfa">ASDers</a><nav aria-label="Ana menü"><ul class="as-menu"><li><a href="/tr/0/">Özellikler</a></li><li><a href="/tr/1/">İndir</a></li><li><a href="/tr/2/" aria-current="page">Lisans</a></li><li><a href="/tr/3/">Yardım</a></li></ul></nav></div></div></header>',
+  );
+});
+
+test('geriye uyum: 0.2.2 ürün sitesi çağrısı (üst şerit, `menuSigdir`, eylem, yuvalar) aynı çıktıyı verir', () => {
+  const html = ciz(
+    {
+      ad: 'Ürün', adHref: '/tr/', adEtiketi: 'Ürün, ana sayfa', menu: menu(5), menuSigdir: true, suAn: '/tr/4/', menuAdi: 'Ana menü',
+      eylem: { ad: 'Tarayıcıda aç', href: 'https://ornek.com/', tur: 'ikincil' },
+      ustMarka: { once: 'Bir', ad: 'ASDers', href: 'https://asders.net/', sonra: 'ürünü' },
+    },
+    { 'ust-sag': '<i>dil</i>', 'eylem-dokunmatik': '<button>Bağlantıyı gönder</button>' },
+  );
+  assert.equal(
+    html,
+    '<header><div class="as-ustserit"><div class="as-sayfa as-ustserit__ic"><span>Bir<a href="https://asders.net/">ASDers</a>ürünü</span><i>dil</i></div></div><div class="as-ustbilgi"><div class="as-sayfa as-ustbilgi__ic as-ustbilgi__ic--sigdir"><a class="as-ad" href="/tr/" aria-label="Ürün, ana sayfa">Ürün</a><nav aria-label="Ana menü"><ul class="as-menu"><li><a href="/tr/0/">Özellikler</a></li><li><a href="/tr/1/">İndir</a></li><li><a href="/tr/2/">Lisans</a></li><li><a href="/tr/3/">Yardım</a></li><li><a href="/tr/4/" aria-current="page">İletişim</a></li></ul></nav><div class="as-ustbilgi__dokunmatik"><button>Bağlantıyı gönder</button></div><a class="as-dugme as-ustbilgi__eylem" href="https://ornek.com/">Tarayıcıda aç</a></div></div></header>',
+  );
+});
+
+test('`genel` tek başına: tek satır, tek gezinti ("Site"), ürün satırı yok', () => {
+  const html = ciz({ genel: GENEL, suAn: '/tr/iletisim/' });
+  assert.deepEqual(hepsi(html, 'nav', 'aria-label'), ['Site']);
+  assert.doesNotMatch(html, /as-ustbilgi--urun|as-ustserit/);
+  assert.match(html, /<a class="as-ad as-ad--ust" href="\/tr\/">ASDers<\/a>/);
+  assert.match(html, /<a href="\/tr\/iletisim\/" aria-current="page">İletişim<\/a>/);
+  assert.equal(html.match(/aria-current/g).length, 1);
+});
+
+test('`genel` + `urun`: tek <header> içinde iki gezinti, sıra ad, genel, ürün adı, ürün menüsü, eylem', () => {
+  const html = ciz({ genel: GENEL, urun: URUN, suAn: '/tr/cizelge/lisans/' }, { 'eylem-dokunmatik': '<button>Bağlantıyı gönder</button>' });
+  assert.equal(html.match(/<header/g).length, 1);
+  assert.deepEqual(hepsi(html, 'nav', 'aria-label'), ['Site', 'ASDers Çizelge']);
+  assert.deepEqual(hepsi(html, 'a', 'href'), [
+    '/tr/', '/tr/cizelge/', '/tr/#biz', '/tr/iletisim/', '/tr/cizelge/',
+    '/tr/cizelge/ozellikler/', '/tr/cizelge/indir/', '/tr/cizelge/lisans/', '/tr/cizelge/yardim/', 'https://ornek.com/',
+  ]);
+  // Sayfanın kendisi "page"; genel satırdaki ürün bağlantısı içinde bulunulan bölüm.
+  assert.match(html, /<a href="\/tr\/cizelge\/lisans\/" aria-current="page">Lisans<\/a>/);
+  assert.match(html, /<a href="\/tr\/cizelge\/" aria-current="true">Ders programı<\/a>/);
+  assert.equal(html.match(/aria-current/g).length, 2);
+  assert.ok(html.indexOf('as-ustbilgi__dokunmatik') < html.indexOf('as-ustbilgi__eylem'));
+  assert.match(html, /<a class="as-dugme as-dugme--birincil as-ustbilgi__eylem" href="https:\/\/ornek\.com\/">Tarayıcıda aç<\/a>/);
+});
+
+test('ürün ana sayfasında genel satırdaki ürün bağlantısı "page"; `eylem.tur` ikincil; adlar değiştirilebilir', () => {
+  const html = ciz({
+    genel: { ...GENEL, adEtiketi: 'ASDers, ana sayfa', menuAdi: 'Genel' },
+    urun: { ...URUN, menuAdi: 'Ürün', eylem: { ...URUN.eylem, tur: 'ikincil' } },
+    suAn: '/tr/cizelge',
+  });
+  assert.match(html, /<a href="\/tr\/cizelge\/" aria-current="page">Ders programı<\/a>/);
+  assert.match(html, /aria-label="ASDers, ana sayfa"/);
+  assert.deepEqual(hepsi(html, 'nav', 'aria-label'), ['Genel', 'Ürün']);
+  assert.match(html, /<a class="as-dugme as-ustbilgi__eylem"/);
+});
+
+test('satır başına en çok dört bağlantı: beşincisinde derleme kırılır', () => {
+  const bes = menu(5);
+  assert.throws(() => ciz({ genel: { ...GENEL, menu: bes } }), /en çok dört/);
+  assert.throws(() => ciz({ genel: GENEL, urun: { ...URUN, menu: bes } }), /en çok dört/);
+});
+
+test('sözleşme, iki satır: menü gizlenmez, küçülmez; sığmazsa kayar, çok dar ekranda alt alta', () => {
+  const kurallar = parca.slice(parca.indexOf('/* İki satırlı gezinti'), parca.indexOf('/* Üst marka şeridi'));
+  assert.doesNotMatch(kurallar, /display:\s*none/);
+  // Yazı yalnız 18 ve 21 px'lik basamaklarla yazılır (--as-boy-3, --as-boy-4).
+  for (const [, boy] of kurallar.matchAll(/font-size:\s*([^;]+);/g)) assert.match(boy, /^var\(--as-boy-[34]\)$/);
+  assert.match(kurallar, /overflow-x: auto;/);
+  assert.match(kurallar, /@media \(max-width: 19\.99rem\) \{[^@]*flex-wrap: wrap;/);
+});
 
 test('sözleşme, UstBilgi: `menuSigdir` öntanım kapalı, sıkı düzen sınıfı yalnız onunla basılır', () => {
   assert.match(bilesen, /const \{ menuSigdir = false \} = Astro\.props;/);
@@ -25,9 +128,16 @@ test('sözleşme, SSS: çapa yanıtın içindeyken de soru satırı işaretlenir
   assert.match(parca, /\n\.as-sss > details:has\(:target\) > summary \{/);
 });
 
-test('örnek sayfa: beş menü ögesi ve yanıtın içine giden çapa', () => {
+test('örnek sayfalar: ürün sayfasında iki satır, ASDers sayfasında tek satır; yanıtın içine giden çapa', () => {
   const ornek = oku('ornek/index.html');
-  assert.equal(ornek.match(/<ul class="as-menu">([\s\S]*?)<\/ul>/)[1].match(/<li>/g).length, 5);
+  assert.deepEqual(hepsi(ornek, 'nav', 'aria-label').slice(0, 2), ['Site', 'ASDers Çizelge']);
+  assert.match(ornek, /as-ustbilgi--urun/);
+  const asders = oku('ornek/asders.html');
+  assert.match(asders, /as-ustbilgi--genel/);
+  assert.doesNotMatch(asders, /as-ustbilgi--urun/);
+  for (const sayfa of [ornek, asders]) {
+    for (const [, liste] of sayfa.matchAll(/<ul class="as-menu">([\s\S]*?)<\/ul>/g)) assert.ok(liste.match(/<li>/g).length <= 4);
+  }
   assert.match(ornek, /<div id="yedek">/);
   assert.match(ornek, /href="#yedek"/);
 });
