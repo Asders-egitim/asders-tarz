@@ -1199,6 +1199,14 @@ textarea.as-girdi {
   margin-bottom: var(--as-bosluk-5);
 }
 
+/* Gönderim kapalıyken tek yol bu bağlantıdır: paragrafta dursa da 44 px hedef. */
+.as-formkabugu > [data-yedek-uyari] a,
+.as-formkabugu > noscript > p a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
 @media (scripting: none) {
   .as-formkabugu[data-yedek] button[type="submit"] {
     display: none;
