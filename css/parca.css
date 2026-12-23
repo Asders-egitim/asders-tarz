@@ -29,12 +29,14 @@
   text-align: start;
 }
 
-/* Bantsız tek kâğıt akışı: alternatif zemin yok, bölümleri ince çizgi ayırır (arası 48 px). */
+/* Bantsız tek kâğıt akışı: alternatif zemin yok, bölümleri ince çizgi ayırır (arası 48 px).
+   <div class="as-akis"><div class="as-sayfa as-sayfa--dar"><section>…</section><section>…</section></div></div> */
 .as-akis {
   padding-block: var(--as-bosluk-7);
+  background: var(--as-kagit);
 }
 
-.as-akis > section + section {
+.as-akis section + section {
   margin-top: var(--as-bosluk-5);
   padding-top: var(--as-bosluk-5);
   border-top: 1px solid var(--as-cizgi-ince);
@@ -711,7 +713,9 @@
   gap: var(--as-bosluk-3);
 }
 
-.as-ekran img {
+.as-ekran > img,
+.as-ekran > picture > img,
+.as-ekran > a img {
   width: 100%;
   border: 1px solid var(--as-cizgi);
   border-radius: var(--as-kose-lg);
@@ -905,6 +909,12 @@ textarea.as-girdi {
   border-color: var(--as-metin);
 }
 
+.as-girdi:disabled {
+  border-color: var(--as-kenar);
+  background: var(--as-kagit-gomuk);
+  color: var(--as-soluk);
+}
+
 .as-girdi[aria-invalid="true"] {
   border-color: var(--as-engel);
   box-shadow: inset 0 0 0 1px var(--as-engel);
@@ -935,6 +945,17 @@ textarea.as-girdi {
 /* Betik yeni bir sonuç gösterdiyse adresteki eski :target gizlenir. */
 [data-betik] > .as-durum:target:not(.as-durum--acik) {
   display: none;
+}
+
+/* İletişim bilgileri (Kanallar.astro). */
+.as-kanallar {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.as-kanallar li {
+  margin: 0;
 }
 
 /* ------------------------------------------------------------------ tablo */
@@ -1005,6 +1026,11 @@ textarea.as-girdi {
 
   .as-girdi[aria-invalid="true"] {
     border-width: 3px;
+  }
+
+  .as-girdi:disabled {
+    border-color: GrayText;
+    color: GrayText;
   }
 
   /* Saydam kenar burada görünür olur: seçili olmayan menü ögesinin çizgisi zemine boyanır. */

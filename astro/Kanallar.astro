@@ -1,0 +1,24 @@
+---
+// Dolu iletişim bilgileri, her biri tek başına duran bir bağlantı. Liste boşsa hiçbir şey basılmaz.
+import type { IletisimYolu } from "../form/kanallar.ts";
+
+interface Props {
+  yollar: IletisimYolu[];
+}
+
+const { yollar } = Astro.props;
+---
+
+{
+  yollar.length > 0 && (
+    <ul class="as-yigin as-yigin--dar as-kanallar">
+      {yollar.map((y) => (
+        <li>
+          <a class="as-baglanti--tek" href={y.href}>
+            {y.etiket}: {y.deger}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}

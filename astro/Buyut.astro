@@ -1,0 +1,51 @@
+---
+// Görsele basınca aynı sayfada büyük hâli açılır; "Kapat" düğmesi ve Esc kapatır. Betik yoksa bağlantı
+// görsele gider. Küçük görsel varsayılan yuvaya (img ya da picture), görsel altı yazısı `altyazi` yuvasına.
+// CSP: satır içi betik yok; kullanan site vite.build.assetsInlineLimit = 0 ile derlemeli.
+interface Props {
+  /** Büyük görselin adresi. */
+  href: string;
+  /** Görselin adı: bağlantı "<ad>: büyüt" diye okunur, pencere bu adı taşır. */
+  ad: string;
+  /** Büyük görselin alt metni. */
+  alt: string;
+  buyut?: string;
+  kapat?: string;
+}
+
+const { href, ad, alt, buyut = "Büyüt", kapat = "Kapat" } = Astro.props;
+---
+
+<figure class="as-ekran as-buyut" data-buyut>
+  <a href={href} aria-label={`${ad}: ${buyut.toLocaleLowerCase("tr")}`}>
+    <slot />
+    <span class="as-buyut__soz">{buyut}</span>
+  </a>
+  {Astro.slots.has("altyazi") && <figcaption><slot name="altyazi" /></figcaption>}
+  <dialog class="as-pencere" aria-label={ad}>
+    <button type="button" class="as-dugme as-pencere__kapat">{kapat}</button>
+    <div class="as-pencere__ic" tabindex="0" role="region" aria-label={ad}>
+      <img src={href} alt={alt} loading="lazy" />
+    </div>
+  </dialog>
+</figure>
+
+<script>
+  for (const kok of document.querySelectorAll<HTMLElement>("[data-buyut]")) {
+    const bag = kok.querySelector("a");
+    const pencere = kok.querySelector("dialog");
+    if (!bag || !pencere || typeof pencere.showModal !== "function") continue;
+    bag.setAttribute("aria-haspopup", "dialog");
+    bag.addEventListener("click", (olay) => {
+      // Yeni sekmede açma isteği bağlantıya bırakılır.
+      if (olay.ctrlKey || olay.metaKey || olay.shiftKey) return;
+      olay.preventDefault();
+      pencere.showModal();
+    });
+    pencere.querySelector("button")?.addEventListener("click", () => pencere.close());
+    // Pencerenin dışındaki karartıya basmak da kapatır.
+    pencere.addEventListener("click", (olay) => {
+      if (olay.target === pencere) pencere.close();
+    });
+  }
+</script>

@@ -1,72 +1,80 @@
 ---
 // Sitelerin üst bilgisi. Bütün ASDers sitelerinde aynı sıra: (üst marka şeridi) ad, menü, tek eylem.
 // Menü en çok dört öğe taşır ve dar ekranda gizlenmez: gizli menü, teknolojiden anlamayan okuru kaybeder.
+// Şerit de <header> yer iminin içindedir: yer imi dışında yazı kalmaz.
 interface Baglanti {
   ad: string;
   href: string;
 }
 
 interface Props {
-  /** Ürünün ya da markanın adı. */
+  /** Ürünün ya da markanın adı. Yazımı tektir: "ASDers", "Derzaman". */
   ad: string;
   /** Adın gittiği yer (ana sayfa). */
   adHref: string;
+  /** Ad bağlantısının ekran okuyucudaki adı (ör. "Derzaman, ana sayfa"). Görünen adla başlamalıdır. */
+  adEtiketi?: string;
   /** En çok dört öğe. */
   menu?: Baglanti[];
   /** Şu anki sayfanın yolu; menüde seçili olanı işaretler. */
   suAn?: string;
-  /** Sağdaki tek dolu düğme: sitenin ana işi. */
-  eylem?: Baglanti;
+  /** Sağdaki tek düğme: sitenin ana işi. Dar ekranda gizlenir. */
+  eylem?: Baglanti & { tur?: "birincil" | "ikincil" };
   /** Ürün sitelerinde en üstteki ince şerit: "Bir ASDers ürünü". Üst markanın kendi sitesinde verilmez. */
   ustMarka?: { once: string; ad: string; href: string; sonra: string };
   /** Menünün ekran okuyucudaki adı. */
   menuAdi?: string;
 }
 
-const { ad, adHref, menu = [], suAn = "", eylem, ustMarka, menuAdi = "Ana menü" } = Astro.props;
+const { ad, adHref, adEtiketi, menu = [], suAn = "", eylem, ustMarka, menuAdi = "Ana menü" } = Astro.props;
 const duz = (yol: string): string => yol.replace(/\/+$/, "");
 ---
 
-{
-  ustMarka && (
-    <div class="as-ustserit">
-      <div class="as-sayfa as-ustserit__ic">
-        <span>
-          {ustMarka.once} <a href={ustMarka.href}>{ustMarka.ad}</a> {ustMarka.sonra}
-        </span>
-        <slot name="ust-sag" />
+<header>
+  {
+    ustMarka && (
+      <div class="as-ustserit">
+        <div class="as-sayfa as-ustserit__ic">
+          <span>
+            {ustMarka.once} <a href={ustMarka.href}>{ustMarka.ad}</a> {ustMarka.sonra}
+          </span>
+          <slot name="ust-sag" />
+        </div>
       </div>
+    )
+  }
+  <div class="as-ustbilgi">
+    <div class="as-sayfa as-ustbilgi__ic">
+      <a class:list={["as-ad", { "as-ad--ust": !ustMarka }]} href={adHref} aria-label={adEtiketi}>
+        <slot name="simge" />
+        {ad}
+      </a>
+      {
+        menu.length > 0 && (
+          <nav aria-label={menuAdi}>
+            <ul class="as-menu">
+              {menu.map((m) => (
+                <li>
+                  <a href={m.href} aria-current={duz(m.href) === duz(suAn) ? "page" : undefined}>
+                    {m.ad}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )
+      }
+      {
+        eylem && (
+          <a
+            class:list={["as-dugme", { "as-dugme--birincil": eylem.tur !== "ikincil" }, "as-ustbilgi__eylem"]}
+            href={eylem.href}
+          >
+            {eylem.ad}
+          </a>
+        )
+      }
+      {!ustMarka && <slot name="ust-sag" />}
     </div>
-  )
-}
-<header class="as-ustbilgi">
-  <div class="as-sayfa as-ustbilgi__ic">
-    <a class="as-ad" href={adHref}>
-      <slot name="simge" />
-      {ad}
-    </a>
-    {
-      menu.length > 0 && (
-        <nav aria-label={menuAdi}>
-          <ul class="as-menu">
-            {menu.map((m) => (
-              <li>
-                <a href={m.href} aria-current={duz(m.href) === duz(suAn) ? "page" : undefined}>
-                  {m.ad}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )
-    }
-    {
-      eylem && (
-        <a class="as-dugme as-dugme--birincil as-ustbilgi__eylem" href={eylem.href}>
-          {eylem.ad}
-        </a>
-      )
-    }
-    {!ustMarka && <slot name="ust-sag" />}
   </div>
 </header>

@@ -1,0 +1,62 @@
+---
+// Formların ortak kabuğu: sonuç iletileri (`#<durum>`, betiksiz de görünür), bal kovası, Turnstile ve gönder
+// düğmesi. Alanlar yuvaya yazılır (Alan.astro). Ortam değişkeni okumaz: her şey özellikle gelir.
+// Sunucu sözleşmesi: form gönderimine 303 `…#<durum>`, JSON isteğine `{ durum, alanlar? }`.
+import type { Durum } from "../form/durumlar.ts";
+
+interface Props {
+  /** POST uç adresi. */
+  uc: string;
+  /** Bal kovasının kimlik öneki (sayfada form başına tek). */
+  kimlik: string;
+  /** Gizli alanlar, ör. { dil: "tr", tur: "iletisim" }. */
+  gizli?: Record<string, string>;
+  durumlar: Durum[];
+  /** Turnstile herkese açık site anahtarı; verilmezse kutu ve betiği basılmaz. */
+  siteAnahtari?: string;
+  /** Turnstile kutusunun dili. */
+  dil?: string;
+  metinler: {
+    dugme: string;
+    gonderiliyor: string;
+    balKovasi: string;
+    /** Betik kapalıyken gösterilen uyarı (yalnız Turnstile varken gerekir). */
+    jsGerekli?: string;
+    /** Düğmenin üstündeki söz (ör. yazılanla ne yapılacağı). */
+    bilgi?: string;
+  };
+}
+
+const { uc, kimlik, gizli = {}, durumlar, siteAnahtari, dil, metinler } = Astro.props;
+---
+
+<div class="as-formkabugu">
+  <div role="status" data-durumlar>
+    {
+      durumlar.map(([ileti, cumle, iyi]) => (
+        <p id={ileti} class:list={["as-durum", "as-not", iyi ? "as-not--olur" : "as-not--uyari"]} tabindex="-1">
+          {cumle}
+        </p>
+      ))
+    }
+  </div>
+  <form method="post" action={uc} accept-charset="utf-8" class="as-yigin" data-gonderiliyor={metinler.gonderiliyor}>
+    {Object.entries(gizli).map(([ad, deger]) => <input type="hidden" name={ad} value={deger} />)}
+    <slot />
+    <div hidden>
+      <label for={`${kimlik}-web`}>{metinler.balKovasi}</label>
+      <input id={`${kimlik}-web`} name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+    {siteAnahtari && <div class="cf-turnstile" data-sitekey={siteAnahtari} data-language={dil} />}
+    {metinler.jsGerekli && <noscript><p class="as-not as-not--uyari">{metinler.jsGerekli}</p></noscript>}
+    {metinler.bilgi && <p>{metinler.bilgi}</p>}
+    <p><button type="submit" class="as-dugme as-dugme--birincil as-dugme--buyuk">{metinler.dugme}</button></p>
+  </form>
+</div>
+{siteAnahtari && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />}
+
+<script>
+  import { formlariKur } from "../form/istemci.ts";
+
+  formlariKur();
+</script>

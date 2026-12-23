@@ -1,0 +1,50 @@
+---
+// Form alanı: görünür etiket, isteğe bağlı yardım sözü ve altında hata cümlesi. `denetim` verilirse alan
+// zorunludur ve betik hatayı burada gösterir (`bos` ve `yanlis` cümleleri).
+interface Props {
+  ad: string;
+  kimlik: string;
+  etiket: string;
+  tur?: "text" | "email" | "number" | "textarea" | "secim";
+  /** `secim` için [değer, görünen ad] çiftleri. */
+  secenekler?: [deger: string, ad: string][];
+  otomatik?: string;
+  yardim?: string;
+  denetim?: "metin" | "eposta" | "eposta-telefon";
+  bos?: string;
+  yanlis?: string;
+  enUzun?: number;
+}
+
+const { ad, kimlik, etiket, tur = "text", secenekler = [], otomatik, yardim, denetim, bos, yanlis, enUzun } =
+  Astro.props;
+const ortak = {
+  id: kimlik,
+  name: ad,
+  class: "as-girdi",
+  autocomplete: otomatik,
+  required: denetim !== undefined,
+  maxlength: enUzun,
+  "data-denetim": denetim,
+  "data-bos": bos,
+  "data-yanlis": yanlis,
+  "aria-describedby": yardim ? `${kimlik}-yardim` : undefined,
+};
+---
+
+<div class="as-alan">
+  <label for={kimlik}>{etiket}</label>
+  {
+    tur === "textarea" ? (
+      <textarea {...ortak} rows="6" />
+    ) : tur === "secim" ? (
+      <select id={kimlik} name={ad} class="as-girdi">
+        {secenekler.map(([deger, gorunen]) => <option value={deger}>{gorunen}</option>)}
+      </select>
+    ) : (
+      <input {...ortak} type={tur} min={tur === "number" ? "1" : undefined} />
+    )
+  }
+  {yardim && <small id={`${kimlik}-yardim`}>{yardim}</small>}
+  {denetim && <p class="as-hata" id={`${kimlik}-hata`} role="alert" hidden></p>}
+</div>
