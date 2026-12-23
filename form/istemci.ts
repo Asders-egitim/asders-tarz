@@ -164,7 +164,7 @@ function epostaBagi(form: HTMLFormElement, adres: string, konu: string): string 
 
 /** Robot denetimi betiği; sayfa açılışında değil, formla ilk etkileşimde yüklenir. */
 const BETIK = "https://challenges.cloudflare.com/turnstile/v0/api.js";
-/** Belirteç bu sürede gelmezse yedek yola geçilir. */
+/** "Gönder"den sonra belirteç en çok bu kadar beklenir. */
 const BEKLEME_SINIRI = 15_000;
 const BEKLEME_ARALIGI = 100;
 
@@ -267,24 +267,40 @@ function kur(kabuk: HTMLElement): void {
   const denetimiIste = (): void => {
     if (!kutu || istendi) return;
     istendi = true;
+    // Kutunun yeri betik yüklenirken ayrılır: çizilince sayfa kaymasın.
+    kutu.setAttribute("data-yer", "");
     void betigiYukle().then((acildi) => {
       if (acildi) return;
       acilamadi = true;
+      kutu.removeAttribute("data-yer");
       yedek.kapat();
     });
   };
   for (const tur of ["focusin", "pointerdown", "touchstart", "input"]) {
     form.addEventListener(tur, denetimiIste, { passive: true });
   }
-  /** Gönderimden önce belirteç beklenir. False: gönderilmez, yedek yol açıldı. */
+  /** Düğmenin yanındaki canlı bölge. */
+  const soyle = (cumle = ""): void => {
+    if (bekleme) bekleme.textContent = cumle;
+  };
+  /** Gönderimden önce belirteç beklenir. False: gönderilmez. */
   const denetimHazir = async (): Promise<boolean> => {
     if (!kutu || belirtec(kutu)) return true;
     denetimiIste();
-    if (bekleme) bekleme.textContent = bekleme.dataset.bekleme ?? "";
+    soyle(bekleme?.dataset.bekleme);
     const geldi = await belirtecBekle(kutu, () => acilamadi);
-    if (bekleme) bekleme.textContent = "";
-    // Yedek yolu olmayan formda karar sunucunundur.
-    if (geldi || !kabuk.querySelector("[data-yedek-uyari]")) return true;
+    soyle();
+    if (geldi) return true;
+    // Betik açık ama belirteç yok: kutu henüz işaretlenmemiş olabilir. Form kullanılır kalır; belirteç sonradan
+    // gelirse kendiliğinden gönderilmez, ziyaretçi yeniden "Gönder"e basar.
+    if (!acilamadi && "turnstile" in window) {
+      soyle(bekleme?.dataset.tamamlanmadi);
+      (kutu as HTMLElement).focus();
+      kutu.scrollIntoView({ block: "center" });
+      return false;
+    }
+    // Denetim açılamadı. Yedek yolu olmayan formda karar sunucunundur.
+    if (!kabuk.querySelector("[data-yedek-uyari]")) return true;
     yedek.kapat();
     uyarida();
     return false;
@@ -306,6 +322,7 @@ function kur(kabuk: HTMLElement): void {
       return;
     }
     goster(durumlar, ""); // önceki sonuç iletisi yeni denemede kalmaz
+    soyle();
     if (!alanlarUygun()) return;
     kilitle(true);
     // Beklerken yazılan değişmiş olabilir: alanlar yeniden denetlenir.

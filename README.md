@@ -83,9 +83,12 @@ Node 22.18 ya da üstü ve `npm ci` gerekir. Test karşıtlık oranlarını, ren
 Sitenin kodunda değişiklik gerekmez.
 
 - Turnstile betiği artık sayfa açılışında değil, ziyaretçi formla ilk etkileşime girdiğinde (odak, dokunma, yazma) yüklenir; iki formda tek betik eklenir. CSP değişmez.
-- "Gönder"e belirteç hazır olmadan basılırsa düğmenin yanında "Robot denetimi hazırlanıyor…" yazar (isteğe bağlı `metinler.denetimBekleniyor`), belirteç gelince gönderim sürer. 15 saniyede gelmezse yedek yol açılır (`yedek` verilmemişse form eskisi gibi gönderilir, kararı sunucu verir).
+- "Gönder"e belirteç hazır olmadan basılırsa düğmenin yanında "Robot denetimi hazırlanıyor…" yazar (isteğe bağlı `metinler.denetimBekleniyor`), belirteç gelince gönderim sürer.
+- 15 saniyede belirteç gelmezse ve betik açıksa (kutu işaretlenmemiş olabilir) form kullanılır kalır: odak kutuya gider, "Robot denetimi tamamlanmadı. Yukarıdaki kutuyu işaretleyip yeniden gönderin." yazar (isteğe bağlı `metinler.denetimTamamlanmadi`). Sonradan gelen belirteçle kendiliğinden gönderilmez.
+- Yedek yol yalnız betik açılamazsa (yükleme hatası ya da 15 saniyede `window.turnstile` oluşmaması) açılır; `yedek` verilmemişse form eskisi gibi gönderilir, kararı sunucu verir.
+- Kutunun yeri (65 px) betik yüklenirken ayrılır.
 - "Robot denetimi açılamadı" uyarısı sayfa açılışında değil, yükleme denemesi başarısız olunca çıkar.
-- Sitenin uçtan uca testleri güncellenir: sahte Turnstile kutuya dolu belirteç koymalı, yoksa gönderim 15 saniye bekleyip yedek yola geçer; engellenmiş denetimin uyarısını arayan test önce bir alana odaklanmalıdır.
+- Sitenin uçtan uca testleri güncellenir: sahte Turnstile kutuya dolu belirteç koymalı, yoksa gönderim 15 saniye bekler ve gitmez; engellenmiş denetimin uyarısını arayan test önce bir alana odaklanmalıdır.
 
 ```js
 // page.route ile verilen sahte api.js

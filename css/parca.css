@@ -1240,6 +1240,22 @@ textarea.as-girdi {
   }
 }
 
+/* Robot denetimi kutusunun yeri, betiği yüklenirken ayrılır (betik `data-yer` koyar). Satır yüksekliği 0:
+   çerçevenin altında satır boşluğu kalmaz, kutu ayrılan boyda kalır. */
+.as-formkabugu .cf-turnstile[data-yer] {
+  min-height: 65px;
+  line-height: 0;
+}
+
+/* Denetim sözü düğmenin altında kendi satırında. */
+.as-formkabugu [data-bekleme] {
+  display: block;
+}
+
+.as-formkabugu [data-bekleme]:not(:empty) {
+  margin-block-start: var(--as-bosluk-3);
+}
+
 .as-formkabugu p {
   max-width: none;
 }

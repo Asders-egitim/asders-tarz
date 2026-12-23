@@ -12,12 +12,14 @@ function alan(ad, { dataset = {}, value = '', kutu = true, yardim = false } = {}
   return { girdi, kutu: kutu ? new Oge({ id: `f-${ad}-hata`, hidden: true }) : undefined };
 }
 
+const TAMAMLANMADI = 'Robot denetimi tamamlanmadı. Yukarıdaki kutuyu işaretleyip yeniden gönderin.';
 const BETIK = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
 
 /** Sahte Turnstile kutusu: `belirtec` dolunca gizli alan değeri verir. */
 function turnstileKutusu() {
   const kutu = new Oge({ belirtec: '' });
   kutu.querySelector = () => (kutu.belirtec ? { value: kutu.belirtec } : null);
+  kutu.scrollIntoView = () => {};
   return kutu;
 }
 
@@ -26,7 +28,7 @@ function kur(alanlar, yanit, ek = {}) {
   const iletiler = [durum('gonderildi', 'Teşekkürler.'), durum('gecersiz-telefon', 'Telefon yanlış.'), durum('gecersiz-ad', 'Adınız boş kaldı.'), durum('gecersiz-iletisim-yanlis', 'Adres yanlış.'), durum('hata', 'Gönderilemedi.')];
   const girdiler = alanlar.map((a) => a.girdi);
   const dugme = new Oge({ textContent: 'Gönder', parentElement: new Oge() });
-  const bekleme = new Oge({ dataset: { bekleme: 'Robot denetimi hazırlanıyor…' } });
+  const bekleme = new Oge({ dataset: { bekleme: 'Robot denetimi hazırlanıyor…', tamamlanmadi: TAMAMLANMADI } });
   const form = new Oge({
     querySelectorAll: (secici) => (secici === '[data-denetim]' ? girdiler.filter((g) => g.dataset.denetim) : girdiler),
     querySelector: (secici) => {
@@ -348,11 +350,10 @@ test('beklerken alan boşaltılırsa gönderilmez, hata alanın altında', async
   assert.equal(sayfa.dugme.disabled, false);
 });
 
-test('belirteç 15 saniyede gelmezse yedek yol: istek gitmez, odak uyarıda', async (t) => {
+test('betik 15 saniyede hiç açılmazsa kalıcı yedek yol: istek gitmez, odak uyarıda', async (t) => {
   t.mock.timers.enable({ apis: ['setTimeout'] });
   const { uyari } = robotKur();
   await gonder();
-  await yuklendi();
   await gecir(t, 14_900);
   assert.equal(uyari.hidden, true);
   await gecir(t, 200);
@@ -363,12 +364,45 @@ test('belirteç 15 saniyede gelmezse yedek yol: istek gitmez, odak uyarıda', as
   assert.equal(sayfa.istekler.length, 0);
 });
 
-test('yedek yol verilmemişse süre dolunca form gönderilir: karar sunucunun', async (t) => {
+for (const yedek of [true, false]) {
+  test(`betik açık, belirteç yok (yedek ${yedek ? 'var' : 'yok'}): söz yazılır, odak kutuda, form kullanılır, kendiliğinden gitmez`, async (t) => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const { uyari, kutu } = robotKur({ yedek });
+    await gonder();
+    await yuklendi();
+    await gecir(t, 15_100);
+    assert.equal(sayfa.bekleme.textContent, TAMAMLANMADI);
+    assert.equal(Oge.odakli, kutu);
+    assert.equal(sayfa.dugme.disabled, false);
+    assert.equal(sayfa.dugme.textContent, 'Gönder');
+    assert.notEqual(sayfa.dugme.parentElement.hidden, true);
+    if (uyari) assert.equal(uyari.hidden, true);
+    // Kutu sonradan işaretlendi: ziyaretçi basmadan bir şey gitmez.
+    kutu.belirtec = 'belirtec';
+    await gecir(t, 20_000);
+    assert.equal(sayfa.istekler.length, 0);
+    await gonder();
+    assert.equal(sayfa.istekler.length, 1);
+    assert.equal(sayfa.bekleme.textContent, '');
+  });
+}
+
+test('yedek yol verilmemiş ve betik açılamamışsa form gönderilir: karar sunucunun', async (t) => {
   t.mock.timers.enable({ apis: ['setTimeout'] });
   robotKur({ yedek: false });
   await gonder();
   await gecir(t, 15_100);
   assert.equal(sayfa.istekler.length, 1);
+});
+
+test('kutunun yeri betik istenirken ayrılır, açılamazsa bırakılır', async () => {
+  const { kutu } = robotKur();
+  assert.equal(kutu.hasAttribute('data-yer'), false);
+  yay(sayfa.form, 'focusin');
+  assert.equal(kutu.hasAttribute('data-yer'), true);
+  yay(sayfa.betikler[0], 'error');
+  await tur();
+  assert.equal(kutu.hasAttribute('data-yer'), false);
 });
 
 test('beklerken betik açılamazsa süre beklenmeden yedek yol', async (t) => {

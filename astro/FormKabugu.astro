@@ -33,6 +33,8 @@ interface Props {
     ozet?: string;
     /** "Gönder"e robot denetimi hazır olmadan basılınca düğmenin yanında gösterilen söz. */
     denetimBekleniyor?: string;
+    /** Robot denetimi açık ama süresinde tamamlanmadıysa aynı yerde gösterilen söz. */
+    denetimTamamlanmadi?: string;
   };
 }
 
@@ -85,11 +87,20 @@ const bol = (cumle: string): [once: string, sonra: string] => {
       <label for={`${kimlik}-web`}>{metinler.balKovasi}</label>
       <input id={`${kimlik}-web`} name="website" type="text" tabindex="-1" autocomplete="off" />
     </div>
-    {siteAnahtari && <div class="cf-turnstile" data-sitekey={siteAnahtari} data-language={dil} />}
+    {siteAnahtari && <div class="cf-turnstile" tabindex="-1" data-sitekey={siteAnahtari} data-language={dil} />}
     {metinler.bilgi && <p>{metinler.bilgi}</p>}
     <p>
       <button type="submit" class="as-dugme as-dugme--birincil as-dugme--buyuk">{metinler.dugme}</button>
-      {siteAnahtari && <span role="status" data-bekleme={metinler.denetimBekleniyor ?? "Robot denetimi hazırlanıyor…"} />}
+      {siteAnahtari && (
+        <span
+          role="status"
+          data-bekleme={metinler.denetimBekleniyor ?? "Robot denetimi hazırlanıyor…"}
+          data-tamamlanmadi={
+            metinler.denetimTamamlanmadi ??
+            "Robot denetimi tamamlanmadı. Yukarıdaki kutuyu işaretleyip yeniden gönderin."
+          }
+        />
+      )}
     </p>
   </form>
 </div>
