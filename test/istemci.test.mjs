@@ -100,6 +100,15 @@ test('sunucunun alan hatası: alanın altına yazılır, odak alana gider, üstt
   assert.equal(tel.girdi.getAttribute('aria-describedby'), 'f-telefon-yardim');
 });
 
+test('hatalı alan görünümün ortasına kaydırılır (ekran klavyesi açıkken de görünsün)', async () => {
+  const ad = alan('ad', { dataset: { denetim: 'metin', bos: 'Adınızı yazın.' } });
+  const kaydirmalar = [];
+  ad.girdi.closest = () => ({ scrollIntoView: (ayar) => kaydirmalar.push(ayar) });
+  kur([ad], { durum: 'gonderildi' });
+  await gonder();
+  assert.deepEqual(kaydirmalar, [{ block: 'center' }]);
+});
+
 test('data-kodlar: alan adından farklı sunucu kodu o alana gider', async () => {
   const adres = alan('adres', { dataset: { denetim: 'eposta-telefon', kodlar: 'iletisim-bos iletisim-yanlis' }, value: 'ad@ornek.com' });
   kur([adres], { durum: 'gecersiz', alanlar: ['iletisim-yanlis'] });

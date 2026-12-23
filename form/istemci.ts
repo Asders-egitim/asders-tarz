@@ -54,10 +54,13 @@ function sunucuHatasiniSil(girdi: Girdi): void {
   isaretle(girdi, false, onceki);
 }
 
-/** Alana dönülür; sarmalı (etiket, kutu, hata sözü) ekran klavyesi açıkken de görünür kalır. */
+/**
+ * Alana dönülür; sarmalı (etiket, kutu, hata sözü) görünümün ortasına gelir. Ekran klavyesi açıkken alt kenar
+ * örtülüdür: "nearest" alanı tam oraya, klavyenin kenarına bırakır.
+ */
 function odakla(girdi: Girdi): void {
   girdi.focus();
-  girdi.closest(".as-alan")?.scrollIntoView({ block: "nearest" });
+  girdi.closest(".as-alan")?.scrollIntoView({ block: "center" });
 }
 
 /**
