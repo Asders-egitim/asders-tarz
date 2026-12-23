@@ -29,7 +29,7 @@
   text-align: start;
 }
 
-/* Bantsız tek kâğıt akışı: alternatif zemin yok, bölümleri ince çizgi ayırır (arası 48 px).
+/* Bantsız tek kâğıt akışı: alternatif zemin yok, bölümleri ince çizgi ayırır (çizginin üstü 48, altı 32 px).
    <div class="as-akis"><div class="as-sayfa as-sayfa--dar"><section>…</section><section>…</section></div></div> */
 .as-akis {
   padding-block: var(--as-bosluk-7);
@@ -37,8 +37,8 @@
 }
 
 .as-akis section + section {
-  margin-top: var(--as-bosluk-5);
-  padding-top: var(--as-bosluk-5);
+  margin-top: var(--as-bosluk-7);
+  padding-top: var(--as-bosluk-6);
   border-top: 1px solid var(--as-cizgi-ince);
 }
 
@@ -92,13 +92,23 @@
   --as-yigin-boslugu: var(--as-bosluk-2);
 }
 
-/* Bölüm başlığının altı her yerde aynı: 48 px (yığın boşluğu bunun içinden sayılır). */
+/* Geniş düzende bölüm başlığının altı 48 px (yığın boşluğu bunun içinden sayılır). */
 .as-yigin > h2:first-child:not(:last-child) {
   margin-bottom: calc(var(--as-bosluk-7) - var(--as-yigin-boslugu));
 }
 
+/* Okuma akışında (iç sayfalar) başlık kendi metnine yakın durur: altı 16 px, üstü en az üç katı.
+   Başlığın hangi bölüme ait olduğu boşluktan okunur. */
+.as-akis * + h2 {
+  margin-top: var(--as-bosluk-6);
+}
+
 .as-akis h2:not(:last-child) {
-  margin-bottom: var(--as-bosluk-7);
+  margin-bottom: var(--as-bosluk-4);
+}
+
+.as-akis .as-yigin > h2:not(:last-child) {
+  margin-bottom: calc(var(--as-bosluk-4) - var(--as-yigin-boslugu));
 }
 
 .as-ortali {
@@ -154,6 +164,57 @@
 
   .as-ikili--ters {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+
+/* İçindekiler: <nav class="as-icindekiler" aria-label="…"><ul><li><a href="#…">. Dar ekranda üstte, akışta;
+   80rem'den geniş ekranda yanda yapışır. Yan sütun için sarmal: <div class="as-sayfa as-yanli">nav + içerik. */
+.as-icindekiler ul {
+  columns: 17rem 2;
+  column-gap: var(--as-bosluk-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Üstte dururken içerikle arasında bölüm boşluğu kadar yer kalır. */
+.as-icindekiler {
+  margin-bottom: var(--as-bosluk-6);
+}
+
+.as-icindekiler li {
+  max-width: none;
+  margin: 0;
+  break-inside: avoid;
+}
+
+.as-icindekiler a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-block: var(--as-bosluk-2);
+  color: var(--as-metin);
+  line-height: var(--as-satir-siki);
+}
+
+@media (min-width: 80rem) {
+  .as-yanli {
+    display: grid;
+    grid-template-columns: 16rem minmax(0, var(--as-sayfa-dar));
+    gap: var(--as-bosluk-7);
+    align-items: start;
+  }
+
+  .as-icindekiler {
+    margin-bottom: 0;
+    position: sticky;
+    top: var(--as-bosluk-5);
+    max-height: calc(100vh - 2 * var(--as-bosluk-5));
+    overflow: auto;
+  }
+
+  .as-icindekiler ul {
+    columns: auto;
   }
 }
 
@@ -436,11 +497,18 @@
 
 /* Not: okurun atlamaması gereken tek cümle. Renk tek başına durum taşımaz; başında söz olur. */
 .as-not {
+  max-width: none;
   padding: var(--as-bosluk-4) var(--as-bosluk-5);
   border-inline-start: 4px solid var(--as-vurgu);
   border-radius: var(--as-kose-md);
   background: var(--as-vurgu-zemin);
   color: var(--as-metin);
+}
+
+/* Renkli notta bağlantı notun mürekkebiyle yazılır (7:1). */
+.as-not--uyari a:not(.as-dugme),
+.as-not--olur a:not(.as-dugme) {
+  color: inherit;
 }
 
 .as-not--uyari {
@@ -565,6 +633,19 @@
   font-weight: 600;
 }
 
+/* Telefon: iç boşluk kısılır, menü tek satıra sığmaya çalışır; sığmazsa alt satıra geçer. */
+@media (max-width: 30rem) {
+  .as-menu {
+    column-gap: var(--as-bosluk-1);
+  }
+
+  .as-menu a {
+    justify-content: center;
+    min-width: 2.75rem;
+    padding-inline: var(--as-bosluk-1);
+  }
+}
+
 /* Üst marka şeridi: ürün sitelerinin en üstünde, ince. "Bir ASDers ürünü". Sayfanın en karşıt ögesi değildir. */
 .as-ustserit {
   border-bottom: 1px solid var(--as-cizgi-ince);
@@ -610,7 +691,8 @@
   }
 }
 
-.as-altbilgi h2 {
+.as-altbilgi h2,
+.as-altbilgi__baslik {
   margin-bottom: var(--as-bosluk-3);
   font-family: var(--as-yazi-arac);
   font-size: var(--as-boy-3);
@@ -651,13 +733,16 @@
   color: var(--as-soluk);
 }
 
-.as-imza p {
-  max-width: none;
-}
-
 .as-imza a {
   color: var(--as-metin);
   font-weight: 600;
+}
+
+/* İmzadaki bağlantı da 44 px hedeftir (cümlenin içinde dursa bile). */
+.as-imza a:not(.as-baglanti--tek) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
 }
 
 /* ------------------------------------------------------------------ adımlar */
@@ -732,7 +817,7 @@
 .as-buyut > a {
   display: grid;
   gap: var(--as-bosluk-2);
-  justify-items: center;
+  justify-items: start; /* "Büyüt" altındaki görsel altı yazısıyla aynı hizada */
   font-weight: 600;
 }
 
@@ -756,6 +841,7 @@
   background: var(--as-kagit);
   color: var(--as-metin);
   box-shadow: var(--as-kot-4);
+  overscroll-behavior: contain;
 }
 
 .as-pencere[open] {
@@ -768,24 +854,116 @@
   background: rgba(16, 24, 40, 0.72);
 }
 
-.as-pencere__kapat {
-  align-self: flex-end;
+/* Pencere açıkken arkadaki sayfa tekerlek, ok tuşu ya da parmakla kaymaz; kaydırma çubuğunun yeri boş
+   kalır, sayfa yana oynamaz. */
+@media screen {
+  html:has(.as-pencere[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+    background: #535964; /* boş kalan çubuk yeri karartıyla aynı görünsün */
+  }
+}
+
+/* Düğmeler kaydırma kabının dışındadır: görsel nereye kaydırılırsa kaydırılsın görünür. */
+.as-pencere__ust {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--as-bosluk-2) var(--as-bosluk-3);
+}
+
+.as-pencere__ipucu {
+  display: none;
+  flex: 1 1 7rem;
+  color: var(--as-soluk);
+  line-height: var(--as-satir-siki);
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .as-pencere:not([data-sigdir]) .as-pencere__ipucu {
+    display: block;
+  }
 }
 
 .as-pencere__ic {
+  flex: 1 1 auto;
+  min-width: 0;
   min-height: 0;
   overflow: auto;
+  overscroll-behavior: contain;
 }
 
 .as-pencere__ic img {
   margin-inline: auto;
 }
 
-/* Telefonda sığdırılmış görsel büyümüş sayılmaz: geniş çizilir, parmakla kaydırılır. */
-@media (max-width: 43.99rem) {
-  .as-pencere__ic img {
+/* Ölçüsü verilen görsel o ölçüde durur: sığmazsa küçülmez, iki yöne kaydırılır. */
+.as-pencere__ic img[width] {
+  max-width: none;
+}
+
+/* "Sığdır": görselin tamamı görünür. Seçicinin gücü sitelerin pencere genişliği kuralını geçer. */
+.as-pencere[data-sigdir] {
+  height: calc(100% - 2rem);
+}
+
+.as-pencere[data-sigdir] .as-pencere__ic {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.as-pencere[data-sigdir] .as-pencere__ic > img[width] {
+  flex: 1 1 0;
+  width: 100%;
+  max-width: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+/* Küçük pencere ya da dokunmatik cihaz (telefon, tablet, yüksek büyütme): kenarsız tam ekran. */
+@media (max-width: 43.99rem), (max-height: 30rem), (hover: none) and (pointer: coarse) {
+  .as-pencere,
+  .as-pencere[data-sigdir] {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: var(--as-bosluk-2);
+    border: 0;
+    border-radius: 0;
+  }
+
+  .as-pencere[open] {
+    gap: var(--as-bosluk-2);
+  }
+
+  /* Ölçüsü verilmemiş görsel: sığdırılmış görsel büyümüş sayılmaz, geniş çizilir. */
+  .as-pencere__ic img:not([width]) {
     width: 48rem;
     max-width: none;
+  }
+}
+
+/* Alçak ve yatay: düğmeler yanda durur, görsel yüksekliğin hepsini alır. */
+@media (max-height: 30rem) and (min-width: 40rem) {
+  .as-pencere[open] {
+    flex-direction: row-reverse;
+  }
+
+  .as-pencere__ust {
+    flex-direction: column-reverse;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: flex-end;
+    max-width: 9.5rem;
+  }
+
+  .as-pencere__ipucu {
+    flex: none;
   }
 }
 
@@ -807,9 +985,10 @@
   gap: var(--as-bosluk-4);
   min-height: 3.75rem;
   padding: var(--as-bosluk-3);
-  font-size: var(--as-boy-4);
+  font-size: var(--as-boy-3);
   font-weight: 600;
   line-height: var(--as-satir-siki);
+  text-wrap: pretty;
   list-style: none;
   cursor: pointer;
 }
@@ -822,6 +1001,7 @@
 .as-sss summary > :is(h2, h3, h4) {
   margin: 0;
   font: inherit;
+  text-wrap: pretty;
 }
 
 /* Çapa bağlantısıyla gelinen soru (<details id="...">). */
@@ -920,13 +1100,38 @@ textarea.as-girdi {
   box-shadow: inset 0 0 0 1px var(--as-engel);
 }
 
+/* "Sınıra geldiniz" sözü (Alan `sinirSozu`): yazı sınıra yaklaşınca görünür. */
+.as-sinir {
+  color: var(--as-soluk);
+}
+
+/* Alçak ekran (ekran klavyesi açık): mesaj kutusu kısalır; etiket, kutu ve hata birlikte sığar. */
+@media (max-height: 30rem) {
+  textarea.as-girdi {
+    height: 6rem;
+    min-height: 6rem;
+  }
+}
+
 .as-hata {
   color: var(--as-engel-murekkep);
   font-size: var(--as-boy-3);
   font-weight: 600;
 }
 
-/* Form kabuğu (FormKabugu.astro): sonuç iletileri, sonra form. */
+/* Form kabuğu (FormKabugu.astro): sonuç iletileri, sonra form. Yedek yolu (`yedek`) olan formda betik yoksa
+   "Gönder" gizlidir: robot denetimi betiksiz geçilemez. */
+.as-formkabugu > [data-yedek-uyari],
+.as-formkabugu > noscript > p {
+  margin-bottom: var(--as-bosluk-5);
+}
+
+@media (scripting: none) {
+  .as-formkabugu[data-yedek] button[type="submit"] {
+    display: none;
+  }
+}
+
 .as-formkabugu p {
   max-width: none;
 }
@@ -1055,7 +1260,8 @@ textarea.as-girdi {
   .as-ustbilgi,
   .as-altbilgi,
   .as-ustserit,
-  .as-dugmeler {
+  .as-dugmeler,
+  .as-buyut__soz {
     display: none;
   }
 

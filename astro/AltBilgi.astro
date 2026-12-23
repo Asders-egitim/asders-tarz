@@ -24,10 +24,10 @@ const { sutunlar, telif, ad = "Alt bilgi" } = Astro.props;
   <div class="as-sayfa">
     <nav class="as-altbilgi__ic" aria-label={ad}>
       {
-        sutunlar.map((s) => (
+        sutunlar.map((s, i) => (
           <div>
-            <h2>{s.baslik}</h2>
-            <ul>
+            <p class="as-altbilgi__baslik" id={`as-altbilgi-${i}`}>{s.baslik}</p>
+            <ul aria-labelledby={`as-altbilgi-${i}`}>
               {s.baglantilar.map((b) => (
                 <li>
                   <a href={b.href}>{b.ad}</a>

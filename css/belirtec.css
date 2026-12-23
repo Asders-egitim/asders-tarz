@@ -115,7 +115,7 @@
   /* ---- Yerleşim. Tek eksen, ortalı. */
   --as-sayfa: 72rem;
   --as-sayfa-dar: 46rem;
-  --as-olcu: 62ch;
+  --as-olcu: 35rem; /* yaklaşık 68 harf; "ch" Plex'te sütundan geniş kalıyordu */
   --as-kenar-boslugu: clamp(1rem, 4vw, 2.5rem);
 
   /* ---- Hareket. Kontrol hızlı cevap verir; düzlem daha ağır kayar. */
