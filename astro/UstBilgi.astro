@@ -12,6 +12,14 @@ interface Baglanti {
   href: string;
 }
 
+interface MenuOgesi extends Baglanti {
+  /**
+   * Etkin görünüm. Verilmezse adres belirler; verilirse bu belirler. `aria-current="page"` yine yalnız hedef şu
+   * anki sayfaysa yazılır; yalnız bölüm üyeliğinde `"true"`.
+   */
+  etkin?: boolean | undefined;
+}
+
 type Eylem = Baglanti & { tur?: "birincil" | "ikincil" };
 
 interface Satir {
@@ -22,7 +30,7 @@ interface Satir {
   /** Ad bağlantısının ekran okuyucudaki adı (ör. "ASDers, ana sayfa"). Görünen adla başlamalıdır. */
   adEtiketi?: string;
   /** En çok dört öğe. */
-  menu?: Baglanti[];
+  menu?: MenuOgesi[];
   /** Gezintinin ekran okuyucudaki adı. Öntanım: genel satırda "Site", ürün satırında ürünün adı. */
   menuAdi?: string;
 }
@@ -55,7 +63,7 @@ type Props = {
       /** Ad bağlantısının ekran okuyucudaki adı. Görünen adla başlamalıdır. */
       adEtiketi?: string;
       /** En çok dört öğe; `menuSigdir` ile beş. */
-      menu?: Baglanti[];
+      menu?: MenuOgesi[];
       /** Menünün ekran okuyucudaki adı. */
       menuAdi?: string;
       /**
@@ -81,6 +89,11 @@ const secili = (href: string, bolum?: string): "page" | "true" | undefined => {
   if (duz(href) === duz(suAn)) return "page";
   return bolum !== undefined && duz(href) === duz(bolum) ? "true" : undefined;
 };
+/** `etkin` verilmişse o belirler; ekran okuyucuya başka bir sayfa "şu anki sayfa" diye söylenmez. */
+const isaret = ({ href, etkin }: MenuOgesi, bolum?: string): "page" | "true" | undefined => {
+  if (etkin === false) return undefined;
+  return secili(href, bolum) ?? (etkin ? "true" : undefined);
+};
 for (const satir of [genel, urun]) {
   if (satir?.menu && satir.menu.length > 4) throw new Error(`UstBilgi: "${satir.ad}" satırında en çok dört bağlantı olur.`);
 }
@@ -100,7 +113,7 @@ for (const satir of [genel, urun]) {
               <ul class="as-menu">
                 {genel.menu.map((m) => (
                   <li>
-                    <a href={m.href} aria-current={secili(m.href, urun?.adHref)}>
+                    <a href={m.href} aria-current={isaret(m, urun?.adHref)}>
                       {m.ad}
                     </a>
                   </li>
@@ -122,7 +135,7 @@ for (const satir of [genel, urun]) {
                 <ul class="as-menu">
                   {urun.menu.map((m) => (
                     <li>
-                      <a href={m.href} aria-current={secili(m.href)}>
+                      <a href={m.href} aria-current={isaret(m)}>
                         {m.ad}
                       </a>
                     </li>
@@ -170,7 +183,7 @@ for (const satir of [genel, urun]) {
               <ul class="as-menu">
                 {menu.map((m) => (
                   <li>
-                    <a href={m.href} aria-current={duz(m.href) === duz(suAn) ? "page" : undefined}>
+                    <a href={m.href} aria-current={isaret(m)}>
                       {m.ad}
                     </a>
                   </li>

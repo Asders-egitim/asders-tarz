@@ -96,6 +96,21 @@ test('ürün ana sayfasında genel satırdaki ürün bağlantısı "page"; `eyle
   assert.match(html, /<a class="as-dugme as-ustbilgi__eylem"/);
 });
 
+test('`etkin`: verilirse o belirler; "page" yalnız hedef şu anki sayfaysa, bölüm üyeliğinde "true"', () => {
+  const urunler = { ad: 'Ürünler', href: '/tr/#urunler' };
+  const genel = (oge) => ({ ...GENEL, menu: [oge] });
+  const im = (cagri, href = urunler.href) => new RegExp(`<a href="${href}"( aria-current="([a-z]+)")?>`).exec(ciz(cagri))[2];
+  const urunSayfasi = { urun: URUN, suAn: '/tr/cizelge/lisans/' };
+  assert.equal(im({ ...urunSayfasi, genel: genel(urunler) }), undefined);
+  assert.equal(im({ ...urunSayfasi, genel: genel({ ...urunler, etkin: true }) }), 'true');
+  assert.equal(im({ genel: genel({ ad: 'İletişim', href: '/tr/iletisim/', etkin: true }), suAn: '/tr/iletisim' }, '/tr/iletisim/'), 'page');
+  assert.equal(im({ genel: genel({ ad: 'Çizelge', href: '/tr/cizelge/', etkin: false }), urun: URUN, suAn: '/tr/cizelge/' }, '/tr/cizelge/'), undefined);
+  // Ürün satırı ve tek satır düzeni de aynı alanı okur.
+  const yardim = { ad: 'Yardım', href: '/tr/cizelge/yardim/', etkin: true };
+  assert.equal(im({ genel: GENEL, urun: { ...URUN, menu: [yardim] }, suAn: '/tr/cizelge/yardim/soru/' }, yardim.href), 'true');
+  assert.equal(im({ ad: 'ASDers', adHref: '/tr/', menu: [{ ...urunler, etkin: true }], suAn: '/tr/cizelge/' }), 'true');
+});
+
 test('satır başına en çok dört bağlantı: beşincisinde derleme kırılır', () => {
   const bes = menu(5);
   assert.throws(() => ciz({ genel: { ...GENEL, menu: bes } }), /en çok dört/);

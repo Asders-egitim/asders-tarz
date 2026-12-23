@@ -27,6 +27,8 @@ Anlatı sesi IBM Plex Serif’tir: sitelerde h1, h2 ve kurucu notu. Araç sesi I
 - Böyle yapılır: bölüm başlığı Serif, altındaki adımlar ve düğme Sans.
 - Böyle yapılmaz: düğmeyi ya da tabloyu Serif ile yazmak.
 
+Dar kesim (IBM Plex Sans Condensed, `--as-yazi-dar`) üçüncü bir ses değildir: yalnız ürün önizlemesinin içinde, ürünün gerçek ekranı orada onu kullandığı için yazılır. Site başlığında, metninde ya da menüsünde kullanılmaz; `css/yazi-condensed.css` yalnız önizlemesi olan sayfada yüklenir.
+
 ### Tek hareket
 
 Kendiliğinden oynayan şey yoktur. Sayfada tek orkestra anı olur ve onu okur bir düğmeye basarak başlatır. Gerisi yalnız dokunulunca cevap verir. Hareketi azalt ayarı hepsini durdurur.

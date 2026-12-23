@@ -82,7 +82,7 @@ ASDers sayfasında `urun` verilmez ve üst bilgi tek satır olur. Koyu görünü
 |---|---|
 | `genel` | `{ ad, adHref, adEtiketi?, menu?, menuAdi? }`. İki satırlı düzeni açar. `menuAdi` öntanımı "Site". |
 | `urun` | `{ ad, adHref, adEtiketi?, menu?, menuAdi?, eylem? }`. İkinci satır. `menuAdi` öntanımı ürünün adı. `eylem` `{ ad, href, tur? }`; `tur` "birincil" (öntanım) ya da "ikincil". |
-| `suAn` | Şu anki yol. Eşleşen bağlantı `aria-current="page"` alır. Ürün sayfasında genel satırın ürün bağlantısı (`urun.adHref`) `aria-current="true"` alır. |
+| `suAn` | Şu anki yol. Eşleşen bağlantı `aria-current="page"` alır. Ürün sayfasında genel satırın ürün bağlantısı (`urun.adHref`) `aria-current="true"` alır. Menü ögesi `etkin` verirse o belirler (aşağıda). |
 | `eylem-dokunmatik` yuvası | Ürün satırındadır; dokunmatik tablette eylem düğmesinin yerine geçer. |
 | `simge`, `ust-sag` yuvaları | Genel satırdadır (adın önü ve satırın sonu). |
 
@@ -91,6 +91,14 @@ ASDers sayfasında `urun` verilmez ve üst bilgi tek satır olur. Koyu görünü
 - Yükseklik ("Ürünler / Biz kimiz / İletişim" ve dört ürün bağlantısıyla ölçüldü): iki satır 1366 ve 820’de 111 px, 390 ve 360’ta 119, 320’de 163; tek satır 1366’da 63, 820’de 61, 390 ve 360’ta 45, 320’de 89. Ölçüler [tasarım dili, "Üst bilgi: iki satır"](docs/TASARIM-DILI.md) bölümünde.
 - Ürün eylemi telefonda gizlidir; fareli ekranda 448 px ve üstünde (büyük yakınlaştırma) görünür ve sığmazsa alt satıra iner. Dar tabletteki dokunmatik yuvası "Bağlantıyı kendinize gönderin" ile 744 px’in altında kendi satırına geçer.
 - Paket `<html>` üstünde sınıf (`.js` gibi) istemez; betiksiz hâl `@media (scripting: none)` ve `<noscript>` ile çözülür, satır içi betik ve stil yoktur.
+
+**Menü ögesinde `etkin` (isteğe bağlı).** `{ ad, href, etkin? }`. Genel satırdaki "Ürünler" gibi bir bağlantı ürün sayfalarında etkin görünsün diye:
+
+```astro
+const genel = { ad: "ASDers", adHref: "/tr/", menu: [{ ad: "Ürünler", href: "/tr/#urunler", etkin: Boolean(urun) }] };
+```
+
+`true`: öge etkin görünür; hedefi şu anki sayfaysa `aria-current="page"`, değilse `aria-current="true"`. Gerekçe: "page" ekran okuyucuya "bu bağlantı bulunduğunuz sayfa" der; bölümün bağlantısı başka bir yere götürür. "true" yalnız "bunun içindesiniz" demektir. `false`: işaret konmaz. Alan verilmezse davranış yukarıdaki gibidir.
 
 `ad` + `menu` ile yapılan 0.2.2 çağrıları (`adEtiketi`, `menuSigdir`, `eylem`, `eylem-dokunmatik`, `ustMarka`) aynı çıktıyı verir.
 
@@ -203,7 +211,23 @@ Node 22.18 ya da üstü ve `npm ci` gerekir. Yerleşim ölçüleri (`test/tarayi
 
 ## Türkçe yazı yüzü alt kümeleri
 
-`yazi/ibm-plex-sans-turkce-wght-normal.woff2` (100-700) ve `yazi/ibm-plex-serif-turkce-{400,500,600}-normal.woff2`, latin-ext dosyalarından `pyftsubset` ile kesildi. Kapsadıkları: Ğ ğ (U+011E-011F), İ (U+0130), Ş ş (U+015E-015F), ₺ (U+20BA). ı ve öteki Türkçe harfler latin dosyasındadır. latin-ext dosyaları başka diller için durur ve Türkçe sayfada inmez. Alt kümeleri ön yüklemeyin (ölçümde ilk boyamayı geciktirdi).
+`yazi/ibm-plex-sans-turkce-wght-normal.woff2` (100-700), `yazi/ibm-plex-serif-turkce-{400,500,600}-normal.woff2` ve `yazi/ibm-plex-sans-condensed-turkce-{400,600,700}-normal.woff2`, latin-ext dosyalarından `pyftsubset` ile kesildi. Kapsadıkları: Ğ ğ (U+011E-011F), İ (U+0130), Ş ş (U+015E-015F), ₺ (U+20BA). ı ve öteki Türkçe harfler latin dosyasındadır. latin-ext dosyaları başka diller için durur ve Türkçe sayfada inmez. Alt kümeleri ön yüklemeyin (ölçümde ilk boyamayı geciktirdi).
+
+## Dar yazı: IBM Plex Sans Condensed
+
+Yalnız ürün önizlemesinin içinde (aygıt çerçevesindeki canlı örnek): ASDers Çizelge ders kartlarını bu kesimle yazar. Site metninde kullanılmaz ve `hepsi.css`’e girmez; önizlemesi olan sayfa ayrıca yükler:
+
+```js
+import "@asders/tarz/css/yazi-condensed.css";
+```
+
+```css
+.onizleme .ders-karti {
+  font-family: var(--as-yazi-dar);
+}
+```
+
+Ağırlıklar 400, 600 ve 700; başka ağırlık yoktur. Dosyalar `@fontsource/ibm-plex-sans-condensed` 5.3.1’den kopyalandı (lisans `yazi/OFL-IBM-Plex-Condensed.txt`), paketin bağımlılığı değildir. Ağırlık başına latin 19-20 KB, latin-ext 15-16 KB, Türkçe alt küme 2,4-2,5 KB; Türkçe sayfada yalnız latin ve Türkçe iner (kullanılan ağırlık başına yaklaşık 22 KB). Dokuz dosyanın toplamı 111 KB.
 
 ## 0.2.2’den 0.3.0’a
 

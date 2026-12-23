@@ -44,6 +44,37 @@ const sayfa = (govde) =>
   `<link rel="stylesheet" href="/css/hepsi.css"><link rel="stylesheet" href="/css/urun/cizelge.css"></head>` +
   `<body>${govde}<script src="/js/tema.js"></script></body></html>`;
 const TUR = { css: 'text/css', js: 'text/javascript', woff2: 'font/woff2' };
+test('dar kesim: Türkçe harflerin her biri 400, 600 ve 700’de IBM Plex Sans Condensed ile çizilir', { skip: atla }, async () => {
+  const METIN = 'ğşıİçöü ĞŞÇÖÜ';
+  const baglam = await tarayici.newContext();
+  await baglam.route('**/*', async (yol) => {
+    const { pathname } = new URL(yol.request().url());
+    if (pathname === '/') {
+      const govde = [400, 600, 700].map((w) => `<p id="a${w}" style="font:${w} 20px var(--as-yazi-dar)">${METIN}</p>`).join('');
+      return yol.fulfill({
+        contentType: 'text/html; charset=utf-8',
+        body: `<!doctype html><html lang="tr"><head><meta charset="utf-8"><link rel="stylesheet" href="/css/yazi-condensed.css"></head><body>${govde}</body></html>`,
+      });
+    }
+    await yol.fulfill({ contentType: TUR[pathname.split('.').pop()], body: await readFile(new URL(`..${pathname}`, import.meta.url)) });
+  });
+  const s = await baglam.newPage();
+  await s.goto('http://tarz.test/');
+  await s.evaluate(() => document.fonts.ready);
+  const cdp = await baglam.newCDPSession(s);
+  await cdp.send('DOM.enable');
+  await cdp.send('CSS.enable');
+  const { root } = await cdp.send('DOM.getDocument');
+  for (const w of [400, 600, 700]) {
+    const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector: `#a${w}` });
+    const { fonts } = await cdp.send('CSS.getPlatformFontsForNode', { nodeId });
+    // Yedek yazıya düşen tek harf bile olsa listede paketin olmayan bir yüz görünür.
+    assert.deepEqual(fonts.filter((f) => !f.isCustomFont || !/Plex ?Sans ?Cond/i.test(f.familyName + f.postScriptName)), [], String(w));
+    assert.equal(fonts.reduce((t, f) => t + f.glyphCount, 0), METIN.length, String(w));
+  }
+  await baglam.close();
+});
+
 const ARALIK = '*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}';
 
 async function olc(ad, genislik, { dokunma = false, aralik = false } = {}) {
