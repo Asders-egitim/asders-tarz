@@ -4,8 +4,8 @@ ASDers’in ortak tarz paketi. Tasarım dilinin adı "Masa ve Kâğıt". Siteler
 
 İçinde:
 
-- `css/`: belirteçler, temel, parçalar ve ürün vurguları
-- `astro/`: üst ve alt bilgi, form parçaları, iletişim listesi, görsel büyütme (betiği `buyut-istemci.ts`)
+- `css/`: belirteçler, temel, parçalar, aygıt çerçeveleri ve ürün vurguları
+- `astro/`: üst ve alt bilgi, form parçaları, iletişim listesi, görsel büyütme (betiği `buyut-istemci.ts`), aygıt çerçevesi
 - `form/`: form kuralları, iletişim yolları, Turnstile anahtarı kuralı ve form istemci betiği (TypeScript)
 - `metin/`: Türkçe yazım düzeni (`yazimDuzelt`, isteğe bağlı)
 - `yazi/`: IBM Plex yazı yüzleri ve Türkçe alt kümeleri (lisansı yanında)
@@ -92,6 +92,71 @@ ASDers sayfasında `urun` verilmez ve üst bilgi tek satır olur. Koyu tema yaln
 
 `ad` + `menu` ile yapılan 0.2.2 çağrıları (`adEtiketi`, `menuSigdir`, `eylem`, `eylem-dokunmatik`, `ustMarka`) aynı çıktıyı verir.
 
+## Aygıt çerçeveleri (`as-aygit`)
+
+Ürünü gösterirken kullanılır: canlı örnek ya da ekran görüntüsü bilgisayar ekranında, öğretmenin okuduğu PDF telefonda, panoya asılan program kâğıtta. Stil `css/aygit.css`’tedir (`hepsi.css` içinde). Betik yoktur.
+
+```astro
+---
+import Aygit from "@asders/tarz/astro/Aygit.astro";
+---
+
+<div class="as-sahne">
+  <Aygit tur="ekran" baslik="ASDers Çizelge" ad="Bilgisayar ekranı">
+    <CanliOrnek />
+  </Aygit>
+  <Aygit tur="telefon" ad="Öğretmenin telefonu">
+    <OgretmenProgrami />
+  </Aygit>
+</div>
+
+<Aygit tur="kagit" yatay tutturma="igne" ad="Panodaki kâğıt" adGorunur>
+  <img src={kagit.src} alt="Mezun Sayısal A’nın haftalık programı" width="560" height="396" />
+</Aygit>
+```
+
+| Özellik | Anlamı |
+|---|---|
+| `tur` | `"ekran"`, `"telefon"` ya da `"kagit"` (zorunlu; başkasında derleme kırılır). |
+| `ad` | Çerçevenin adı. Görünmez okunur; `adGorunur` verilirse altında yazar. |
+| `baslik` | Yalnız ekran: üst çubuktaki pencere adı. |
+| `kaydir` | Yalnız telefon, öntanım `true`: uzun içerik çerçevenin içinde kayar ve kaydırma kabı klavyeyle odaklanır (`role="region"`). `false`: telefon içerik kadar uzar, odak durağı olmaz. |
+| `tutturma`, `yatay` | Yalnız kâğıt: `"igne"` ya da `"bant"`; A4 yatay. |
+| `class` | Sitenin kendi sınıfı. |
+
+Düz HTML ile (bileşenin çıktısı):
+
+```html
+<figure class="as-aygit as-aygit--ekran" aria-label="Bilgisayar ekranı">
+  <div class="as-aygit__govde">
+    <p class="as-aygit__baslik">ASDers Çizelge</p>
+    <div class="as-aygit__ic">…</div>
+  </div>
+  <span class="as-aygit__ayak" aria-hidden="true"></span>
+</figure>
+
+<figure class="as-aygit as-aygit--telefon">
+  <div class="as-aygit__govde">
+    <span class="as-aygit__hoparlor" aria-hidden="true"></span>
+    <div class="as-aygit__ic" tabindex="0" role="region" aria-label="Öğretmenin telefonu">…</div>
+  </div>
+</figure>
+
+<figure class="as-aygit as-aygit--kagit">
+  <div class="as-aygit__govde">
+    <span class="as-aygit__tutturma as-aygit__tutturma--bant" aria-hidden="true"></span>
+    <div class="as-aygit__ic">…</div>
+  </div>
+  <figcaption class="as-aygit__ad">Panodaki kâğıt</figcaption>
+</figure>
+```
+
+- İçerik küçültülmez. Ekran ve kâğıt içeriğe sarılır (en çok 72rem; kâğıt dikken 40rem, yatayken 56rem), telefon 280 px’tir (260-320 arası, `--aygit-genislik`).
+- Ekranda kenar boşluğu yoktur: canlı örnek kendi boşluğunu getirir. Telefonda 12, kâğıtta 32 px vardır; `--aygit-bosluk` ile değişir. Telefonda ve ekranda tek başına duran `img` / `picture` kenara dayanır. Görsele `width` ve `height` verin; telefona dar kırpım koyun.
+- İçerik dar ekrana kendisi uymalıdır: çerçeve sığmayan bir ızgarayı küçültmez. Örneğin sütunları ve kısaltmaları pencereye değil kutusuna (`@container`) bağlıysa ekran ile telefon yan yanayken de doğru dizilir.
+- 40rem’den dar ekranda ekran ince bir kenara iner, telefon çerçevesiz bir karta döner; 320 px’te çerçeve yoktur. 30rem’den alçak pencerede telefon içinde kaydırılmaz.
+- `.as-sahne` bir ekran ile bir telefonu 1320 px ve üstünde yan yana, altında alt alta dizer. `.as-sayfa`’nın **içine** koymayın: kendi yan boşluğu vardır ve yan yanayken 1272 px’e genişler.
+
 ## Sürümleme
 
 - Değer düzeltmesi: yama (0.1.1)
@@ -113,6 +178,8 @@ Node 22.18 ya da üstü ve `npm ci` gerekir. Test karşıtlık oranlarını, ren
 ## 0.2.2’den 0.3.0’a
 
 Ürünün adı **ASDers Çizelge** oldu (kısa adı "Çizelge") ve ürün sayfaları asders.net altına taşınıyor. Etiketi `#v0.3.0` yapmak kod değişikliği istemez: eski çağrılar ve eski vurgu adı çalışır. Davranışı değişen tek yer betiksiz formdur (aşağıda).
+
+**Yeni, isteğe bağlı:** aygıt çerçeveleri (`Aygit.astro`, `.as-aygit`, `.as-sahne`; yukarıda). Kullanmayan sitede bir şey değişmez.
 
 **Takma adlar:**
 

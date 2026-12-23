@@ -27,6 +27,16 @@
       /* Ayrılmış vurgulardan biri (Petrol) ile giydirilmiş örnek ekran: ürün dosyası yalnız bu dört satırı yazar. */
       .petrol { --as-vurgu: #00556a; --as-vurgu-koyu: #003f4f; --as-vurgu-zemin: #d8eff8; --as-vurgu-ustu: #ffffff; }
       .kaydir { overflow-x: auto; }
+      /* Aygıt örneğinin içeriği: çerçeve kenar boşluğunu içerikten bekler. */
+      .program { display: grid; gap: var(--as-bosluk-1); grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .program b { font-size: var(--as-boy-3); text-align: center; }
+      .program .as-kutu { align-items: center; min-height: 3.25rem; padding-inline: 0; }
+      .ekran-ic { padding: var(--as-bosluk-4); }
+      .gunler { display: grid; gap: var(--as-bosluk-3); margin: 0; padding: 0; list-style: none; }
+      .gunler li { display: grid; margin: 0; padding-bottom: var(--as-bosluk-2); border-bottom: 1px solid var(--as-cizgi); }
+      .kagitlar { align-items: start; }
+      #aygitlar > .as-sahne { margin-top: var(--as-bosluk-7); }
+      @media (max-width: 20rem) { .ekran-ic { padding: var(--as-bosluk-2); } .as-aygit .as-tablo :is(th, td) { padding-inline: var(--as-bosluk-1); overflow-wrap: anywhere; } }
     </style>
   </head>
   <body>
@@ -74,6 +84,72 @@
           <div class="as-kagit as-kagit--yuksek as-yigin">
             <p><strong>Burası kâğıt.</strong> Okunan her şey burada durur.</p>
           </div>
+        </div>
+      </section>
+
+      <section class="as-bolum as-bolum--masa" id="aygitlar">
+        <div class="as-sayfa as-yigin as-ortali">
+          <h2>Aygıt çerçeveleri</h2>
+          <p>Ürünü gösterirken kullanılır. İçerik küçültülmez, çerçeve ona sarılır.</p>
+        </div>
+        <!-- Aygit.astro çıktısı. .as-sahne .as-sayfa’nın içine konmaz. -->
+        <div class="as-sahne">
+          <figure class="as-aygit as-aygit--ekran" aria-label="Bilgisayar ekranı">
+            <div class="as-aygit__govde">
+              <p class="as-aygit__baslik">ASDers Çizelge</p>
+              <div class="as-aygit__ic">
+                <div class="ekran-ic as-yigin">
+                  <p><strong>Örnek:</strong> Mezun Sayısal A, haftalık program</p>
+                  <div class="program"><b>Pzt</b><b>Sal</b><b>Çar</b><b>Per</b><b>Cum</b><div class="as-kutu" data-renk="1">Mat</div><div class="as-kutu" data-renk="5">Tür</div><div class="as-kutu" data-renk="2">Fiz</div><div class="as-kutu" data-renk="3">Kim</div><div class="as-kutu" data-renk="1">Mat</div><div class="as-kutu" data-renk="1">Mat</div><div class="as-kutu" data-renk="4">Biy</div><div class="as-kutu" data-renk="1">Mat</div><div class="as-kutu" data-renk="5">Tür</div><div class="as-kutu" data-renk="2">Fiz</div><div class="as-kutu" data-renk="5">Tür</div><div class="as-kutu" data-renk="1">Mat</div><div class="as-kutu" data-renk="3">Kim</div><div class="as-kutu" data-renk="4">Biy</div><div class="as-kutu" data-renk="6">Tar</div><div class="as-kutu" data-renk="2">Fiz</div><div class="as-kutu" data-renk="6">Tar</div><div class="as-kutu" data-renk="5">Tür</div><div class="as-kutu" data-renk="1">Mat</div><div class="as-kutu" data-renk="3">Kim</div></div>
+                </div>
+              </div>
+            </div>
+            <span class="as-aygit__ayak" aria-hidden="true"></span>
+          </figure>
+          <figure class="as-aygit as-aygit--telefon">
+            <div class="as-aygit__govde">
+              <span class="as-aygit__hoparlor" aria-hidden="true"></span>
+              <div class="as-aygit__ic" tabindex="0" role="region" aria-label="Öğretmenin telefonu">
+                <div class="as-yigin">
+                  <p><strong>Örnek PDF: Ayşe Hoca</strong></p>
+                  <ul class="gunler"><li><strong>Pazartesi</strong><span>09.00-10.40</span><span>Mezun Sayısal A</span></li><li><strong>Salı</strong><span>10.50-12.30</span><span>12 Sayısal B</span></li><li><strong>Çarşamba</strong><span>09.00-10.40</span><span>Mezun Sayısal A</span></li><li><strong>Perşembe</strong><span>13.30-15.10</span><span>11 Sayısal A</span></li><li><strong>Cuma</strong><span>09.00-10.40</span><span>12 Sayısal B</span></li><li><strong>Cumartesi</strong><span>10.50-12.30</span><span>Soru çözümü</span></li><li><strong>Pazar</strong><span>13.30-15.10</span><span>Deneme sınavı</span></li></ul>
+                </div>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="as-bolum">
+        <div class="as-sayfa as-izgara as-izgara--2 kagitlar">
+          <figure class="as-aygit as-aygit--kagit">
+            <div class="as-aygit__govde">
+              <span class="as-aygit__tutturma as-aygit__tutturma--igne" aria-hidden="true"></span>
+              <div class="as-aygit__ic">
+                <div class="as-yigin">
+                  <h3>Mezun Sayısal A</h3>
+                  <table class="as-tablo"><thead><tr><th>Gün</th><th>İlk ders</th></tr></thead><tbody><tr><td>Pazartesi</td><td>Matematik</td></tr><tr><td>Salı</td><td>Fizik</td></tr><tr><td>Çarşamba</td><td>Türkçe</td></tr><tr><td>Perşembe</td><td>Kimya</td></tr><tr><td>Cuma</td><td>Biyoloji</td></tr></tbody></table>
+                </div>
+              </div>
+            </div>
+            <figcaption class="as-aygit__ad">Panodaki kâğıt (iğneli)</figcaption>
+          </figure>
+          <figure class="as-aygit as-aygit--kagit as-aygit--yatay">
+            <div class="as-aygit__govde">
+              <span class="as-aygit__tutturma as-aygit__tutturma--bant" aria-hidden="true"></span>
+              <div class="as-aygit__ic"><img src="gorsel.svg" alt="Üç günlük örnek ders ızgarası" width="560" height="400" /></div>
+            </div>
+            <figcaption class="as-aygit__ad">Yatay kâğıtta görsel (bantlı)</figcaption>
+          </figure>
+        </div>
+        <div class="as-sayfa as-yigin" style="margin-top: var(--as-bosluk-7)">
+          <figure class="as-aygit as-aygit--ekran">
+            <div class="as-aygit__govde">
+              <div class="as-aygit__ic"><img src="gorsel.svg" alt="Üç günlük örnek ders ızgarası" width="560" height="400" /></div>
+            </div>
+            <span class="as-aygit__ayak" aria-hidden="true"></span>
+            <figcaption class="as-aygit__ad">Yalnız görsel taşıyan ekran: çerçeve görsele sarılır</figcaption>
+          </figure>
         </div>
       </section>
 

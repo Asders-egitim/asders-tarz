@@ -1,0 +1,46 @@
+---
+// Aygıt çerçevesi (stili css/aygit.css): bilgisayar ekranı, telefon ya da A4 kâğıt. İçerik varsayılan yuvadan
+// gelir (canlı örnek, liste, tablo, img, picture ya da Buyut) ve küçültülmez. Betik ve satır içi stil yoktur.
+interface Props {
+  tur: "ekran" | "telefon" | "kagit";
+  /**
+   * Çerçevenin adı ("Bilgisayar ekranı", "Öğretmenin telefonu", "Panodaki kâğıt"). Görünmez ad olarak
+   * okunur; `adGorunur` verilirse altında yazar.
+   */
+  ad?: string;
+  adGorunur?: boolean;
+  /** Yalnız ekran: üst çubuktaki pencere adı (örneğin "ASDers Çizelge"). */
+  baslik?: string;
+  /**
+   * Yalnız telefon. Öntanım: uzun içerik çerçevenin içinde kayar; kaydırma kabı klavyeyle odaklanır.
+   * `false` verilirse telefon içerik kadar uzar ve odak durağı eklenmez.
+   */
+  kaydir?: boolean;
+  /** Yalnız kâğıt: panoya tutturma izi. */
+  tutturma?: "igne" | "bant";
+  /** Yalnız kâğıt: A4 yatay. */
+  yatay?: boolean;
+  class?: string;
+}
+
+const { tur, ad, adGorunur = false, baslik, kaydir = true, tutturma, yatay = false, class: sinif } = Astro.props;
+if (!["ekran", "telefon", "kagit"].includes(tur)) throw new Error(`Aygit: tur "ekran", "telefon" ya da "kagit" olmalı, gelen: ${tur}`);
+
+const telefon = tur === "telefon";
+const kayar = telefon && kaydir;
+// Kayan telefonda ad kaydırma kabındadır; çerçeveye de verilseydi ekran okuyucu iki kez okurdu.
+const cerceveAdi = !adGorunur && !kayar ? ad : undefined;
+---
+
+<figure class:list={["as-aygit", `as-aygit--${tur}`, { "as-aygit--uzar": telefon && !kaydir, "as-aygit--yatay": tur === "kagit" && yatay }, sinif]} aria-label={cerceveAdi}>
+  <div class="as-aygit__govde">
+    {telefon && <span class="as-aygit__hoparlor" aria-hidden="true"></span>}
+    {tur === "kagit" && tutturma && <span class={`as-aygit__tutturma as-aygit__tutturma--${tutturma}`} aria-hidden="true"></span>}
+    {tur === "ekran" && baslik && <p class="as-aygit__baslik">{baslik}</p>}
+    <div class="as-aygit__ic" tabindex={kayar ? "0" : undefined} role={kayar ? "region" : undefined} aria-label={kayar ? ad || "Telefon ekranı" : undefined}>
+      <slot />
+    </div>
+  </div>
+  {tur === "ekran" && <span class="as-aygit__ayak" aria-hidden="true"></span>}
+  {ad && adGorunur && <figcaption class="as-aygit__ad">{ad}</figcaption>}
+</figure>

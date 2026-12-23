@@ -170,6 +170,8 @@ Kaynak `css/belirtec.css`. Bu tablo ondan üretildi. Kullanan taraf ham değeri 
 | `.as-altbilgi`, `__ic`, `.as-imza` | Sitenin sonu | Uygulamanın içi |
 | `.as-adimlar` | Gerçek bir sıra | Sırasız özellik listesi |
 | `.as-ekran` | Gerçek uygulama görüntüsü ve sözü | Stok çizim, küçültülmüş tam ekran |
+| `.as-aygit` (`--ekran`, `--telefon`, `--kagit`; `Aygit.astro`) | Ürünü aygıtın içinde göstermek (bölüm 10) | Süs olarak, metnin ya da formun çevresinde |
+| `.as-sahne` | Bir ekran ile bir telefon: 1320 px ve üstünde yan yana, altında alt alta | İkiden çok nesne, sekme |
 | `.as-icindekiler`, `.as-yanli` | Uzun sayfanın bölüm listesi; 80rem’den geniş ekranda yanda yapışır | Kısa sayfa |
 | `.as-pencere`, `.as-buyut` (`Buyut.astro`) | Görseli aynı sayfada büyütmek: gerçek boy, "Sığdır", "Kapat"; telefonda "Tamamını gör" ile sığdırılmış açılır | Form ya da uyarı kutusu |
 | `.as-sss` | Sık sorulanlar (`details`; soru `summary` içinde `h3`, her soruya `id`) | Herkesin okuması gereken bilgiyi saklamak |
@@ -237,3 +239,18 @@ Bordo elendi: kırmızıya yakın durur ve hata gibi okunabilir.
 - Kırpım yaklaşık 560×400 CSS px’tir ve 1:1 basılır; arayüz yazısı küçültülmez.
 - Telefon için ayrı, dar bir kırpım alınır.
 - Görsele basınca aynı sayfada büyük hâli gerçek boyda açılır, iki yöne kaydırılır, "Sığdır" ile pencereye sığar (`Buyut.astro`); altında 18 px sözü olur. Pencere açıkken arkadaki sayfa kaymaz.
+
+## 10. Aygıt çerçeveleri
+
+Çerçeve, görülen şeyin nerede görüldüğünü anlatır: program bilgisayarda hazırlanır, PDF telefonda okunur, kâğıt panoya asılır. Üç tür vardır: **ekran** (ince koyu kenar, boyun ve ayak; istenirse pencere adı), **telefon** (yuvarlak gövde, hoparlör çizgisi), **kâğıt** (A4, hafif gölge; istenirse iki iğne ya da bant). Akıllı tahta için `tahta` ileride eklenecek.
+
+**Ne zaman:** ürünün kendisini gösterirken (canlı örnek, gerçek ekran görüntüsü, gerçek çıktı).
+
+**Ne zaman değil:** süs için, metnin, formun, fiyatın ya da sık sorulanların çevresinde; ürünün çalışmadığı bir aygıtı çalışıyor gibi göstermek için (Çizelge telefonda kullanılmaz: telefonda yalnız gönderilen PDF durur ve yanında bu yazar).
+
+- İçerik küçültülmez (`transform: scale` yok). Sığmayan şey küçültülmez, kırpılır ya da dar ekran için ayrıca hazırlanır.
+- Gerçekçi aygıt çizimi, marka izi, çentik, kamera adası, üç renkli pencere noktası ve sahte adres çubuğu yoktur.
+- Anlam biçime değil söze dayanır: çerçevenin adı ya da yanındaki başlık neyin gösterildiğini söyler.
+- Bir sahnede en çok iki nesne: ekran ve telefon. Sekme yok, kendiliğinden hareket yok.
+- Telefon görünümü eşitleme izlenimi vermez: gönderildiğini düşündüren bildirim ve saat çubuğu konmaz.
+- Dar ekranda çerçeve incelir, 320 px’te kalkar; zorlanmış renkte kenar çizgisiyle görünür; baskıda süsler basılmaz.
