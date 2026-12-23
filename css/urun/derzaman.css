@@ -1,0 +1,15 @@
+/* Derzaman'ın vurgusu: çivit. Uygulamadaki --accent dörtlüsünün aynısı.
+   Bir ürün dosyası yalnız bu dört satırı (ve koyu temadaki eşlerini) yazar. */
+:root {
+  --as-vurgu: #373bdb;
+  --as-vurgu-koyu: #2a20bc;
+  --as-vurgu-zemin: #e1ecff;
+  --as-vurgu-ustu: #ffffff;
+}
+
+:root[data-tema="koyu"] {
+  --as-vurgu: #8eb2ff;
+  --as-vurgu-koyu: #b5d5ff;
+  --as-vurgu-zemin: #1b2857;
+  --as-vurgu-ustu: #070d25;
+}

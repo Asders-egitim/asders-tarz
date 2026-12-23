@@ -1,0 +1,783 @@
+/* ASDers ortak tarzı: parçalar. Hepsi `as-` önekli sınıf; React'te de Astro'da da aynı çalışır.
+   Bir türev yeni kural yazmaz, değişken değiştirir (ör. .as-dugme--birincil yalnız --dugme-* atar). */
+
+/* ------------------------------------------------------------------ yerleşim */
+
+.as-sayfa {
+  width: 100%;
+  max-width: var(--as-sayfa);
+  margin-inline: auto;
+  padding-inline: var(--as-kenar-boslugu);
+}
+
+.as-sayfa--dar {
+  max-width: var(--as-sayfa-dar);
+}
+
+/* Bölüm: sayfanın bir yatay dilimi. Zemin düzlemini söyler; öntanım kâğıt. */
+.as-bolum {
+  padding-block: var(--as-bosluk-8);
+  background: var(--as-kagit);
+}
+
+.as-bolum--arac {
+  background: var(--as-arac);
+}
+
+/* Masa: yalnız ilk ekran ve kapanış. Üstünde yalnız --as-metin okunur (soluk yazı 7:1'i tutmaz). */
+.as-bolum--masa {
+  background: var(--as-masa);
+}
+
+.as-bolum--siki {
+  padding-block: var(--as-bosluk-7);
+}
+
+@media (min-width: 60rem) {
+  .as-bolum {
+    padding-block: var(--as-bosluk-9);
+  }
+
+  .as-bolum--siki {
+    padding-block: var(--as-bosluk-8);
+  }
+}
+
+/* Dikey yığın: çocukların arasına eşit boşluk. */
+.as-yigin {
+  display: flex;
+  flex-direction: column;
+  gap: var(--as-yigin-boslugu, var(--as-bosluk-4));
+}
+
+.as-yigin--genis {
+  --as-yigin-boslugu: var(--as-bosluk-6);
+}
+
+.as-yigin--dar {
+  --as-yigin-boslugu: var(--as-bosluk-2);
+}
+
+.as-ortali {
+  align-items: center;
+  text-align: center;
+}
+
+.as-ortali > p {
+  margin-inline: auto;
+}
+
+/* Eşit modüllü ızgara. Dar ekranda tek sütun; sütun sayısı hep simetrik. */
+.as-izgara {
+  display: grid;
+  gap: var(--as-bosluk-5);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 44rem) {
+  .as-izgara--2,
+  .as-izgara--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 60rem) {
+  .as-izgara--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .as-izgara--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Yan yana söz ve görsel; dar ekranda alt alta. --ters görseli sola alır. */
+.as-ikili {
+  display: grid;
+  gap: var(--as-bosluk-6);
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 60rem) {
+  .as-ikili {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--as-bosluk-8);
+  }
+
+  .as-ikili--ters > :first-child {
+    order: 2;
+  }
+
+  .as-ikili--ters {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+
+/* ------------------------------------------------------------------ yazı */
+
+.as-ilk-baslik {
+  font-size: var(--as-boy-8);
+}
+
+.as-giris {
+  font-size: var(--as-boy-4);
+  line-height: 1.5;
+}
+
+.as-soluk {
+  color: var(--as-soluk);
+}
+
+.as-kucuk {
+  font-size: var(--as-boy-2);
+}
+
+/* Kâğıt başlığı: uygulamadaki panel başlığının aynısı. Solunda vurgu çizgisi durur. */
+.as-serit-baslik {
+  padding-inline-start: var(--as-bosluk-3);
+  border-inline-start: 4px solid var(--as-vurgu);
+  font-family: var(--as-yazi-arac);
+  font-weight: 600;
+  font-size: var(--as-boy-5);
+  line-height: var(--as-satir-siki);
+}
+
+/* ------------------------------------------------------------------ kâğıt */
+
+.as-kagit {
+  padding: var(--as-bosluk-5);
+  border: 1px solid var(--as-cizgi-ince);
+  border-radius: var(--as-kose-lg);
+  background: var(--as-kagit);
+  box-shadow: var(--as-kot-1);
+}
+
+.as-kagit--yuksek {
+  border-color: transparent;
+  box-shadow: var(--as-kot-3);
+}
+
+.as-kagit--genis {
+  padding: var(--as-bosluk-6);
+}
+
+@media (min-width: 60rem) {
+  .as-kagit--genis {
+    padding: var(--as-bosluk-7);
+  }
+}
+
+/* Kâğıt zeminli bölümde kutu: gölge yerine çizgi ve gömük zemin. */
+.as-kagit--duz {
+  background: var(--as-arac);
+  box-shadow: none;
+}
+
+/* ------------------------------------------------------------------ düğme */
+
+.as-dugme {
+  --dugme-zemin: var(--as-kagit);
+  --dugme-yazi: var(--as-metin);
+  --dugme-kenar: var(--as-kenar);
+  --dugme-zemin-ustunde: var(--as-vurgu-zemin);
+  --dugme-kenar-ustunde: var(--as-vurgu);
+  --dugme-yazi-ustunde: var(--as-metin);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--as-bosluk-2);
+  min-height: 3rem; /* 48 px: parmakla ve titreyen elle basılır */
+  padding: var(--as-bosluk-2) var(--as-bosluk-5);
+  border: 1px solid var(--dugme-kenar);
+  border-radius: var(--as-kose-md);
+  background: var(--dugme-zemin);
+  color: var(--dugme-yazi);
+  font-family: var(--as-yazi-arac);
+  font-size: var(--as-boy-3);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color var(--as-sure-hizli) var(--as-yay),
+    border-color var(--as-sure-hizli) var(--as-yay),
+    color var(--as-sure-hizli) var(--as-yay),
+    box-shadow var(--as-sure-hizli) var(--as-yay),
+    transform var(--as-sure-hizli) var(--as-yay);
+}
+
+.as-dugme:hover {
+  border-color: var(--dugme-kenar-ustunde);
+  background: var(--dugme-zemin-ustunde);
+  color: var(--dugme-yazi-ustunde);
+}
+
+.as-dugme:active {
+  transform: translateY(var(--as-basma));
+}
+
+/* Birincil: bir ekranda bir tane, o ekranın ana işi. */
+.as-dugme--birincil {
+  --dugme-zemin: var(--as-vurgu);
+  --dugme-yazi: var(--as-vurgu-ustu);
+  --dugme-kenar: var(--as-vurgu);
+  --dugme-zemin-ustunde: var(--as-vurgu-koyu);
+  --dugme-kenar-ustunde: var(--as-vurgu-koyu);
+  --dugme-yazi-ustunde: var(--as-vurgu-ustu);
+
+  box-shadow: var(--as-kot-1);
+}
+
+.as-dugme--birincil:hover {
+  box-shadow: var(--as-kot-2);
+}
+
+.as-dugme--buyuk {
+  min-height: 3.5rem;
+  padding-inline: var(--as-bosluk-6);
+  font-size: var(--as-boy-4);
+}
+
+.as-dugme[aria-disabled="true"],
+.as-dugme:disabled {
+  border-color: var(--as-kenar);
+  background: var(--as-kagit-gomuk);
+  color: var(--as-soluk);
+  box-shadow: none;
+  cursor: default;
+  transform: none;
+}
+
+.as-dugmeler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--as-bosluk-3);
+  align-items: center;
+}
+
+.as-ortali .as-dugmeler,
+.as-dugmeler--ortali {
+  justify-content: center;
+}
+
+/* ------------------------------------------------------------------ ders kutusu */
+
+/* Uygulamanın program ızgarasındaki kart. Sitelerde tek süs budur: her kutu bir derstir,
+   rengi bir öğretmenin ya da sınıfın kimliğidir. data-renk 1..12. */
+.as-kutu {
+  --kutu-renk: var(--as-kimlik-1);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: var(--as-bosluk-1) var(--as-bosluk-2);
+  border-radius: var(--as-kose-sm);
+  background: var(--kutu-renk);
+  color: var(--as-renk-ustu);
+  font-size: var(--as-boy-1);
+  font-weight: 600;
+  line-height: 1.25;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.as-kutu > small {
+  overflow: hidden;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.as-kutu[data-renk="2"] { --kutu-renk: var(--as-kimlik-2); }
+.as-kutu[data-renk="3"] { --kutu-renk: var(--as-kimlik-3); }
+.as-kutu[data-renk="4"] { --kutu-renk: var(--as-kimlik-4); }
+.as-kutu[data-renk="5"] { --kutu-renk: var(--as-kimlik-5); }
+.as-kutu[data-renk="6"] { --kutu-renk: var(--as-kimlik-6); }
+.as-kutu[data-renk="7"] { --kutu-renk: var(--as-kimlik-7); }
+.as-kutu[data-renk="8"] { --kutu-renk: var(--as-kimlik-8); }
+.as-kutu[data-renk="9"] { --kutu-renk: var(--as-kimlik-9); }
+.as-kutu[data-renk="10"] { --kutu-renk: var(--as-kimlik-10); }
+.as-kutu[data-renk="11"] { --kutu-renk: var(--as-kimlik-11); }
+.as-kutu[data-renk="12"] { --kutu-renk: var(--as-kimlik-12); }
+
+/* Mozaik şeridi: ASDers'in imzası. Kimlik renklerinden küçük kutular, yan yana.
+   Üst markanın kendi rengi yoktur; ürünlerinin renklerini taşır. Süs olduğu için aria-hidden verilir. */
+.as-mozaik {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 3px;
+  height: 0.625rem;
+}
+
+.as-mozaik > span {
+  border-radius: 2px;
+  background: var(--as-kimlik-1);
+}
+
+.as-mozaik > span:nth-child(12n + 2) { background: var(--as-kimlik-8); }
+.as-mozaik > span:nth-child(12n + 3) { background: var(--as-kimlik-3); }
+.as-mozaik > span:nth-child(12n + 4) { background: var(--as-kimlik-11); }
+.as-mozaik > span:nth-child(12n + 5) { background: var(--as-kimlik-7); }
+.as-mozaik > span:nth-child(12n + 6) { background: var(--as-kimlik-6); }
+.as-mozaik > span:nth-child(12n + 7) { background: var(--as-kimlik-12); }
+.as-mozaik > span:nth-child(12n + 8) { background: var(--as-kimlik-9); }
+.as-mozaik > span:nth-child(12n + 9) { background: var(--as-kimlik-10); }
+.as-mozaik > span:nth-child(12n + 10) { background: var(--as-kimlik-4); }
+.as-mozaik > span:nth-child(12n + 11) { background: var(--as-kimlik-5); }
+.as-mozaik > span:nth-child(12n + 12) { background: var(--as-kimlik-2); }
+
+/* ------------------------------------------------------------------ rozet ve not */
+
+.as-rozet {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--as-bosluk-1);
+  padding: 0.125rem var(--as-bosluk-3);
+  border-radius: var(--as-kose-tam);
+  background: var(--as-vurgu-zemin);
+  color: var(--as-metin);
+  font-size: var(--as-boy-2);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.as-rozet--olur { background: var(--as-olur-zemin); color: var(--as-olur-murekkep); }
+.as-rozet--uyari { background: var(--as-uyari-zemin); color: var(--as-uyari-murekkep); }
+.as-rozet--engel { background: var(--as-engel-zemin); color: var(--as-engel-murekkep); }
+
+/* Not: okurun atlamaması gereken tek cümle. Renk tek başına durum taşımaz; başında söz olur. */
+.as-not {
+  padding: var(--as-bosluk-4) var(--as-bosluk-5);
+  border-inline-start: 4px solid var(--as-vurgu);
+  border-radius: var(--as-kose-md);
+  background: var(--as-vurgu-zemin);
+  color: var(--as-metin);
+}
+
+.as-not--uyari {
+  border-color: var(--as-uyari);
+  background: var(--as-uyari-zemin);
+  color: var(--as-uyari-murekkep);
+}
+
+.as-not--olur {
+  border-color: var(--as-olur);
+  background: var(--as-olur-zemin);
+  color: var(--as-olur-murekkep);
+}
+
+/* ------------------------------------------------------------------ üst bilgi */
+
+.as-ustbilgi {
+  position: relative;
+  z-index: 10;
+  border-bottom: 1px solid var(--as-cizgi-ince);
+  background: var(--as-arac);
+}
+
+.as-ustbilgi__ic {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--as-bosluk-3) var(--as-bosluk-5);
+  min-height: 4.25rem;
+  padding-block: var(--as-bosluk-3);
+}
+
+/* Ad işareti: simge + ad. Simge yoksa yalnız ad; yer tutucu çizilmez. */
+.as-ad {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--as-bosluk-2);
+  color: var(--as-metin);
+  font-family: var(--as-yazi-arac);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.as-ad:hover {
+  color: var(--as-metin);
+}
+
+.as-ad > img,
+.as-ad > svg {
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--as-kose-md);
+}
+
+/* Dar ekranda üst bilgideki düğme gizlenir: aynı düğme ilk ekranda zaten durur. */
+@media (max-width: 43.99rem) {
+  .as-ustbilgi__eylem {
+    display: none;
+  }
+
+  .as-dugmeler > .as-dugme--buyuk {
+    flex: 1 1 100%;
+  }
+}
+
+.as-menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--as-bosluk-1) var(--as-bosluk-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.as-menu li {
+  margin: 0;
+}
+
+.as-menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: var(--as-bosluk-2);
+  border-bottom: 3px solid transparent;
+  color: var(--as-metin);
+  font-size: var(--as-boy-2);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.as-menu a:hover {
+  border-bottom-color: var(--as-cizgi-koyu);
+}
+
+/* Seçili sayfa: uygulamadaki seçili sekme gibi 3 px vurgu alt çizgisi. */
+.as-menu a[aria-current="page"] {
+  border-bottom-color: var(--as-vurgu);
+  font-weight: 600;
+}
+
+/* Üst marka şeridi: ürün sitelerinin en üstünde, ince. "Bir ASDers ürünü". */
+.as-ustserit {
+  background: var(--as-metin);
+  color: var(--as-kagit);
+  font-size: var(--as-boy-1);
+}
+
+.as-ustserit__ic {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--as-bosluk-4);
+  min-height: 2.25rem;
+}
+
+.as-ustserit a {
+  color: inherit;
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------------ alt bilgi */
+
+.as-altbilgi {
+  border-top: 1px solid var(--as-cizgi-ince);
+  background: var(--as-arac);
+  font-size: var(--as-boy-2);
+}
+
+.as-altbilgi__ic {
+  display: grid;
+  gap: var(--as-bosluk-6);
+  padding-block: var(--as-bosluk-7);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 44rem) {
+  .as-altbilgi__ic {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.as-altbilgi h2 {
+  margin-bottom: var(--as-bosluk-3);
+  font-family: var(--as-yazi-arac);
+  font-size: var(--as-boy-2);
+  font-weight: 600;
+}
+
+.as-altbilgi ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.as-altbilgi li + li {
+  margin-top: 0;
+}
+
+.as-altbilgi li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  color: var(--as-metin);
+  text-decoration: none;
+}
+
+.as-altbilgi li a:hover {
+  text-decoration: underline;
+}
+
+.as-imza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--as-bosluk-2) var(--as-bosluk-5);
+  padding-block: var(--as-bosluk-5);
+  border-top: 1px solid var(--as-cizgi);
+  color: var(--as-soluk);
+}
+
+.as-imza p {
+  max-width: none;
+}
+
+.as-imza a {
+  color: var(--as-metin);
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------------ adımlar */
+
+/* Gerçek bir sıra olduğunda kullanılır: numara bir kutunun içinde durur. */
+.as-adimlar {
+  display: grid;
+  gap: var(--as-bosluk-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: adim;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 60rem) {
+  .as-adimlar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.as-adimlar > li {
+  max-width: none;
+  margin: 0;
+  counter-increment: adim;
+}
+
+.as-adimlar h3 {
+  margin-bottom: var(--as-bosluk-2);
+  font-size: var(--as-boy-4);
+}
+
+.as-adimlar > li::before {
+  content: counter(adim);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: var(--as-bosluk-4);
+  border-radius: var(--as-kose-md);
+  background: var(--as-kimlik-8);
+  color: var(--as-renk-ustu);
+  font-size: var(--as-boy-4);
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.as-adimlar > li:nth-child(3n + 2)::before { background: var(--as-kimlik-7); }
+.as-adimlar > li:nth-child(3n + 3)::before { background: var(--as-kimlik-9); }
+
+/* ------------------------------------------------------------------ ekran çerçevesi */
+
+/* Gerçek uygulama görüntüsü: kâğıt gibi durur, altında sözü olur. Küçültülmüş tam ekran konmaz;
+   okunacak kadar kırpılmış parça konur. */
+.as-ekran {
+  display: grid;
+  gap: var(--as-bosluk-3);
+}
+
+.as-ekran > img,
+.as-ekran > picture > img {
+  width: 100%;
+  border: 1px solid var(--as-cizgi);
+  border-radius: var(--as-kose-lg);
+  background: var(--as-kagit);
+  box-shadow: var(--as-kot-3);
+}
+
+.as-ekran > figcaption {
+  color: var(--as-soluk);
+  font-size: var(--as-boy-2);
+}
+
+/* ------------------------------------------------------------------ sık sorulanlar */
+
+.as-sss {
+  border-top: 1px solid var(--as-cizgi);
+}
+
+.as-sss > details {
+  border-bottom: 1px solid var(--as-cizgi);
+}
+
+.as-sss summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--as-bosluk-4);
+  min-height: 3.75rem;
+  padding-block: var(--as-bosluk-3);
+  font-size: var(--as-boy-4);
+  font-weight: 600;
+  line-height: var(--as-satir-siki);
+  list-style: none;
+  cursor: pointer;
+}
+
+.as-sss summary::-webkit-details-marker {
+  display: none;
+}
+
+.as-sss summary::after {
+  content: "";
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-inline-end: var(--as-bosluk-2);
+  border-right: 3px solid var(--as-soluk);
+  border-bottom: 3px solid var(--as-soluk);
+  transform: rotate(45deg) translate(-2px, -2px);
+  transition: transform var(--as-sure) var(--as-yay);
+}
+
+.as-sss details[open] > summary::after {
+  transform: rotate(-135deg) translate(-2px, -2px);
+}
+
+.as-sss details > :not(summary) {
+  padding-bottom: var(--as-bosluk-5);
+}
+
+/* ------------------------------------------------------------------ form */
+
+.as-alan {
+  display: grid;
+  gap: var(--as-bosluk-2);
+}
+
+.as-alan > label,
+.as-etiket {
+  font-size: var(--as-boy-2);
+  font-weight: 600;
+}
+
+.as-alan > small {
+  color: var(--as-soluk);
+  font-size: var(--as-boy-2);
+}
+
+.as-girdi {
+  width: 100%;
+  min-height: 3rem;
+  padding: var(--as-bosluk-2) var(--as-bosluk-3);
+  border: 1px solid var(--as-kenar);
+  border-radius: var(--as-kose-md);
+  background: var(--as-kagit);
+  color: var(--as-metin);
+  font-size: var(--as-boy-3);
+}
+
+textarea.as-girdi {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.as-girdi::placeholder {
+  color: var(--as-soluk);
+}
+
+.as-girdi:hover {
+  border-color: var(--as-metin);
+}
+
+.as-girdi[aria-invalid="true"] {
+  border-color: var(--as-engel);
+  box-shadow: inset 0 0 0 1px var(--as-engel);
+}
+
+.as-hata {
+  color: var(--as-engel-murekkep);
+  font-size: var(--as-boy-2);
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------------ tablo */
+
+.as-tablo {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--as-boy-2);
+}
+
+.as-tablo th,
+.as-tablo td {
+  padding: var(--as-bosluk-3) var(--as-bosluk-4);
+  border-bottom: 1px solid var(--as-cizgi);
+  text-align: start;
+  vertical-align: top;
+}
+
+.as-tablo thead th {
+  border-bottom: 2px solid var(--as-cizgi-koyu);
+  font-weight: 600;
+}
+
+.as-tablo tbody tr:nth-child(even) {
+  background: var(--as-arac-2);
+}
+
+/* ------------------------------------------------------------------ karşıtlık temaları */
+
+@media (forced-colors: active) {
+  .as-kutu,
+  .as-kagit,
+  .as-dugme,
+  .as-rozet,
+  .as-not {
+    border: 1px solid CanvasText;
+  }
+
+  .as-dugme--birincil {
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+
+@media print {
+  .as-ustbilgi,
+  .as-altbilgi,
+  .as-ustserit,
+  .as-dugmeler {
+    display: none;
+  }
+
+  .as-bolum,
+  .as-bolum--masa,
+  .as-bolum--arac {
+    padding-block: var(--as-bosluk-5);
+    background: none;
+  }
+}

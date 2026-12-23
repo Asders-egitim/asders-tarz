@@ -1,0 +1,22 @@
+{
+  "name": "@asders/tarz",
+  "version": "0.1.0",
+  "description": "ASDers ortak tarzı (Masa ve Kâğıt): belirteçler, temel ve parça stilleri, yazı yüzleri, sitelerin üst ve alt bilgisi",
+  "type": "module",
+  "private": true,
+  "license": "UNLICENSED",
+  "exports": {
+    "./css/*": "./css/*",
+    "./astro/*": "./astro/*",
+    "./yazi/*": "./yazi/*",
+    "./logo/*": "./logo/*",
+    "./kimlik.json": "./kimlik.json"
+  },
+  "files": ["css", "astro", "yazi", "logo", "kimlik.json", "docs", "ornek"],
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

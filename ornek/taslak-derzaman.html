@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Taslak: Derzaman ilk ekran</title>
+    <link rel="stylesheet" href="../css/belirtec.css" />
+    <link rel="stylesheet" href="../css/urun/derzaman.css" />
+    <link rel="stylesheet" href="../css/temel.css" />
+    <link rel="stylesheet" href="../css/parca.css" />
+    <style>
+      /* Taslağa özel: sitede src/ altında yaşayacak ilk ekran düzeni. */
+      .ilk { padding-block: var(--as-bosluk-7) 0; }
+      .ilk__soz { max-width: 54rem; margin-inline: auto; }
+      .ilk__bilgi { color: var(--as-metin); font-size: var(--as-boy-2); }
+      .hafta-kap { margin-top: var(--as-bosluk-7); padding-bottom: var(--as-bosluk-8); }
+      .hafta { padding: var(--as-bosluk-4); border-radius: var(--as-kose-xl) ; }
+      .hafta__ust { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--as-bosluk-3); padding: var(--as-bosluk-2) var(--as-bosluk-2) var(--as-bosluk-4); }
+      .hafta__durum { font-weight: 600; }
+      .cizelge { display: grid; grid-template-columns: 3.25rem repeat(6, minmax(0, 1fr)); gap: 4px; }
+      .cizelge > .gun { padding: var(--as-bosluk-2); font-size: var(--as-boy-2); font-weight: 600; text-align: center; border-bottom: 3px solid var(--as-cizgi-koyu); }
+      .cizelge > .saat { display: grid; place-items: center; color: var(--as-soluk); font-size: var(--as-boy-1); }
+      .cizelge > .goz { min-height: 3.25rem; border-radius: var(--as-kose-sm); background: var(--as-kagit-gomuk); box-shadow: inset 0 0 0 1px var(--as-cizgi-ince); }
+      .cizelge > .goz:nth-child(14n + 3), .cizelge > .goz:nth-child(14n + 5), .cizelge > .goz:nth-child(14n + 7) { }
+      .cizelge .as-kutu { min-height: 3.25rem; font-size: var(--as-boy-2); }
+      .sans h1, .sans h2 { font-family: var(--as-yazi-arac); font-weight: 650; letter-spacing: -0.015em; }
+    </style>
+  </head>
+  <body>
+    <div class="as-ustserit"><div class="as-sayfa as-ustserit__ic"><span>Bir <a href="#">ASDers</a> ürünü</span><span>Türkçe</span></div></div>
+    <header class="as-ustbilgi">
+      <div class="as-sayfa as-ustbilgi__ic">
+        <a class="as-ad" href="#">Derzaman</a>
+        <ul class="as-menu">
+          <li><a href="#" aria-current="page">Özellikler</a></li>
+          <li><a href="#">Lisans</a></li>
+          <li><a href="#">Yardım</a></li>
+          <li><a href="#">İndir</a></li>
+        </ul>
+        <a class="as-dugme as-dugme--birincil" href="#">Şimdi deneyin</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="as-bolum as-bolum--masa ilk">
+        <div class="as-sayfa">
+          <div class="as-yigin as-yigin--genis as-ortali ilk__soz">
+            <h1 class="as-ilk-baslik">Dershanenizin haftalık programını çakışmadan dizin</h1>
+            <p class="as-giris">Öğretmenleri, sınıfları ve dersleri girin. Derzaman haftayı sizin yerinize dizer; kim hangi gün gelemiyorsa ona göre.</p>
+            <div class="as-dugmeler">
+              <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href="#">Şimdi deneyin</a>
+              <a class="as-dugme as-dugme--buyuk" href="#">Windows’a kurun</a>
+            </div>
+            <p class="ilk__bilgi">7 gün her şey açık. Hesap açmak gerekmez; Chrome ya da Edge’de açılır.</p>
+          </div>
+
+          <div class="hafta-kap">
+            <div class="as-kagit as-kagit--yuksek hafta">
+              <div class="hafta__ust">
+                <p class="hafta__durum">11-A sınıfı · 24 dersin 24’ü yerleşti</p>
+                <div class="as-dugmeler"><span class="as-rozet as-rozet--uyari">Ayşe Hoca salı gelemiyor</span><button class="as-dugme as-dugme--birincil">Dersleri yerleştir</button></div>
+              </div>
+              <div class="cizelge" id="c"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="as-bolum">
+        <div class="as-sayfa as-yigin as-yigin--genis">
+          <h2>Üç adımda haftanız hazır</h2>
+          <ol class="as-adimlar">
+            <li><h3>Bilgileri girin</h3><p>Öğretmenleri, sınıfları ve haftalık ders saatlerini yazın. Excel’deki listenizi yapıştırabilirsiniz.</p></li>
+            <li><h3>Dizin</h3><p>Tek düğmeyle bütün hafta yerleşir. Sığmayan ders olursa nedenini ve ne yapabileceğinizi söyler.</p></li>
+            <li><h3>Yazdırın ve gönderin</h3><p>Sınıfa, öğretmene ve panoya ayrı kâğıt çıkar. Öğretmene kendi programını WhatsApp’tan siz gönderirsiniz.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="as-bolum as-bolum--arac">
+        <div class="as-sayfa as-ikili">
+          <div class="as-yigin">
+            <h2>Gelmeyen öğretmenin yerine kim girer</h2>
+            <p>Sabah bir öğretmen gelemediğini haber verdi. Bugün ekranı o saatlerde boş olan öğretmenleri sıralar; siz seçersiniz.</p>
+            <p><a href="#">Bütün özelliklere bakın</a></p>
+          </div>
+          <div class="as-kagit as-kagit--genis as-yigin">
+            <h3 class="as-serit-baslik">Bugün</h3>
+            <p class="as-soluk">Buraya gerçek ekran görüntüsü gelir.</p>
+            <div class="as-not as-not--uyari"><strong>Dikkat:</strong> tarayıcıda yaptığınız program o tarayıcıda durur. Dosyaya kaydetmeyi unutmayın.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="as-altbilgi">
+      <div class="as-mozaik" aria-hidden="true" id="m"></div>
+      <div class="as-sayfa">
+        <div class="as-altbilgi__ic">
+          <div><h2>Derzaman</h2><ul><li><a href="#">Özellikler</a></li><li><a href="#">İndir</a></li><li><a href="#">Yenilikler</a></li></ul></div>
+          <div><h2>Yardım</h2><ul><li><a href="#">Sık sorulanlar</a></li><li><a href="#">Rehber</a></li><li><a href="#">Bize yazın</a></li></ul></div>
+          <div><h2>ASDers</h2><ul><li><a href="#">Hakkımızda</a></li><li><a href="#">Gizlilik</a></li><li><a href="#">Künye</a></li></ul></div>
+        </div>
+        <div class="as-imza"><p>Derzaman’ı <a href="#">ASDers</a> tasarlıyor, geliştiriyor ve destekliyor.</p><p>© 2026 ASDers</p></div>
+      </div>
+    </footer>
+
+    <script>
+      if (location.hash === '#sans') document.body.classList.add('sans');
+      const gunler = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+      const d = [['Matematik', 'Ayşe Hoca', 8], ['Fizik', 'Murat Hoca', 3], ['Kimya', 'Yeliz Hoca', 7], ['Biyoloji', 'Kemal Hoca', 9], ['Türkçe', 'Hatice Hoca', 6], ['Tarih', 'Emre Hoca', 1], ['Coğrafya', 'İlknur Hoca', 12], ['İngilizce', 'Deniz Hoca', 11]];
+      const yer = [
+        [0, 1, 4, 2, 0, 3], [0, 1, 4, 2, 0, 3], [4, 7, 2, 5, 1, 6], [3, 7, 0, 5, 4, -1], [3, -1, 0, 6, 7, -1], [-1, 6, -1, -1, 2, -1], [-1, -1, -1, -1, -1, -1],
+      ];
+      const c = document.getElementById('c');
+      c.insertAdjacentHTML('beforeend', '<div></div>' + gunler.map((g) => `<div class="gun">${g}</div>`).join(''));
+      yer.forEach((satir, i) => {
+        c.insertAdjacentHTML('beforeend', `<div class="saat">${i + 1}</div>`);
+        satir.forEach((k) => {
+          c.insertAdjacentHTML('beforeend', k < 0 ? '<div class="goz"></div>' : `<div class="as-kutu" data-renk="${d[k][2]}">${d[k][0]}<small>${d[k][1]}</small></div>`);
+        });
+      });
+      document.getElementById('m').innerHTML = '<span></span>'.repeat(48);
+    </script>
+  </body>
+</html>

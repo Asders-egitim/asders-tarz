@@ -1,0 +1,45 @@
+---
+// Sitelerin alt bilgisi. Bütün ASDers sitelerinde aynı: mozaik şeridi, üç sütun, imza, telif.
+// İmza cümlesi `imza` yuvasına yazılır (içinde üst markaya bağlantı olur).
+interface Baglanti {
+  ad: string;
+  href: string;
+}
+
+interface Props {
+  sutunlar: { baslik: string; baglantilar: Baglanti[] }[];
+  telif: string;
+  /** Alt bilgi gezintisinin ekran okuyucudaki adı. */
+  ad?: string;
+}
+
+const { sutunlar, telif, ad = "Alt bilgi" } = Astro.props;
+---
+
+<footer class="as-altbilgi">
+  <div class="as-mozaik" aria-hidden="true">
+    {Array.from({ length: 48 }, () => <span />)}
+  </div>
+  <div class="as-sayfa">
+    <nav class="as-altbilgi__ic" aria-label={ad}>
+      {
+        sutunlar.map((s) => (
+          <div>
+            <h2>{s.baslik}</h2>
+            <ul>
+              {s.baglantilar.map((b) => (
+                <li>
+                  <a href={b.href}>{b.ad}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </nav>
+    <div class="as-imza">
+      <p><slot name="imza" /></p>
+      <p>{telif}</p>
+    </div>
+  </div>
+</footer>

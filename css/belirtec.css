@@ -1,0 +1,175 @@
+/* ASDers ortak tarzı: belirteçler ("Masa ve Kâğıt").
+ *
+ * Değerlerin kaynağı Derzaman uygulamasıdır (src/styles.css, docs/DESIGN.md): orada ölçülmüş ve
+ * testle korunan renkler buraya aynen alındı. Tarz uygulamadan siteye taşınır, tersi değil.
+ *
+ * Kurallar:
+ * 1. Kullanan taraf yalnız görev adını bilir (--as-vurgu). Ham değeri kopyalamaz.
+ * 2. Ürün dosyası (urun/<ad>.css) yalnız vurgu dörtlüsünü değiştirir. Yazı, köşe, boşluk ürüne göre değişmez.
+ * 3. Bir belirtecin adı ve görevi temalar arasında sabittir; yalnız değeri değişir.
+ * 4. Değer değişince test/karsitlik.test.mjs yeniden ölçer; ölçü tutmuyorsa değer yanlıştır.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* ---- Düzlemler. Ekrandaki her şey bunlardan tam birinin üstünde durur.
+     masa   : zemin. Üstünde yalnız büyük başlık okunur.
+     araç   : üst bilgi, şerit, alt bilgi. Bir adım geride durur.
+     kâğıt  : okunan her şey. Beyaz ve önde. */
+  --as-masa: #cfd8e4;
+  --as-masa-acik: #e2e8f1;
+  --as-arac: #f3f6fb;
+  --as-arac-2: #ecf0f6;
+  --as-kagit: #ffffff;
+  --as-kagit-gomuk: #f1f5fa;
+
+  /* ---- Çizgiler. ince: aracın çizgisi; çizgi: verinin çizgisi; kenar: bir kontrolün kenarı (her zeminde >= 3:1). */
+  --as-cizgi-ince: #e0e4eb;
+  --as-cizgi: #c6cdd7;
+  --as-cizgi-koyu: #8a93a0;
+  --as-kenar: #6d7784;
+
+  /* ---- Mürekkep. */
+  --as-metin: #131a25;
+  --as-soluk: #464d58;
+  --as-renk-ustu: #1b1f24; /* kimlik renklerinin üstündeki yazı; temayla dönmez */
+
+  /* ---- Vurgu. Ürün dosyası yalnız bu dördünü değiştirir. Öntanım: mürekkep (ASDers nötrdür). */
+  --as-vurgu: #131a25;
+  --as-vurgu-koyu: #000000;
+  --as-vurgu-zemin: #e2e8f1;
+  --as-vurgu-ustu: #ffffff;
+
+  /* ---- İş gören renkler. Süs için kullanılmaz: olur, uyarı, engel.
+     -murekkep: kendi -zemin'inin üstünde yazı (>= 7:1). */
+  --as-olur: #177431;
+  --as-olur-zemin: #d5f0dc;
+  --as-olur-murekkep: #0e5422;
+  --as-uyari: #8a6100;
+  --as-uyari-zemin: #fdf0cf;
+  --as-uyari-murekkep: #654600;
+  --as-engel: #b0201c;
+  --as-engel-zemin: #fbdcda;
+  --as-engel-murekkep: #8d1814;
+  --as-kapali: #d5d8dd;
+
+  /* ---- Kimlik renkleri. Uygulamada her öğretmenin ve sınıfın kendi rengi var (36 renk, palette.ts).
+     İlk on ikisi burada: sitelerde ders kutularında ve mozaik şeridinde kullanılır. Tek süs budur.
+     Hepsinin üstünde --as-renk-ustu en az 7:1 okunur. */
+  --as-kimlik-1: #c3a2cd;
+  --as-kimlik-2: #9ff292;
+  --as-kimlik-3: #e99c4e;
+  --as-kimlik-4: #2ed9e5;
+  --as-kimlik-5: #f1e7c5;
+  --as-kimlik-6: #f29592;
+  --as-kimlik-7: #ede06e;
+  --as-kimlik-8: #65b6ec;
+  --as-kimlik-9: #81bb91;
+  --as-kimlik-10: #f089df;
+  --as-kimlik-11: #2ae5b3;
+  --as-kimlik-12: #c4e8f8;
+
+  /* ---- Kot. 0 düz, 1 kâğıt, 2 yükseltilmiş, 3 pencere, 4 sürüklenen. */
+  --as-kot-0: none;
+  --as-kot-1: 0 1px 2px rgba(16, 24, 40, 0.05), 0 1px 3px rgba(16, 24, 40, 0.05);
+  --as-kot-2: 0 1px 3px rgba(16, 24, 40, 0.07), 0 4px 10px rgba(16, 24, 40, 0.06);
+  --as-kot-3: 0 4px 12px rgba(16, 24, 40, 0.1), 0 12px 32px rgba(16, 24, 40, 0.12);
+  --as-kot-4: 0 6px 16px rgba(16, 24, 40, 0.16), 0 24px 56px rgba(16, 24, 40, 0.2);
+
+  /* ---- Köşe. Küçük şey küçük köşe: kutu 5, düğme 8, kâğıt 14. */
+  --as-kose-xs: 3px;
+  --as-kose-sm: 5px;
+  --as-kose-md: 8px;
+  --as-kose-lg: 14px;
+  --as-kose-xl: 20px;
+  --as-kose-tam: 999px;
+
+  /* ---- Yazı. İki ses: araç çalışır (Sans), anlatı anlatır (Serif). Aynı ailenin iki kesimi. */
+  --as-yazi-arac: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --as-yazi-anlati: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+
+  /* Site merdiveni (kök 16 px). Gövde 18 px: okur zor görüyor. 14 px'in altı yok. */
+  --as-boy-1: 0.875rem; /* 14: yalnız alt bilgi ve dipnot */
+  --as-boy-2: 1rem; /* 16: etiket, menü */
+  --as-boy-3: 1.125rem; /* 18: gövde */
+  --as-boy-4: 1.3125rem; /* 21: giriş cümlesi */
+  --as-boy-5: 1.625rem; /* 26: kâğıt başlığı */
+  --as-boy-6: clamp(1.75rem, 1.2rem + 2.2vw, 2.25rem); /* 28-36: bölüm başlığı */
+  --as-boy-7: clamp(2.125rem, 1.2rem + 4vw, 3.25rem); /* 34-52: sayfa başlığı */
+  --as-boy-8: clamp(2.375rem, 1rem + 5.6vw, 4.25rem); /* 38-68: ilk ekran */
+
+  /* Türkçe başlıkta harf işaretleri (Ç, Ş, Ğ, İ) üst satıra değmesin: 1.14'ün altına inilmez. */
+  --as-satir-baslik: 1.14;
+  --as-satir-siki: 1.3;
+  --as-satir: 1.6;
+
+  /* ---- Boşluk (rem). */
+  --as-bosluk-1: 0.25rem;
+  --as-bosluk-2: 0.5rem;
+  --as-bosluk-3: 0.75rem;
+  --as-bosluk-4: 1rem;
+  --as-bosluk-5: 1.5rem;
+  --as-bosluk-6: 2rem;
+  --as-bosluk-7: 3rem;
+  --as-bosluk-8: 4rem;
+  --as-bosluk-9: 6rem;
+
+  /* ---- Yerleşim. Tek eksen, ortalı. */
+  --as-sayfa: 72rem;
+  --as-sayfa-dar: 46rem;
+  --as-olcu: 62ch;
+  --as-kenar-boslugu: clamp(1rem, 4vw, 2.5rem);
+
+  /* ---- Hareket. Kontrol hızlı cevap verir; düzlem daha ağır kayar. */
+  --as-sure-hizli: 110ms;
+  --as-sure: 180ms;
+  --as-sure-yavas: 280ms;
+  --as-yay: cubic-bezier(0.2, 0, 0, 1);
+  --as-basma: 1px;
+
+  /* ---- Odak halkası: vurgu renginde, kontrolün dışında, kâğıt boşluklu. */
+  --as-odak: 3px solid var(--as-vurgu);
+  --as-odak-boslugu: 2px;
+}
+
+/* Koyu tema. Uygulamadaki değerlerin aynısı. Sistem tercihini izlemez (uygulamadaki karar):
+   iş gören renkler açık zeminde seçildi ve orada ölçüldü. Yalnız açıkça istenince açılır. */
+:root[data-tema="koyu"] {
+  color-scheme: dark;
+  --as-masa: #010204;
+  --as-masa-acik: #07090d;
+  --as-arac: #0c1015;
+  --as-arac-2: #11151b;
+  --as-kagit: #16191e;
+  --as-kagit-gomuk: #0b0e12;
+  --as-cizgi-ince: #242930;
+  --as-cizgi: #39404a;
+  --as-cizgi-koyu: #78818f;
+  --as-kenar: #717a88;
+  --as-metin: #e8edf5;
+  --as-soluk: #b6bec9;
+  --as-vurgu: #e8edf5;
+  --as-vurgu-koyu: #ffffff;
+  --as-vurgu-zemin: #1d2127;
+  --as-vurgu-ustu: #0b0e12;
+  --as-olur: #74e79f;
+  --as-olur-zemin: #123521;
+  --as-olur-murekkep: #74e79f;
+  --as-uyari: #f3cf6d;
+  --as-uyari-zemin: #3b2d07;
+  --as-uyari-murekkep: #f3cf6d;
+  --as-engel: #ff9089;
+  --as-engel-zemin: #401614;
+  --as-engel-murekkep: #ff9089;
+  --as-kapali: #2a2f37;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --as-sure-hizli: 0ms;
+    --as-sure: 0ms;
+    --as-sure-yavas: 0ms;
+    --as-basma: 0px;
+  }
+}

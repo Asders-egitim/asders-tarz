@@ -1,0 +1,272 @@
+/* ASDers ortak tarzı: temel. Yazı yüzleri, sıfırlama, gövde, başlık, bağlantı, odak.
+   Sınıf istemez; belirtec.css'ten sonra yüklenir. */
+
+/* Yazı yüzleri pakette gelir, dışarıdan çekilmez (çevrimdışı açılabilmeli, CSP dışarıya izin vermez). */
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+  src: url("../yazi/ibm-plex-sans-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+    U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+  src: url("../yazi/ibm-plex-sans-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
+    U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "IBM Plex Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../yazi/ibm-plex-serif-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+    U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "IBM Plex Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../yazi/ibm-plex-serif-latin-400-normal.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
+    U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "IBM Plex Serif";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../yazi/ibm-plex-serif-latin-ext-500-normal.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+    U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "IBM Plex Serif";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../yazi/ibm-plex-serif-latin-500-normal.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
+    U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "IBM Plex Serif";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../yazi/ibm-plex-serif-latin-ext-600-normal.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+    U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "IBM Plex Serif";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../yazi/ibm-plex-serif-latin-600-normal.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
+    U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--as-bosluk-8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--as-masa);
+  color: var(--as-metin);
+  font-family: var(--as-yazi-arac);
+  font-size: var(--as-boy-3);
+  line-height: var(--as-satir);
+  font-feature-settings: "tnum" 1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--as-yazi-anlati);
+  font-weight: 500;
+  line-height: var(--as-satir-baslik);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--as-boy-7);
+}
+
+h2 {
+  font-size: var(--as-boy-6);
+}
+
+/* Kâğıdın içindeki küçük başlık araç sesiyle yazılır: orada artık iş anlatılıyor. */
+h3,
+h4 {
+  font-family: var(--as-yazi-arac);
+  font-weight: 600;
+  line-height: var(--as-satir-siki);
+}
+
+h3 {
+  font-size: var(--as-boy-5);
+}
+
+h4 {
+  font-size: var(--as-boy-4);
+}
+
+p,
+ul,
+ol,
+dl,
+figure,
+blockquote {
+  margin: 0;
+}
+
+p,
+li {
+  max-width: var(--as-olcu);
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  padding-inline-start: 1.25em;
+}
+
+li + li {
+  margin-top: var(--as-bosluk-2);
+}
+
+strong,
+b {
+  font-weight: 600;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--as-vurgu);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--as-vurgu-koyu);
+  text-decoration-thickness: 0.14em;
+}
+
+/* Odak her yerde görünür: klavyeyle gidilen hiçbir yer işaretsiz kalmaz. */
+:focus-visible {
+  outline: var(--as-odak);
+  outline-offset: var(--as-odak-boslugu);
+  border-radius: var(--as-kose-sm);
+}
+
+::selection {
+  background: var(--as-vurgu);
+  color: var(--as-vurgu-ustu);
+}
+
+hr {
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--as-cizgi);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Yalnız ekran okuyucuya. */
+.as-gorunmez {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* İçeriğe atla: klavye kullanıcısının ilk durağı. */
+.as-atla {
+  position: absolute;
+  top: var(--as-bosluk-2);
+  left: var(--as-bosluk-2);
+  z-index: 100;
+  padding: var(--as-bosluk-3) var(--as-bosluk-4);
+  border-radius: var(--as-kose-md);
+  background: var(--as-kagit);
+  color: var(--as-metin);
+  font-weight: 600;
+  box-shadow: var(--as-kot-3);
+  transform: translateY(-200%);
+}
+
+.as-atla:focus {
+  transform: none;
+}
+
+/* Windows karşıtlık temaları: zemin farkı kaybolur, kenar onun yerini tutar. */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 3px solid Highlight;
+  }
+}

@@ -1,0 +1,4 @@
+/* Hepsi, doğru sırayla. Ürün dosyası (urun/<ad>.css) bundan sonra yüklenir. */
+@import "./belirtec.css";
+@import "./temel.css";
+@import "./parca.css";
