@@ -6,7 +6,7 @@
     },
     {
       "baslik": "Renk kimliktir",
-      "cumle": "Her ürünün tek bir ana rengi vardır. Durum bildirirken yeşil, sarı ve kırmızının yanına işaret ya da yazı koyarız."
+      "cumle": "Her ürünün tek bir ana rengi vardır. Başarı, uyarı ve hata renklerini yalnız durum bildirmek için kullanır, yanlarına işaret ya da yazı koyarız. Ders kutularının renkleri ayrı bir dizidir ve durum anlamı taşımaz."
     },
     {
       "baslik": "İki yazı tipi",

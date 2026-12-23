@@ -15,7 +15,7 @@ Masa zemin, araç kabuk, kâğıt okunan yerdir. Masa yalnız ilk ekranda ve kap
 
 ### Renk kimliktir
 
-Her ürünün tek vurgu rengi vardır. Süs olarak yalnız kimlik renkli ders kutuları kullanılır. Yeşil, sarı ve kırmızı yalnız iş görür: olur, uyarı, engel.
+Her ürünün tek vurgu rengi vardır. Süs olarak yalnız kimlik renkli ders kutuları kullanılır. Durum renkleri (başarı, uyarı, hata: `--as-olur`, `--as-uyari`, `--as-engel`) yalnız durum bildirmek için kullanılır. Ders kutularının on iki rengi ayrı bir dizidir ve durum anlamı taşımaz; içlerinde yeşile, sarıya ve kırmızıya yakın tonlar da vardır.
 
 - Böyle yapılır: Ayşe Hoca’nın dersi her yerde aynı renkte.
 - Böyle yapılmaz: bir bölümü güzel görünsün diye kırmızıya boyamak.
@@ -164,7 +164,7 @@ Kaynak `css/belirtec.css`. Bu tablo ondan üretildi. Kullanan taraf ham değeri 
 | `.as-mozaik` | ASDers imzası, alt bilginin üstünde; `aria-hidden` | İlerleme çubuğu ya da veri grafiği |
 | `.as-rozet`, `--olur`, `--uyari`, `--engel` | Kısa durum sözü | Tıklanacak şey |
 | `.as-not`, `--uyari`, `--olur` | Atlanmaması gereken tek cümle | Her paragrafı çerçevelemek |
-| `.as-ustbilgi`, `.as-ustbilgi__ic`, `__eylem`, `.as-ad`, `--ust`, `.as-menu` | Sitenin başı; menü en çok dört öğe | Uygulamanın içi |
+| `.as-ustbilgi`, `.as-ustbilgi__ic`, `__eylem`, `.as-ad`, `--ust`, `.as-menu` | Sitenin başı; menü en çok dört öğe, beşincisi `menuSigdir` ile. Dokunmatik tablette düğmenin yerine `eylem-dokunmatik` yuvası | Uygulamanın içi |
 | `.as-ustserit`, `__ic` | Ürün sitesinde "Bir ASDers ürünü" | ASDers’in kendi sitesi |
 | `.as-altbilgi`, `__ic`, `.as-imza` | Sitenin sonu | Uygulamanın içi |
 | `.as-adimlar` | Gerçek bir sıra | Sırasız özellik listesi |
