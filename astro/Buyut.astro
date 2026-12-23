@@ -1,51 +1,64 @@
 ---
-// Görsele basınca aynı sayfada büyük hâli açılır; "Kapat" düğmesi ve Esc kapatır. Betik yoksa bağlantı
+// Görsele basınca aynı sayfada büyük hâli gerçek boyda (1:1) açılır; "Sığdır" / "Gerçek boy" düğmesi
+// (`width` verilmişse) pencereye sığdırır ve geri alır; "Kapat" düğmesi ve Esc kapatır. Betik yoksa bağlantı
 // görsele gider. Küçük görsel varsayılan yuvaya (img ya da picture), görsel altı yazısı `altyazi` yuvasına.
 // CSP: satır içi betik yok; kullanan site vite.build.assetsInlineLimit = 0 ile derlemeli.
 interface Props {
   /** Büyük görselin adresi. */
   href: string;
-  /** Görselin adı: bağlantı "<ad>: büyüt" diye okunur, pencere bu adı taşır. */
+  /** Görselin adı: pencere bu adı taşır. */
   ad: string;
   /** Büyük görselin alt metni. */
   alt: string;
+  /**
+   * Büyük görselin gerçek boyu, CSS pikseli (2x çekimde dosyanın yarısı). Verilirse görsel bu ölçüde durur,
+   * sığmazsa iki yöne kaydırılır, yer baştan ayrılır ve "Sığdır" düğmesi çıkar. Verilmezse pencere gerçek
+   * boyu bilemez: geniş ekranda sığdırır, küçük ekranda 48rem çizer.
+   */
+  width?: number;
+  height?: number;
+  /**
+   * Bağlantının erişilebilir adı. Öntanım "<ad>: büyüt". Boş yazı ("") verilirse ad içerikten okunur:
+   * küçük görselin alt metni ve "Büyüt".
+   */
+  etiket?: string;
   buyut?: string;
   kapat?: string;
+  sigdir?: string;
+  gercekBoy?: string;
+  /** Dokunmatik cihazda düğmelerin yanında yazar. */
+  kaydirSozu?: string;
 }
 
-const { href, ad, alt, buyut = "Büyüt", kapat = "Kapat" } = Astro.props;
+const { href, ad, alt, width, height, etiket, buyut = "Büyüt", kapat = "Kapat" } = Astro.props;
+const { sigdir = "Sığdır", gercekBoy = "Gerçek boy", kaydirSozu = "Parmağınızla kaydırın" } = Astro.props;
+const baglantiAdi = etiket ?? `${ad}: ${buyut.toLocaleLowerCase("tr")}`;
 ---
 
 <figure class="as-ekran as-buyut" data-buyut>
-  <a href={href} aria-label={`${ad}: ${buyut.toLocaleLowerCase("tr")}`}>
+  <a href={href} aria-label={baglantiAdi || undefined}>
     <slot />
     <span class="as-buyut__soz">{buyut}</span>
   </a>
   {Astro.slots.has("altyazi") && <figcaption><slot name="altyazi" /></figcaption>}
   <dialog class="as-pencere" aria-label={ad}>
-    <button type="button" class="as-dugme as-pencere__kapat">{kapat}</button>
+    <div class="as-pencere__ust">
+      <span class="as-pencere__ipucu">{kaydirSozu}</span>
+      {width && (
+        <button type="button" class="as-dugme as-pencere__boy" data-sigdir={sigdir} data-gercek={gercekBoy}>
+          {sigdir}
+        </button>
+      )}
+      <button type="button" class="as-dugme as-pencere__kapat" autofocus>{kapat}</button>
+    </div>
     <div class="as-pencere__ic" tabindex="0" role="region" aria-label={ad}>
-      <img src={href} alt={alt} loading="lazy" />
+      <img src={href} alt={alt} width={width} height={height} loading="lazy" />
     </div>
   </dialog>
 </figure>
 
 <script>
-  for (const kok of document.querySelectorAll<HTMLElement>("[data-buyut]")) {
-    const bag = kok.querySelector("a");
-    const pencere = kok.querySelector("dialog");
-    if (!bag || !pencere || typeof pencere.showModal !== "function") continue;
-    bag.setAttribute("aria-haspopup", "dialog");
-    bag.addEventListener("click", (olay) => {
-      // Yeni sekmede açma isteği bağlantıya bırakılır.
-      if (olay.ctrlKey || olay.metaKey || olay.shiftKey) return;
-      olay.preventDefault();
-      pencere.showModal();
-    });
-    pencere.querySelector("button")?.addEventListener("click", () => pencere.close());
-    // Pencerenin dışındaki karartıya basmak da kapatır.
-    pencere.addEventListener("click", (olay) => {
-      if (olay.target === pencere) pencere.close();
-    });
-  }
+  import { buyutleriKur } from "./buyut-istemci.ts";
+
+  buyutleriKur();
 </script>
