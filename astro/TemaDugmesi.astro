@@ -1,0 +1,24 @@
+---
+// "Açık renk" / "Koyu renk" seçimi (stil css/parca.css `.as-tema`, betik js/tema.js). İki düğme yan yana durur ve
+// geçerli olan `aria-pressed="true"`dur: tek bir aç-kapa düğmesinde "Koyu renk" yazısı şimdiki hâl mi yapılacak iş
+// mi belli olmaz. Betik yoksa grup `hidden` kalır. Erken yükleme (parlama olmasın) için <head>'e js/tema-erken.js
+// eklenir (README). CSP: satır içi betik yok; kullanan site vite.build.assetsInlineLimit = 0 ile derlemeli.
+interface Props {
+  acik?: string;
+  koyu?: string;
+  /** Grubun ekran okuyucudaki adı. */
+  ad?: string;
+  class?: string;
+}
+
+const { acik = "Açık renk", koyu = "Koyu renk", ad = "Sayfanın rengi", class: sinif } = Astro.props;
+---
+
+<div class:list={["as-tema", sinif]} role="group" aria-label={ad} data-tema-dugmesi hidden>
+  <button type="button" class="as-tema__secenek" data-tema-sec="acik" aria-pressed="true">{acik}</button>
+  <button type="button" class="as-tema__secenek" data-tema-sec="koyu" aria-pressed="false">{koyu}</button>
+</div>
+
+<script>
+  import "../js/tema.js";
+</script>

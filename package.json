@@ -1,6 +1,6 @@
 {
   "name": "@asders/tarz",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "ASDers ortak tarzı (Masa ve Kâğıt): belirteçler, temel ve parça stilleri, yazı yüzleri, sitelerin üst ve alt bilgisi",
   "type": "module",
   "private": true,
@@ -9,6 +9,7 @@
     "./css/*": "./css/*",
     "./astro/*": "./astro/*",
     "./form/*": "./form/*.ts",
+    "./js/*": "./js/*",
     "./metin/*": "./metin/*.ts",
     "./yazi/*": "./yazi/*",
     "./kimlik.json": "./kimlik.json",
@@ -18,6 +19,7 @@
     "css",
     "astro",
     "form",
+    "js",
     "metin",
     "yazi",
     "kimlik.json",

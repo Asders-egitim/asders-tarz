@@ -1,16 +1,19 @@
-/* Eski vurgu adı: cizelge.css'in takma adı, 0.4.0'da kalkacak. Kurallar kopyadır (@import değil): sitenin biri bu
+/* Eski vurgu adı: cizelge.css'in takma adı, 0.5.0'da kalkacak. Kurallar kopyadır (@import değil): sitenin biri bu
    dosyayı ham metin olarak okuyup seçicisini değiştiriyor. İki dosyanın eşitliğini test/takma-ad.test.mjs tutar. */
 
-:root {
+:root,
+:root[data-tema="koyu"] .as-aygit--kagit > .as-aygit__govde {
   --as-vurgu: #373bdb;
   --as-vurgu-koyu: #2a20bc;
   --as-vurgu-zemin: #e1ecff;
   --as-vurgu-ustu: #ffffff;
 }
 
-:root[data-tema="koyu"] {
-  --as-vurgu: #8eb2ff;
-  --as-vurgu-koyu: #b5d5ff;
-  --as-vurgu-zemin: #1b2857;
-  --as-vurgu-ustu: #070d25;
+@media screen {
+  :root[data-tema="koyu"] {
+    --as-vurgu: #8eb2ff;
+    --as-vurgu-koyu: #b5d5ff;
+    --as-vurgu-zemin: #232f5c;
+    --as-vurgu-ustu: #0a1230;
+  }
 }

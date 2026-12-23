@@ -4,6 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Tarz örneği: ASDers</title>
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f3f6fb" />
+    <!-- Koyu renk seçimi boyamadan önce: defer’siz, head içinde. -->
+    <script src="../js/tema-erken.js"></script>
     <link rel="stylesheet" href="../css/hepsi.css" />
     <link rel="stylesheet" href="../css/urun/asders.css" />
     <style>
@@ -26,6 +30,7 @@
       .basili.as-dugme { transform: translateY(var(--as-basma)); border-color: var(--dugme-kenar-ustunde); background: var(--dugme-zemin-ustunde); color: var(--dugme-yazi-ustunde); box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3); }
       /* Ayrılmış vurgulardan biri (Petrol) ile giydirilmiş örnek ekran: ürün dosyası yalnız bu dört satırı yazar. */
       .petrol { --as-vurgu: #00556a; --as-vurgu-koyu: #003f4f; --as-vurgu-zemin: #d8eff8; --as-vurgu-ustu: #ffffff; }
+      @media screen { :root[data-tema="koyu"] .petrol { --as-vurgu: #52c9ef; --as-vurgu-koyu: #8fdffe; --as-vurgu-zemin: #032e3b; --as-vurgu-ustu: #00161d; } }
       .kaydir { overflow-x: auto; }
     </style>
   </head>
@@ -43,6 +48,8 @@
               <li><a href="#form">İletişim</a></li>
             </ul>
           </nav>
+          <!-- TemaDugmesi.astro çıktısı (ust-sag yuvası); 64rem altında gizlenir. -->
+          <div class="as-tema" role="group" aria-label="Sayfanın rengi" data-tema-dugmesi hidden><button type="button" class="as-tema__secenek" data-tema-sec="acik" aria-pressed="true">Açık renk</button><button type="button" class="as-tema__secenek" data-tema-sec="koyu" aria-pressed="false">Koyu renk</button></div>
         </div>
       </div>
     </header>
@@ -131,32 +138,33 @@
       <section class="as-bolum as-bolum--arac" id="renkler">
         <div class="as-sayfa as-yigin as-yigin--genis">
           <h2>Renkler</h2>
+          <p>Sayfanın üstündeki ya da altındaki düğmeyle “Koyu renk”e geçin: aynı adlar, koyu değerler.</p>
           <ul class="renkler">
-            <li><i style="background: var(--as-masa)"></i><code>--as-masa</code><span>#cfd8e4</span></li>
-            <li><i style="background: var(--as-arac)"></i><code>--as-arac</code><span>#f3f6fb</span></li>
-            <li><i style="background: var(--as-arac-2)"></i><code>--as-arac-2</code><span>#ecf0f6</span></li>
-            <li><i style="background: var(--as-kagit)"></i><code>--as-kagit</code><span>#ffffff</span></li>
-            <li><i style="background: var(--as-kagit-gomuk)"></i><code>--as-kagit-gomuk</code><span>#f1f5fa</span></li>
-            <li><i style="background: var(--as-cizgi-ince)"></i><code>--as-cizgi-ince</code><span>#e0e4eb</span></li>
-            <li><i style="background: var(--as-cizgi)"></i><code>--as-cizgi</code><span>#c6cdd7</span></li>
-            <li><i style="background: var(--as-cizgi-koyu)"></i><code>--as-cizgi-koyu</code><span>#8a93a0</span></li>
-            <li><i style="background: var(--as-kenar)"></i><code>--as-kenar</code><span>#6d7784</span></li>
-            <li><i style="background: var(--as-metin)"></i><code>--as-metin</code><span>#131a25</span></li>
-            <li><i style="background: var(--as-soluk)"></i><code>--as-soluk</code><span>#464d58</span></li>
-            <li><i style="background: var(--as-vurgu)"></i><code>--as-vurgu</code><span>#131a25</span></li>
-            <li><i style="background: var(--as-vurgu-koyu)"></i><code>--as-vurgu-koyu</code><span>#000000</span></li>
-            <li><i style="background: var(--as-vurgu-zemin)"></i><code>--as-vurgu-zemin</code><span>#e2e8f1</span></li>
-            <li><i style="background: var(--as-vurgu-ustu)"></i><code>--as-vurgu-ustu</code><span>#ffffff</span></li>
-            <li><i style="background: var(--as-olur)"></i><code>--as-olur</code><span>#177431</span></li>
-            <li><i style="background: var(--as-olur-zemin)"></i><code>--as-olur-zemin</code><span>#d5f0dc</span></li>
-            <li><i style="background: var(--as-olur-murekkep)"></i><code>--as-olur-murekkep</code><span>#0e5422</span></li>
-            <li><i style="background: var(--as-uyari)"></i><code>--as-uyari</code><span>#8a6100</span></li>
-            <li><i style="background: var(--as-uyari-zemin)"></i><code>--as-uyari-zemin</code><span>#fdf0cf</span></li>
-            <li><i style="background: var(--as-uyari-murekkep)"></i><code>--as-uyari-murekkep</code><span>#654600</span></li>
-            <li><i style="background: var(--as-engel)"></i><code>--as-engel</code><span>#b0201c</span></li>
-            <li><i style="background: var(--as-engel-zemin)"></i><code>--as-engel-zemin</code><span>#fbdcda</span></li>
-            <li><i style="background: var(--as-engel-murekkep)"></i><code>--as-engel-murekkep</code><span>#8d1814</span></li>
-            <li><i style="background: var(--as-kapali)"></i><code>--as-kapali</code><span>#d5d8dd</span></li>
+            <li><i style="background: var(--as-masa)"></i><code>--as-masa</code><span>açık #cfd8e4</span><span>koyu #0b0f17</span></li>
+            <li><i style="background: var(--as-arac)"></i><code>--as-arac</code><span>açık #f3f6fb</span><span>koyu #151b27</span></li>
+            <li><i style="background: var(--as-arac-2)"></i><code>--as-arac-2</code><span>açık #ecf0f6</span><span>koyu #111722</span></li>
+            <li><i style="background: var(--as-kagit)"></i><code>--as-kagit</code><span>açık #ffffff</span><span>koyu #1c2332</span></li>
+            <li><i style="background: var(--as-kagit-gomuk)"></i><code>--as-kagit-gomuk</code><span>açık #f1f5fa</span><span>koyu #141a26</span></li>
+            <li><i style="background: var(--as-cizgi-ince)"></i><code>--as-cizgi-ince</code><span>açık #e0e4eb</span><span>koyu #2b3447</span></li>
+            <li><i style="background: var(--as-cizgi)"></i><code>--as-cizgi</code><span>açık #c6cdd7</span><span>koyu #3d485e</span></li>
+            <li><i style="background: var(--as-cizgi-koyu)"></i><code>--as-cizgi-koyu</code><span>açık #8a93a0</span><span>koyu #75829a</span></li>
+            <li><i style="background: var(--as-kenar)"></i><code>--as-kenar</code><span>açık #6d7784</span><span>koyu #7b889f</span></li>
+            <li><i style="background: var(--as-metin)"></i><code>--as-metin</code><span>açık #131a25</span><span>koyu #e3e8f2</span></li>
+            <li><i style="background: var(--as-soluk)"></i><code>--as-soluk</code><span>açık #464d58</span><span>koyu #b6bfd0</span></li>
+            <li><i style="background: var(--as-vurgu)"></i><code>--as-vurgu</code><span>açık #131a25</span><span>koyu #d5ddeb</span></li>
+            <li><i style="background: var(--as-vurgu-koyu)"></i><code>--as-vurgu-koyu</code><span>açık #000000</span><span>koyu #eef2f9</span></li>
+            <li><i style="background: var(--as-vurgu-zemin)"></i><code>--as-vurgu-zemin</code><span>açık #e2e8f1</span><span>koyu #2a3449</span></li>
+            <li><i style="background: var(--as-vurgu-ustu)"></i><code>--as-vurgu-ustu</code><span>açık #ffffff</span><span>koyu #121826</span></li>
+            <li><i style="background: var(--as-olur)"></i><code>--as-olur</code><span>açık #177431</span><span>koyu #74e79f</span></li>
+            <li><i style="background: var(--as-olur-zemin)"></i><code>--as-olur-zemin</code><span>açık #d5f0dc</span><span>koyu #123521</span></li>
+            <li><i style="background: var(--as-olur-murekkep)"></i><code>--as-olur-murekkep</code><span>açık #0e5422</span><span>koyu #74e79f</span></li>
+            <li><i style="background: var(--as-uyari)"></i><code>--as-uyari</code><span>açık #8a6100</span><span>koyu #f3cf6d</span></li>
+            <li><i style="background: var(--as-uyari-zemin)"></i><code>--as-uyari-zemin</code><span>açık #fdf0cf</span><span>koyu #3b2d07</span></li>
+            <li><i style="background: var(--as-uyari-murekkep)"></i><code>--as-uyari-murekkep</code><span>açık #654600</span><span>koyu #f3cf6d</span></li>
+            <li><i style="background: var(--as-engel)"></i><code>--as-engel</code><span>açık #b0201c</span><span>koyu #ff9089</span></li>
+            <li><i style="background: var(--as-engel-zemin)"></i><code>--as-engel-zemin</code><span>açık #fbdcda</span><span>koyu #401614</span></li>
+            <li><i style="background: var(--as-engel-murekkep)"></i><code>--as-engel-murekkep</code><span>açık #8d1814</span><span>koyu #ff9089</span></li>
+            <li><i style="background: var(--as-kapali)"></i><code>--as-kapali</code><span>açık #d5d8dd</span><span>koyu #343d4e</span></li>
           </ul>
           <h3 class="as-serit-baslik">Kimlik renkleri</h3>
           <div class="dersler">
@@ -223,9 +231,9 @@
             <h2>Görsel ve büyütme</h2>
             <p><strong>Kırpım kuralı:</strong> her görüntü tek bir işi gösterir; yaklaşık 560×400 CSS px, 1:1 (küçültülmez). Telefon için ayrı, dar bir kırpım alınır. Küçültülmüş tam ekran konmaz.</p>
           </div>
-          <figure class="as-ekran as-buyut">
+          <figure class="as-ekran as-buyut as-gorsel--yumusat">
             <a href="gorsel.svg" aria-label="Örnek program ekranı: büyüt"><img src="gorsel.svg" alt="Üç günlük örnek ders ızgarası" width="560" height="400" /><span class="as-buyut__soz">Büyüt</span></a>
-            <figcaption>Görselin sözü burada durur.</figcaption>
+            <figcaption>Görselin sözü burada durur. Bu görselde <code>as-gorsel--yumusat</code> var: koyu renkte parlamaz.</figcaption>
             <dialog class="as-pencere" aria-label="Örnek program ekranı">
               <div class="as-pencere__ust">
                 <span class="as-pencere__ipucu">Parmağınızla kaydırın</span>
@@ -299,12 +307,16 @@
           <div><p class="as-altbilgi__baslik" id="alt-1">Yardım</p><ul aria-labelledby="alt-1"><li><a href="#internet">Sık sorulanlar</a></li><li><a href="#form">Bize yazın</a></li></ul></div>
           <div><p class="as-altbilgi__baslik" id="alt-2">Kurum</p><ul aria-labelledby="alt-2"><li><a href="#">Hakkımızda</a></li><li><a href="#">Gizlilik</a></li></ul></div>
         </nav>
+        <div class="as-altbilgi__tema">
+          <div class="as-tema" role="group" aria-label="Sayfanın rengi" data-tema-dugmesi hidden><button type="button" class="as-tema__secenek" data-tema-sec="acik" aria-pressed="true">Açık renk</button><button type="button" class="as-tema__secenek" data-tema-sec="koyu" aria-pressed="false">Koyu renk</button></div>
+        </div>
         <div class="as-imza">
           <p id="biz">ASDers, dershane ve kurs araçları yapar.</p>
           <p>© 2026 ASDers</p>
         </div>
       </div>
     </footer>
+    <script src="../js/tema.js"></script>
     <script>
       // Buyut.astro’nun betiğinin (astro/buyut-istemci.ts) kısa eşi: dosyadan açılan sayfa modül yükleyemez.
       for (const kok of document.querySelectorAll(".as-buyut")) {

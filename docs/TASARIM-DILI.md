@@ -57,26 +57,26 @@ Okunan her metin en az 18 px’tir: gövde, menü, alt bilgi, form etiketi, yard
 
 ## 3. Belirteçler
 
-Kaynak `css/belirtec.css`. Bu tablo ondan üretildi. Kullanan taraf ham değeri kopyalamaz, adı kullanır. Koyu tema yalnız `<html data-tema="koyu">` ile açılır. Koyu sütununda "aynı" yazan değer temayla değişmez. Ürün dosyası vurgu dörtlüsünü ezer; tablodaki vurgu ASDers’in mürekkebidir. ASDers Çizelge: `#373bdb`, `#2a20bc`, `#e1ecff`, `#ffffff` (koyu: `#8eb2ff`, `#b5d5ff`, `#1b2857`, `#070d25`).
+Kaynak `css/belirtec.css`. Bu tablo ondan üretildi. Kullanan taraf ham değeri kopyalamaz, adı kullanır. Koyu görünüm yalnız `<html data-tema="koyu">` ile açılır (bölüm 11). Koyu sütununda "aynı" yazan değer temayla değişmez. Ürün dosyası vurgu dörtlüsünü ezer; tablodaki vurgu ASDers’in mürekkebidir. ASDers Çizelge: `#373bdb`, `#2a20bc`, `#e1ecff`, `#ffffff` (koyu: `#8eb2ff`, `#b5d5ff`, `#232f5c`, `#0a1230`).
 
 | Ad | Açık | Koyu | Görev |
 |---|---|---|---|
-| `--as-masa` | `#cfd8e4` | `#010204` | masa zemini; yalnız ilk ekran ve kapanış |
-| `--as-arac` | `#f3f6fb` | `#0c1015` | üst bilgi, şerit, alt bilgi |
-| `--as-arac-2` | `#ecf0f6` | `#070a0e` | üst marka şeridi, tablonun çift satırı |
-| `--as-kagit` | `#ffffff` | `#16191e` | okunan her şeyin zemini |
-| `--as-kagit-gomuk` | `#f1f5fa` | `#0b0e12` | kâğıtta gömük yüzey, kapalı düğme |
-| `--as-cizgi-ince` | `#e0e4eb` | `#242930` | kabuğun çizgisi |
-| `--as-cizgi` | `#c6cdd7` | `#39404a` | verinin çizgisi |
-| `--as-cizgi-koyu` | `#8a93a0` | `#78818f` | en belirgin çizgi |
-| `--as-kenar` | `#6d7784` | `#717a88` | kontrol kenarı, en az 3:1 |
-| `--as-metin` | `#131a25` | `#e8edf5` | yazı |
-| `--as-soluk` | `#464d58` | `#b6bec9` | ikincil yazı; masada kullanılmaz |
+| `--as-masa` | `#cfd8e4` | `#0b0f17` | masa zemini; yalnız ilk ekran ve kapanış |
+| `--as-arac` | `#f3f6fb` | `#151b27` | üst bilgi, şerit, alt bilgi |
+| `--as-arac-2` | `#ecf0f6` | `#111722` | üst marka şeridi, tablonun çift satırı |
+| `--as-kagit` | `#ffffff` | `#1c2332` | okunan her şeyin zemini |
+| `--as-kagit-gomuk` | `#f1f5fa` | `#141a26` | kâğıtta gömük yüzey, kapalı düğme |
+| `--as-cizgi-ince` | `#e0e4eb` | `#2b3447` | kabuğun çizgisi |
+| `--as-cizgi` | `#c6cdd7` | `#3d485e` | verinin çizgisi |
+| `--as-cizgi-koyu` | `#8a93a0` | `#75829a` | en belirgin çizgi |
+| `--as-kenar` | `#6d7784` | `#7b889f` | kontrol kenarı, en az 3:1 |
+| `--as-metin` | `#131a25` | `#e3e8f2` | yazı |
+| `--as-soluk` | `#464d58` | `#b6bfd0` | ikincil yazı; masada kullanılmaz |
 | `--as-renk-ustu` | `#1b1f24` | aynı | kimlik renginin üstündeki yazı |
-| `--as-vurgu` | `#131a25` | `#e8edf5` | ana eylem, bağlantı, odak |
-| `--as-vurgu-koyu` | `#000000` | `#ffffff` | vurgunun üstüne gelinen hâli |
-| `--as-vurgu-zemin` | `#e2e8f1` | `#1d2127` | not, rozet, seçili zemin |
-| `--as-vurgu-ustu` | `#ffffff` | `#0b0e12` | vurgu dolgusunun üstündeki yazı |
+| `--as-vurgu` | `#131a25` | `#d5ddeb` | ana eylem, bağlantı, odak |
+| `--as-vurgu-koyu` | `#000000` | `#eef2f9` | vurgunun üstüne gelinen hâli |
+| `--as-vurgu-zemin` | `#e2e8f1` | `#2a3449` | not, rozet, seçili zemin |
+| `--as-vurgu-ustu` | `#ffffff` | `#121826` | vurgu dolgusunun üstündeki yazı |
 | `--as-olur` | `#177431` | `#74e79f` | olur: kenar ve nokta |
 | `--as-olur-zemin` | `#d5f0dc` | `#123521` | olur zemini |
 | `--as-olur-murekkep` | `#0e5422` | `#74e79f` | olur zemininde yazı |
@@ -86,7 +86,12 @@ Kaynak `css/belirtec.css`. Bu tablo ondan üretildi. Kullanan taraf ham değeri 
 | `--as-engel` | `#b0201c` | `#ff9089` | engel: kenar ve nokta |
 | `--as-engel-zemin` | `#fbdcda` | `#401614` | engel zemini |
 | `--as-engel-murekkep` | `#8d1814` | `#ff9089` | engel zemininde yazı |
-| `--as-kapali` | `#d5d8dd` | `#2f363e` | kapalı alan |
+| `--as-kapali` | `#d5d8dd` | `#343d4e` | kapalı alan |
+| `--as-kutu-cizgi` | `rgba(0, 0, 0, 0.12)` | `rgba(6, 9, 16, 0.16)` | ders kutusunun iç çizgisi |
+| `--as-karartma` | `rgba(16, 24, 40, 0.72)` | `rgba(4, 6, 12, 0.78)` | büyütme penceresinin arkası |
+| `--as-karartma-zemin` | `#535964` | `#06080e` | karartmada boş kalan kaydırma çubuğu yeri |
+| `--as-cerceve` | `var(--as-metin)` | `#39445a` | ekran ve telefon çerçevesi |
+| `--as-cerceve-cizgi` | `transparent` | `#6a778f` | çerçevenin dış çizgisi; yalnız koyuda görünür |
 | `--as-kimlik-1` | `#c3a2cd` | aynı | kimlik rengi 1 |
 | `--as-kimlik-2` | `#9ff292` | aynı | kimlik rengi 2 |
 | `--as-kimlik-3` | `#e99c4e` | aynı | kimlik rengi 3 |
@@ -99,10 +104,10 @@ Kaynak `css/belirtec.css`. Bu tablo ondan üretildi. Kullanan taraf ham değeri 
 | `--as-kimlik-10` | `#f089df` | aynı | kimlik rengi 10 |
 | `--as-kimlik-11` | `#2ae5b3` | aynı | kimlik rengi 11 |
 | `--as-kimlik-12` | `#c4e8f8` | aynı | kimlik rengi 12 |
-| `--as-kot-1` | `0 1px 2px rgba(16, 24, 40, 0.05), 0 1px 3px rgba(16, 24, 40, 0.05)` | aynı | kâğıt |
-| `--as-kot-2` | `0 1px 3px rgba(16, 24, 40, 0.07), 0 4px 10px rgba(16, 24, 40, 0.06)` | aynı | yükseltilmiş |
-| `--as-kot-3` | `0 4px 12px rgba(16, 24, 40, 0.1), 0 12px 32px rgba(16, 24, 40, 0.12)` | aynı | pencere, ekran görüntüsü |
-| `--as-kot-4` | `0 6px 16px rgba(16, 24, 40, 0.16), 0 24px 56px rgba(16, 24, 40, 0.2)` | aynı | sürüklenen |
+| `--as-kot-1` | `0 1px 2px rgba(16, 24, 40, 0.05), 0 1px 3px rgba(16, 24, 40, 0.05)` | `0 1px 2px rgba(3, 5, 10, 0.4), 0 1px 3px rgba(3, 5, 10, 0.3)` | kâğıt |
+| `--as-kot-2` | `0 1px 3px rgba(16, 24, 40, 0.07), 0 4px 10px rgba(16, 24, 40, 0.06)` | `0 1px 3px rgba(3, 5, 10, 0.45), 0 4px 10px rgba(3, 5, 10, 0.4)` | yükseltilmiş |
+| `--as-kot-3` | `0 4px 12px rgba(16, 24, 40, 0.1), 0 12px 32px rgba(16, 24, 40, 0.12)` | `0 0 0 1px rgba(170, 186, 220, 0.14), 0 4px 12px rgba(3, 5, 10, 0.45), 0 12px 32px rgba(3, 5, 10, 0.5)` | pencere, ekran görüntüsü |
+| `--as-kot-4` | `0 6px 16px rgba(16, 24, 40, 0.16), 0 24px 56px rgba(16, 24, 40, 0.2)` | `0 0 0 1px rgba(170, 186, 220, 0.2), 0 6px 16px rgba(3, 5, 10, 0.55), 0 24px 56px rgba(3, 5, 10, 0.6)` | sürüklenen |
 | `--as-kose-sm` | `5px` | aynı | ders kutusu |
 | `--as-kose-md` | `8px` | aynı | düğme ve girdi |
 | `--as-kose-lg` | `14px` | aynı | kâğıt |
@@ -170,6 +175,8 @@ Kaynak `css/belirtec.css`. Bu tablo ondan üretildi. Kullanan taraf ham değeri 
 | `.as-altbilgi`, `__ic`, `.as-imza` | Sitenin sonu | Uygulamanın içi |
 | `.as-adimlar` | Gerçek bir sıra | Sırasız özellik listesi |
 | `.as-ekran` | Gerçek uygulama görüntüsü ve sözü | Stok çizim, küçültülmüş tam ekran |
+| `.as-gorsel--yumusat` | Koyu görünümde göz alan, açık zeminli ekran görüntüsü (bölüm 11) | Her görsele; fotoğrafa, simgeye |
+| `.as-tema` (`TemaDugmesi.astro`) | "Açık renk" / "Koyu renk" seçimi: alt bilgide her zaman, geniş ekranda üst bilgide | Tek başına simge olarak |
 | `.as-aygit` (`--ekran`, `--telefon`, `--kagit`; `Aygit.astro`) | Ürünü aygıtın içinde göstermek (bölüm 10) | Süs olarak, metnin ya da formun çevresinde |
 | `.as-sahne` | Bir ekran ile bir telefon: 1320 px ve üstünde yan yana, altında alt alta | İkiden çok nesne, sekme |
 | `.as-icindekiler`, `.as-yanli` | Uzun sayfanın bölüm listesi; 80rem’den geniş ekranda yanda yapışır | Kısa sayfa |
@@ -254,3 +261,19 @@ Bordo elendi: kırmızıya yakın durur ve hata gibi okunabilir.
 - Bir sahnede en çok iki nesne: ekran ve telefon. Sekme yok, kendiliğinden hareket yok.
 - Telefon görünümü eşitleme izlenimi vermez: gönderildiğini düşündüren bildirim ve saat çubuğu konmaz.
 - Dar ekranda çerçeve incelir, 320 px’te kalkar; zorlanmış renkte kenar çizgisiyle görünür; baskıda süsler basılmaz.
+- Koyu görünümde ekran ve telefon çerçevesi zeminden bir ton açıktır ve ince açık çizgi alır; içleri içerikten gelir. Kâğıt çerçevesi kâğıt kalır (bölüm 11).
+
+## 11. Koyu görünüm
+
+**İlke: site açık renkle başlar ve makinenin tercihini (`prefers-color-scheme`) izlemez.** Ziyaretçi "Koyu renk"e basarak geçer, seçim hatırlanır. Uygulamadaki karar da budur. Neden: makinesi kendiliğinden koyu kurulu olan okur bunu istememiş olabilir ve sebebini bulamaz; kâğıt, çıktı ve ekran görüntüleri açık zeminlidir; iş gören renkler açıkta seçildi. Makinede "hareketi azalt" bir ihtiyaç bildirir ve izlenir; koyu renk bir tercihtir ve sorulur.
+
+- **Aile:** açık temanın soğuk gri-mavisinin lacivert-kömür karşılığı. Saf siyah ve saf beyaz yoktur (parlama). Uygulamanın koyu temasıyla vurgu ve iş gören renkler aynıdır; nötr yüzeyler bir ton mavidir.
+- **Düzlemler:** yüzey öne geldikçe açılır: masa en koyu, sonra araç, en açık kâğıt. Koyu zeminde gölge görünmediği için yükselen yüzeyler ince açık çizgi de alır.
+- **Ölçüler açıkla aynıdır:** yazı ve soluk yazı 7:1, vurgu dolgusu ve bağlantı 4,5:1, kontrol kenarı, veri başlığı çizgisi ve odak halkası 3:1. `test/karsitlik.test.mjs` iki temayı aynı tabloyla ölçer.
+- **Kâğıt kâğıt kalır:** `.as-aygit--kagit` içinde bütün belirteçler açık değerindedir (ürün vurgusu dahil); yalnız beyaz yumuşatılır; üstündeki görselin beyazı da kâğıdın tonunu alır. Çünkü o çerçeve gerçek çıktıyı gösterir.
+- **Kimlik renkleri** değişmez: bir öğretmenin rengi her yerde aynıdır ve üstündeki yazı her iki görünümde koyudur.
+- **Görseller:** varsayılan olarak dokunulmaz. Göz alan açık bir ekran görüntüsüne `as-gorsel--yumusat` verilir: süzgeçsiz, ince kenar ve hafif karışma.
+- **Yazdırma** her zaman açık renktir. **Zorlanmış renklerde** (Windows karşıtlık temaları) sistem renkleri geçerlidir; seçili seçenek dolu kalır.
+- **Düğme:** iki seçenek de yazıyla yan yana durur, geçerli olan dolu ve işaretlidir. Tek bir aç-kapa düğmesi seçilmedi: üstünde "Koyu renk" yazan düğmenin şimdiki hâli mi yapılacak işi mi söylediği anlaşılmaz. Hedef 44 px; betik yoksa hiç görünmez.
+- Böyle yapılır: kendi stilinizde `var(--as-kagit)` ve `var(--as-metin)`.
+- Böyle yapılmaz: `background: #fff` (koyuda beyaz ada kalır); `@media (prefers-color-scheme: dark)`.

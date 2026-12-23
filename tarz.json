@@ -33,91 +33,91 @@
     {
       "belirtec": "--as-masa",
       "acik": "#cfd8e4",
-      "koyu": "#010204",
+      "koyu": "#0b0f17",
       "gorev": "Masa: zemin. Yalnız ilk ekran ve kapanış."
     },
     {
       "belirtec": "--as-arac",
       "acik": "#f3f6fb",
-      "koyu": "#0c1015",
+      "koyu": "#151b27",
       "gorev": "Araç: üst bilgi ve alt bilgi."
     },
     {
       "belirtec": "--as-arac-2",
       "acik": "#ecf0f6",
-      "koyu": "#070a0e",
+      "koyu": "#111722",
       "gorev": "İkinci araç zemini: üst marka şeridi, tablonun çift satırı."
     },
     {
       "belirtec": "--as-kagit",
       "acik": "#ffffff",
-      "koyu": "#16191e",
+      "koyu": "#1c2332",
       "gorev": "Kâğıt: okunan her şey."
     },
     {
       "belirtec": "--as-kagit-gomuk",
       "acik": "#f1f5fa",
-      "koyu": "#0b0e12",
+      "koyu": "#141a26",
       "gorev": "Kâğıtta gömük yüzey."
     },
     {
       "belirtec": "--as-cizgi-ince",
       "acik": "#e0e4eb",
-      "koyu": "#242930",
+      "koyu": "#2b3447",
       "gorev": "Kabuk çizgisi."
     },
     {
       "belirtec": "--as-cizgi",
       "acik": "#c6cdd7",
-      "koyu": "#39404a",
+      "koyu": "#3d485e",
       "gorev": "Veri çizgisi."
     },
     {
       "belirtec": "--as-cizgi-koyu",
       "acik": "#8a93a0",
-      "koyu": "#78818f",
+      "koyu": "#75829a",
       "gorev": "En belirgin çizgi."
     },
     {
       "belirtec": "--as-kenar",
       "acik": "#6d7784",
-      "koyu": "#717a88",
+      "koyu": "#7b889f",
       "gorev": "Kontrol kenarı."
     },
     {
       "belirtec": "--as-metin",
       "acik": "#131a25",
-      "koyu": "#e8edf5",
+      "koyu": "#e3e8f2",
       "gorev": "Yazı."
     },
     {
       "belirtec": "--as-soluk",
       "acik": "#464d58",
-      "koyu": "#b6bec9",
+      "koyu": "#b6bfd0",
       "gorev": "İkincil yazı."
     },
     {
       "belirtec": "--as-vurgu",
       "acik": "#131a25",
-      "koyu": "#e8edf5",
+      "koyu": "#d5ddeb",
       "gorev": "Ana eylem ve bağlantı."
     },
     {
       "belirtec": "--as-vurgu-koyu",
       "acik": "#000000",
-      "koyu": "#ffffff",
+      "koyu": "#eef2f9",
       "gorev": "Üstüne gelinen ve gidilmiş bağlantı."
     },
     {
       "belirtec": "--as-vurgu-zemin",
       "acik": "#e2e8f1",
-      "koyu": "#1d2127",
+      "koyu": "#2a3449",
       "gorev": "Not ve seçili zemin."
     },
     {
       "belirtec": "--as-vurgu-ustu",
       "acik": "#ffffff",
-      "koyu": "#0b0e12",
+      "koyu": "#121826",
       "gorev": "Vurgu dolgusunun üstündeki yazı."
     },
     {
@@ -141,7 +141,7 @@
     {
       "belirtec": "--as-kapali",
       "acik": "#d5d8dd",
-      "koyu": "#2f363e",
+      "koyu": "#343d4e",
       "gorev": "Kapalı alan."
     }
   ],

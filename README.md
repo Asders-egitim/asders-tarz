@@ -4,9 +4,10 @@ ASDers’in ortak tarz paketi. Tasarım dilinin adı "Masa ve Kâğıt". Siteler
 
 İçinde:
 
-- `css/`: belirteçler, temel, parçalar, aygıt çerçeveleri ve ürün vurguları
-- `astro/`: üst ve alt bilgi, form parçaları, iletişim listesi, görsel büyütme (betiği `buyut-istemci.ts`), aygıt çerçevesi
+- `css/`: belirteçler (açık ve koyu), temel, parçalar, aygıt çerçeveleri ve ürün vurguları
+- `astro/`: üst ve alt bilgi, form parçaları, iletişim listesi, görsel büyütme (betiği `buyut-istemci.ts`), aygıt çerçevesi, "Açık renk / Koyu renk" düğmesi
 - `form/`: form kuralları, iletişim yolları, Turnstile anahtarı kuralı ve form istemci betiği (TypeScript)
+- `js/`: tema düğmesinin betiği (`tema.js`) ve boyamadan önce çalışan küçük betik (`tema-erken.js`)
 - `metin/`: Türkçe yazım düzeni (`yazimDuzelt`, isteğe bağlı)
 - `yazi/`: IBM Plex yazı yüzleri ve Türkçe alt kümeleri (lisansı yanında)
 - `kimlik.json`: uygulamanın 36 kimlik rengi
@@ -21,7 +22,7 @@ Derleme adımı ve çalışma bağımlılığı yoktur (testte yalnız `@astrojs
 Siteler paketi etiketle bağlar:
 
 ```json
-{ "dependencies": { "@asders/tarz": "git+https://github.com/Asders-egitim/asders-tarz.git#v0.3.0" } }
+{ "dependencies": { "@asders/tarz": "git+https://github.com/Asders-egitim/asders-tarz.git#v0.4.0" } }
 ```
 
 Yayımlanmamış bir değişikliği denemek için yan klasörden: `"file:../asders-tarz"`.
@@ -72,7 +73,7 @@ const urun = {
 </AltBilgi>
 ```
 
-ASDers sayfasında `urun` verilmez ve üst bilgi tek satır olur. Koyu tema yalnız `<html data-tema="koyu">` ile açılır.
+ASDers sayfasında `urun` verilmez ve üst bilgi tek satır olur. Koyu görünüm yalnız `<html data-tema="koyu">` ile açılır; düğmesi ve erken betiği aşağıda, "0.3.0’dan 0.4.0’a" bölümünde.
 
 ### `UstBilgi` sözleşmesi (`genel` / `urun`)
 
@@ -169,7 +170,7 @@ Düz HTML ile (bileşenin çıktısı):
 npm test
 ```
 
-Node 22.18 ya da üstü ve `npm ci` gerekir. Test karşıtlık oranlarını, renk ve vurgu kurallarını, Türkçe harf kapsamasını, form kurallarını (`alanHatasi`, `durumKimligi`, `iletisimYollari`), form ve büyütme betiklerini (sahte DOM ile), yazım düzenini, `exports` yollarını, Astro bileşenlerinin derlendiğini ve `UstBilgi` ile `FormKabugu` çıktısını (küçük bir çalışma zamanı taslağıyla çizerek) sınar. Görünüş ve gerçek tarayıcı davranışı burada sınanmaz; onu sitelerin uçtan uca testleri sınar.
+Node 22.18 ya da üstü ve `npm ci` gerekir. Test açık ve koyu karşıtlık oranlarını, renk ve vurgu kurallarını, CSS’te belirteçsiz renk kalmadığını, tema düğmesini ve betiklerini, Türkçe harf kapsamasını, form kurallarını (`alanHatasi`, `durumKimligi`, `iletisimYollari`), form ve büyütme betiklerini (sahte DOM ile), yazım düzenini, `exports` yollarını, Astro bileşenlerinin derlendiğini ve `UstBilgi` ile `FormKabugu` çıktısını (küçük bir çalışma zamanı taslağıyla çizerek) sınar. Görünüş ve gerçek tarayıcı davranışı burada sınanmaz; onu sitelerin uçtan uca testleri sınar.
 
 ## Türkçe yazı yüzü alt kümeleri
 
@@ -188,7 +189,7 @@ Node 22.18 ya da üstü ve `npm ci` gerekir. Test karşıtlık oranlarını, ren
 | `css/urun/derzaman.css` | `css/urun/cizelge.css` |
 | yapılandırmada `vurgu: "derzaman"` | `vurgu: "cizelge"` |
 
-`derzaman` adı (dosya ve `vurgu` değeri) 0.4.0’da kalkacak; o sürüme geçmeden sitede `cizelge` yazılmış olmalı.
+`derzaman` adı (dosya ve `vurgu` değeri) 0.5.0’da kalkacak (0.4.0’da hâlâ çalışır); o sürüme geçmeden sitede `cizelge` yazılmış olmalı.
 
 **Sitede yapılacaklar:**
 
@@ -202,7 +203,63 @@ Node 22.18 ya da üstü ve `npm ci` gerekir. Test karşıtlık oranlarını, ren
 
 **Robot denetimi:** betik açılamayıp yedek yola geçilince ayrılan yer de kapanır (kutu `hidden` olur). Kutudaki `data-yer` özelliği kaldırıldı.
 
-## 0.4.0 için
+## 0.3.0’dan 0.4.0’a
+
+**Koyu görünüm.** Site açık renkle başlar ve makinenin `prefers-color-scheme` tercihini izlemez; ziyaretçi "Koyu renk"e basar, seçim `localStorage` içinde `asders-tema` anahtarında kalır. Etiketi `#v0.4.0` yapmak tek başına hiçbir şeyin görünüşünü değiştirmez (düğme eklenene kadar koyu görünüm açılmaz). İlkeler: [tasarım dili, bölüm 11](docs/TASARIM-DILI.md).
+
+**Sitede yapılacaklar:**
+
+1. **Erken betik** (parlama olmasın). Ortak yerleşimin (`Kabuk` / `Taban`) `<head>`’ine, stillerden önce, `defer`, `async` ve `type="module"` olmadan:
+
+```astro
+---
+import temaErken from "@asders/tarz/js/tema-erken.js?url";
+---
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#f3f6fb" />
+  <script is:inline src={temaErken}></script>
+</head>
+```
+
+`is:inline` betiğin içini değil etiketi olduğu gibi bırakır; dosya `_astro/` altına dış dosya olarak çıkar (`script-src 'self'` yeter). `vite.build.assetsInlineLimit: 0` şarttır. `color-scheme` hep `light` kalır (`light dark` yazılmaz); koyu seçilince stil `color-scheme: dark` verir. `theme-color`’ı düğmenin betiği günceller.
+
+2. **Düğme:** alt bilgide her zaman, üst bilginin genel satırında `ust-sag` yuvasında. Üst bilgidekini paket 64rem’den dar ekranda gizler; bu yüzden alt bilgidekini atlamayın.
+
+```astro
+---
+import TemaDugmesi from "@asders/tarz/astro/TemaDugmesi.astro";
+---
+
+<UstBilgi genel={genel} urun={urun} suAn={suAn}>
+  <TemaDugmesi slot="ust-sag" />
+</UstBilgi>
+
+<AltBilgi sutunlar={sutunlar} telif="© 2026 ASDers">
+  <TemaDugmesi slot="tema" />
+  <Fragment slot="imza">…</Fragment>
+</AltBilgi>
+```
+
+İngilizce sayfada: `<TemaDugmesi acik="Light" koyu="Dark" ad="Page colour" />`.
+
+3. **Kendi CSS’inizdeki sabit renkler** (`#…`, `rgb()`, `white`, `black`) belirtece çevrilir; yoksa koyuda beyaz ada ya da okunmayan yazı kalır. Zemin `--as-kagit` / `--as-arac` / `--as-masa`, yazı `--as-metin` / `--as-soluk`, çizgi `--as-cizgi`, kenar `--as-kenar`, gölge `--as-kot-*`, karartma `--as-karartma`, çerçeve `--as-cerceve`. `@media (prefers-color-scheme: dark)` yazılmaz; gerekiyorsa `:root[data-tema="koyu"]` (`@media screen` içinde).
+
+4. **Kendi görselleriniz:** açık zeminli ekran görüntüsü koyuda göz alıyorsa `class="as-gorsel--yumusat"` (görsele ya da sarmalına). Saydam zeminli çizim ve simgeleri koyu zeminde gözle denetleyin; koyu renkli çizgisi kaybolan çizime `--as-kagit` üstünde yer verin. Favicon ve paylaşım görseli değişmez.
+
+5. Koyu hâli her sayfada gözle gezin; uçtan uca testte en az: makine koyu isterken site açık açılır, "Koyu renk" seçimi yeniden yüklemede korunur, konsolda CSP uyarısı yoktur.
+
+**Davranışı değişenler** (kod istemez):
+- Koyu değerler yenilendi (lacivert-kömür aile; saf siyah ve beyaz kalktı). `data-tema="koyu"`yu kendisi yazan sayfa yeni renkleri görür.
+- Koyu görünüm yalnız ekranda geçerlidir (`@media screen`): yazdırma açık renktir.
+- Kâğıt çerçevesinin içi koyuda da açık kalır. Kendi stilinizde o kutunun içine `:root[data-tema="koyu"]` kuralı yazmayın.
+- Ürün dosyaları (`css/urun/*.css`) ikinci bir seçici ve `@media screen` sarmalı taşır. Dosyayı ham okuyup `:root`’u ürün sınıfıyla değiştiren kod (`urunler.css`) aynen çalışır.
+
+**Yeni adlar:** `--as-kutu-cizgi`, `--as-karartma`, `--as-karartma-zemin`, `--as-cerceve`, `--as-cerceve-cizgi`; `.as-tema`, `.as-altbilgi__tema`, `.as-gorsel--yumusat`; `AltBilgi` `tema` yuvası; `./js/*`.
+
+## 0.5.0 için
 
 - `derzaman` takma adı kalkacak (`css/urun/derzaman.css` ve `test/takma-ad.test.mjs`).
 - Türkçe alt küme yazı yüzlerinin ön yüklenmesi canlıda ölçülecek; sonuç bu dosyadaki öneriyi doğrular ya da değiştirir.

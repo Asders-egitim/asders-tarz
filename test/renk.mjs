@@ -4,25 +4,20 @@ import { readFileSync, readdirSync } from 'node:fs';
 const kok = new URL('../', import.meta.url);
 export const oku = (yol) => readFileSync(new URL(yol, kok), 'utf8');
 
-/** `secici { ... }` bloğundaki --as-* tanımları. Yalnız en dıştaki kurallar okunur, @media atlanır. */
-function bloklar(css) {
-  const temiz = css.replace(/\/\*[\s\S]*?\*\//g, '');
-  const sonuc = { acik: {}, koyu: {} };
+/** En dıştaki kurallar, `[seçici, gövde]` olarak. */
+function kurallar(css) {
+  const sonuc = [];
   let derinlik = 0;
   let baslik = '';
   let govde = '';
-  for (const c of temiz) {
+  for (const c of css) {
     if (c === '{') {
       derinlik++;
       if (derinlik === 1) continue;
     } else if (c === '}') {
       derinlik--;
       if (derinlik === 0) {
-        const secici = baslik.replace(/\s+/g, '');
-        const hedef = secici === ':root' ? sonuc.acik : secici === ':root[data-tema="koyu"]' ? sonuc.koyu : null;
-        if (hedef) {
-          for (const [, ad, deger] of govde.matchAll(/(--as-[\w-]+)\s*:\s*([^;]+);/g)) hedef[ad] = deger.trim();
-        }
+        sonuc.push([baslik.replace(/\s+/g, ''), govde]);
         baslik = '';
         govde = '';
         continue;
@@ -34,16 +29,43 @@ function bloklar(css) {
   return sonuc;
 }
 
+/** Koyu görünümde kâğıt çerçevesinin içi (açık renkte kalan ada). */
+const KAGIT = ':root[data-tema="koyu"].as-aygit--kagit>.as-aygit__govde';
+
+/**
+ * `--as-*` tanımları üç küme: `acik` (`:root`), `koyu` (`@media screen` içinde `:root[data-tema="koyu"]`) ve
+ * `kagit` (yine `screen` içinde kâğıt adasının yumuşatmaları). Öbür @media blokları atlanır.
+ */
+function bloklar(css) {
+  const sonuc = { acik: {}, koyu: {}, kagit: {} };
+  const ekle = (hedef, govde) => {
+    for (const [, ad, deger] of govde.matchAll(/(--as-[\w-]+)\s*:\s*([^;]+);/g)) sonuc[hedef][ad] = deger.trim();
+  };
+  for (const [secici, govde] of kurallar(css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/@import[^;]+;/g, ''))) {
+    if (secici.split(',').includes(':root')) ekle('acik', govde);
+    else if (secici === '@mediascreen') {
+      for (const [ic, icGovde] of kurallar(govde)) {
+        if (ic === ':root[data-tema="koyu"]') ekle('koyu', icGovde);
+        else if (ic === KAGIT) ekle('kagit', icGovde);
+      }
+    }
+  }
+  return sonuc;
+}
+
 export const cekirdek = bloklar(oku('css/belirtec.css'));
 
 export const urunler = readdirSync(new URL('css/urun/', kok))
   .filter((d) => d.endsWith('.css'))
   .map((d) => ({ ad: d.replace('.css', ''), ...bloklar(oku(`css/urun/${d}`)) }));
 
-/** Tarayıcıdaki sırayla birleştirir: koyu seçici daha özgül olduğu için açık ürün değerini de ezer. */
+/**
+ * Tarayıcıdaki sırayla birleştirir: koyu seçici daha özgül olduğu için açık ürün değerini de ezer. `kagit` koyu
+ * görünümdeki kâğıt çerçevesinin içidir: açık değerler ve üstüne yumuşatmalar.
+ */
 export function temalar(urun) {
   const acik = { ...cekirdek.acik, ...urun.acik };
-  return { acik, koyu: { ...acik, ...cekirdek.koyu, ...urun.koyu } };
+  return { acik, koyu: { ...acik, ...cekirdek.koyu, ...urun.koyu }, kagit: { ...acik, ...cekirdek.kagit } };
 }
 
 function dogrusal(hex) {

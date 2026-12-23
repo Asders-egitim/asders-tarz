@@ -1,15 +1,19 @@
 /* ASDers Çizelge'nin vurgusu: çivit. Uygulamadaki --accent dörtlüsünün aynısı.
-   Bir ürün dosyası yalnız bu dört satırı (ve koyu temadaki eşlerini) yazar. */
-:root {
+   Bir ürün dosyası yalnız bu dört satırı (ve koyu görünümdeki eşlerini) yazar. İkinci seçici: koyu görünümde
+   kâğıt çerçevesinin içi açık renkte kalır. */
+:root,
+:root[data-tema="koyu"] .as-aygit--kagit > .as-aygit__govde {
   --as-vurgu: #373bdb;
   --as-vurgu-koyu: #2a20bc;
   --as-vurgu-zemin: #e1ecff;
   --as-vurgu-ustu: #ffffff;
 }
 
-:root[data-tema="koyu"] {
-  --as-vurgu: #8eb2ff;
-  --as-vurgu-koyu: #b5d5ff;
-  --as-vurgu-zemin: #1b2857;
-  --as-vurgu-ustu: #070d25;
+@media screen {
+  :root[data-tema="koyu"] {
+    --as-vurgu: #8eb2ff;
+    --as-vurgu-koyu: #b5d5ff;
+    --as-vurgu-zemin: #232f5c;
+    --as-vurgu-ustu: #0a1230;
+  }
 }

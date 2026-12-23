@@ -9,7 +9,7 @@
    satırlar ve odak halkaları bozulur). Süs parçaları (ayak, hoparlör, iğne, bant) `aria-hidden` taşır. */
 
 .as-aygit {
-  --aygit-cerceve: var(--as-metin);
+  --aygit-cerceve: var(--as-cerceve);
   --aygit-kalinlik: 0.75rem;
   --aygit-kose: var(--as-kose-lg);
   --aygit-bosluk: 0rem;
@@ -22,11 +22,6 @@
   min-width: 0;
   max-width: min(100%, var(--aygit-en-cok));
   margin-inline: auto;
-}
-
-/* Koyu temada mürekkep açıktır; çerçeve yine koyu kalsın. */
-:root[data-tema="koyu"] .as-aygit {
-  --aygit-cerceve: var(--as-cizgi);
 }
 
 .as-aygit__govde {
@@ -79,8 +74,11 @@
 
 /* ------------------------------------------------------------------ ekran */
 
+/* Koyu görünümde çerçeve zeminle karışmasın: dışında ince açık çizgi (--as-cerceve-cizgi; açıkta saydam). */
 .as-aygit--ekran > .as-aygit__govde {
-  box-shadow: var(--as-kot-2);
+  box-shadow:
+    0 0 0 1px var(--as-cerceve-cizgi),
+    var(--as-kot-2);
 }
 
 /* İçeriğin köşesi kenarın iç eğrisini izler; kare kalsaydı ince kenarın köşesini örterdi. */
@@ -130,6 +128,7 @@
   height: 0.5rem;
   border-radius: var(--as-kose-md) var(--as-kose-md) 2px 2px;
   background: var(--aygit-cerceve);
+  box-shadow: 0 0 0 1px var(--as-cerceve-cizgi);
 }
 
 /* ------------------------------------------------------------------ telefon */
@@ -147,7 +146,9 @@
 .as-aygit--telefon > .as-aygit__govde {
   padding: 1rem 0 0.25rem; /* üstte hoparlör çizgisinin yeri */
   background: var(--aygit-cerceve);
-  box-shadow: var(--as-kot-2);
+  box-shadow:
+    0 0 0 1px var(--as-cerceve-cizgi),
+    var(--as-kot-2);
 }
 
 .as-aygit__hoparlor {
@@ -269,6 +270,14 @@
 @media screen and (min-width: 20.01rem) {
   .as-aygit--kagit > .as-aygit__govde > .as-aygit__tutturma--igne ~ .as-aygit__ic {
     padding-top: 2rem;
+  }
+}
+
+/* Koyu görünümde kâğıt yumuşak beyazdır: üstündeki görselin beyazı da kâğıdın tonunu alır (çıktı gibi), yazısı ve
+   renkleri kalır. */
+@media screen {
+  :root[data-tema="koyu"] .as-aygit--kagit .as-aygit__ic img {
+    mix-blend-mode: multiply;
   }
 }
 
@@ -429,6 +438,7 @@
 
   .as-aygit__ayak::after {
     border: 2px solid CanvasText;
+    box-shadow: none;
   }
 
   .as-aygit__hoparlor {

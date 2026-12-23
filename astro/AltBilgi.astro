@@ -1,7 +1,8 @@
 ---
 // Sitelerin alt bilgisi. Bütün ASDers sitelerinde aynı: mozaik şeridi, üç sütun, imza, telif.
 // Şeritte 48 kare vardır; CSS ekrana göre 12, 24 ya da 48'ini tam kare olarak çizer.
-// İmza cümlesi `imza` yuvasına yazılır (içinde üst markaya bağlantı olur).
+// İmza cümlesi `imza` yuvasına yazılır (içinde üst markaya bağlantı olur). `tema` yuvası: "Açık renk / Koyu renk"
+// düğmesi (TemaDugmesi.astro); yuva boşsa hiçbir şey eklenmez.
 interface Baglanti {
   ad: string;
   href: string;
@@ -38,6 +39,13 @@ const { sutunlar, telif, ad = "Alt bilgi" } = Astro.props;
         ))
       }
     </nav>
+    {
+      Astro.slots.has("tema") && (
+        <div class="as-altbilgi__tema">
+          <slot name="tema" />
+        </div>
+      )
+    }
     <div class="as-imza">
       <p><slot name="imza" /></p>
       <p>{telif}</p>

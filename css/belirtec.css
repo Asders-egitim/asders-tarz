@@ -1,16 +1,22 @@
 /* ASDers ortak tarzı: belirteçler ("Masa ve Kâğıt").
  *
  * Değerlerin kaynağı Çizelge uygulamasıdır (src/styles.css, docs/DESIGN.md): orada ölçülmüş ve
- * testle korunan renkler buraya aynen alındı. Tarz uygulamadan siteye taşınır, tersi değil.
+ * testle korunan renkler buraya aynen alındı. Tarz uygulamadan siteye taşınır, tersi değil. Koyu görünüm
+ * uygulamanınkinin akrabasıdır, kopyası değil: nötr yüzeyler lacivert-kömürdür (sitede uzun yazı okunur).
  *
  * Kurallar:
  * 1. Kullanan taraf yalnız görev adını bilir (--as-vurgu). Ham değeri kopyalamaz.
  * 2. Ürün dosyası (urun/<ad>.css) yalnız vurgu dörtlüsünü değiştirir. Yazı, köşe, boşluk ürüne göre değişmez.
  * 3. Bir belirtecin adı ve görevi temalar arasında sabittir; yalnız değeri değişir.
  * 4. Değer değişince test/karsitlik.test.mjs yeniden ölçer; ölçü tutmuyorsa değer yanlıştır.
+ * 5. Renk yalnız burada ve urun/<ad>.css'te yazılır; öbür CSS dosyaları adı kullanır (test/koyu.test.mjs tarar).
+ *
+ * Üç bölüm: açık renkler (öntanım; koyu görünümdeki kâğıt çerçevesinin içi de bunları kullanır), temayla
+ * değişmeyenler, koyu görünüm.
  */
 
-:root {
+:root,
+:root[data-tema="koyu"] .as-aygit--kagit > .as-aygit__govde {
   color-scheme: light;
 
   /* ---- Düzlemler. Ekrandaki her şey bunlardan tam birinin üstünde durur.
@@ -53,6 +59,18 @@
   --as-engel-murekkep: #8d1814;
   --as-kapali: #d5d8dd;
 
+  /* ---- Yarı saydam katmanlar ve çerçeve. */
+  --as-kutu-cizgi: rgba(0, 0, 0, 0.12); /* ders kutusunun iç çizgisi */
+  --as-karartma: rgba(16, 24, 40, 0.72); /* büyütme penceresinin arkası */
+  --as-karartma-zemin: #535964; /* karartmanın beyaz üstündeki rengi: boş kalan kaydırma çubuğu yeri */
+  --as-cerceve: var(--as-metin); /* ekran ve telefon çerçevesi */
+  --as-cerceve-cizgi: transparent; /* çerçevenin dış çizgisi: yalnız koyuda görünür */
+
+  /* ---- Odak halkası: vurgu renginde, kontrolün dışında, kâğıt boşluklu. */
+  --as-odak: 3px solid var(--as-vurgu);
+}
+
+:root {
   /* ---- Kimlik renkleri. Uygulamada her öğretmenin ve sınıfın kendi rengi var (36 renk, palette.ts).
      İlk on ikisi burada: sitelerde ders kutularında ve mozaik şeridinde kullanılır. Tek süs budur.
      Hepsinin üstünde --as-renk-ustu en az 7:1 okunur. */
@@ -124,40 +142,72 @@
   --as-yay: cubic-bezier(0.2, 0, 0, 1);
   --as-basma: 1px;
 
-  /* ---- Odak halkası: vurgu renginde, kontrolün dışında, kâğıt boşluklu. */
-  --as-odak: 3px solid var(--as-vurgu);
   --as-odak-boslugu: 2px;
 }
 
-/* Koyu tema. Uygulamadaki değerlerin aynısı. Sistem tercihini izlemez (uygulamadaki karar):
-   iş gören renkler açık zeminde seçildi ve orada ölçüldü. Yalnız açıkça istenince açılır. */
-:root[data-tema="koyu"] {
-  color-scheme: dark;
-  --as-masa: #010204;
-  --as-arac: #0c1015;
-  --as-arac-2: #070a0e;
-  --as-kagit: #16191e;
-  --as-kagit-gomuk: #0b0e12;
-  --as-cizgi-ince: #242930;
-  --as-cizgi: #39404a;
-  --as-cizgi-koyu: #78818f;
-  --as-kenar: #717a88;
-  --as-metin: #e8edf5;
-  --as-soluk: #b6bec9;
-  --as-vurgu: #e8edf5;
-  --as-vurgu-koyu: #ffffff;
-  --as-vurgu-zemin: #1d2127;
-  --as-vurgu-ustu: #0b0e12;
-  --as-olur: #74e79f;
-  --as-olur-zemin: #123521;
-  --as-olur-murekkep: #74e79f;
-  --as-uyari: #f3cf6d;
-  --as-uyari-zemin: #3b2d07;
-  --as-uyari-murekkep: #f3cf6d;
-  --as-engel: #ff9089;
-  --as-engel-zemin: #401614;
-  --as-engel-murekkep: #ff9089;
-  --as-kapali: #2f363e;
+/* Koyu görünüm ("Koyu renk"). Makinenin tercihi izlenmez: site açık başlar, yalnız <html data-tema="koyu">
+   ile açılır (astro/TemaDugmesi.astro). Aile: açık temanın soğuk gri-mavisinin lacivert-kömür karşılığı; saf
+   siyah ve saf beyaz yoktur. Yüzeyler öne geldikçe açılır: masa en koyu, kâğıt en açık. `screen`: yazdırmada
+   her zaman açık renk basılır. */
+@media screen {
+  :root[data-tema="koyu"] {
+    color-scheme: dark;
+
+    --as-masa: #0b0f17;
+    --as-arac: #151b27;
+    --as-arac-2: #111722;
+    --as-kagit: #1c2332;
+    --as-kagit-gomuk: #141a26;
+
+    --as-cizgi-ince: #2b3447;
+    --as-cizgi: #3d485e;
+    --as-cizgi-koyu: #75829a;
+    --as-kenar: #7b889f;
+
+    --as-metin: #e3e8f2;
+    --as-soluk: #b6bfd0;
+
+    --as-vurgu: #d5ddeb;
+    --as-vurgu-koyu: #eef2f9;
+    --as-vurgu-zemin: #2a3449;
+    --as-vurgu-ustu: #121826;
+
+    /* İş gören renkler uygulamanınkiyle aynı: "olur, uyarı, engel" her yerde aynı görünür. */
+    --as-olur: #74e79f;
+    --as-olur-zemin: #123521;
+    --as-olur-murekkep: #74e79f;
+    --as-uyari: #f3cf6d;
+    --as-uyari-zemin: #3b2d07;
+    --as-uyari-murekkep: #f3cf6d;
+    --as-engel: #ff9089;
+    --as-engel-zemin: #401614;
+    --as-engel-murekkep: #ff9089;
+    --as-kapali: #343d4e;
+
+    /* Koyu zeminde gölge tek başına görünmez: yükselen yüzeyler ince bir açık çizgi de alır. */
+    --as-kot-1: 0 1px 2px rgba(3, 5, 10, 0.4), 0 1px 3px rgba(3, 5, 10, 0.3);
+    --as-kot-2: 0 1px 3px rgba(3, 5, 10, 0.45), 0 4px 10px rgba(3, 5, 10, 0.4);
+    --as-kot-3: 0 0 0 1px rgba(170, 186, 220, 0.14), 0 4px 12px rgba(3, 5, 10, 0.45), 0 12px 32px rgba(3, 5, 10, 0.5);
+    --as-kot-4: 0 0 0 1px rgba(170, 186, 220, 0.2), 0 6px 16px rgba(3, 5, 10, 0.55), 0 24px 56px rgba(3, 5, 10, 0.6);
+
+    --as-kutu-cizgi: rgba(6, 9, 16, 0.16);
+    --as-karartma: rgba(4, 6, 12, 0.78);
+    --as-karartma-zemin: #06080e;
+    --as-cerceve: #39445a;
+    --as-cerceve-cizgi: #6a778f;
+  }
+
+  /* Kâğıt çerçevesi koyu görünümde de kâğıttır: açık renklerin hepsi geçerlidir (ilk bölüm), yalnız beyaz
+     göz almasın diye yumuşatılır; soluk yazı ve tablo çizgisi yumuşak zeminde ölçüsünü tutsun diye bir ton
+     koyulaşır. */
+  :root[data-tema="koyu"] .as-aygit--kagit > .as-aygit__govde {
+    --as-kagit: #e7eaf0;
+    --as-kagit-gomuk: #dfe4ec;
+    --as-arac: #e2e6ee;
+    --as-arac-2: #dfe4ec;
+    --as-soluk: #3f4651;
+    --as-cizgi-koyu: #7a8391;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

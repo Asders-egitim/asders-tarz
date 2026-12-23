@@ -55,9 +55,9 @@ for (const ad of readdirSync(new URL('astro/', kok)).filter((d) => d.endsWith('.
 
 test('ürünün eski adı paketin hiçbir metninde, örneğinde ve belgesinde geçmez', () => {
   const dosyalar = ['README.md', 'package.json', 'kimlik.json', 'tarz.json'];
-  for (const dizin of ['astro', 'css', 'docs', 'form', 'metin', 'ornek']) {
+  for (const dizin of ['astro', 'css', 'docs', 'form', 'js', 'metin', 'ornek']) {
     for (const d of readdirSync(new URL(`${dizin}/`, kok), { recursive: true })) {
-      if (/\.(astro|css|md|ts|html|svg)$/.test(d)) dosyalar.push(`${dizin}/${d.replaceAll('\\', '/')}`);
+      if (/\.(astro|css|js|md|ts|html|svg)$/.test(d)) dosyalar.push(`${dizin}/${d.replaceAll('\\', '/')}`);
     }
   }
   assert.ok(dosyalar.length > 20);

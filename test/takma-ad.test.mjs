@@ -1,4 +1,4 @@
-// Eski vurgu adı `derzaman` 0.4.0'a kadar çalışır: 0.2.2'yi kullanan sitede değişiklik istemez. Siteler onu iki
+// Eski vurgu adı `derzaman` 0.5.0'a kadar çalışır: 0.2.2'yi kullanan sitede değişiklik istemez. Siteler onu iki
 // biçimde kullanıyor: stil olarak içe aktararak ve ham metnini okuyup `:root` seçicisini ürünün sınıfıyla
 // değiştirerek (yapılandırmada `vurgu: "derzaman"`). İkincisi yüzünden dosya `@import` değil, kopyadır.
 import assert from 'node:assert/strict';
@@ -27,5 +27,5 @@ test('takma ad: kuralları dosyanın kendisinde durur (ham metin olarak okunabil
 });
 
 test('takma ad kalkacağı sürümle README’de yazılı', () => {
-  assert.match(oku('README.md'), /`derzaman`[^\n]*0\.4\.0/);
+  assert.match(oku('README.md'), /`derzaman`[^\n]*0\.5\.0/);
 });

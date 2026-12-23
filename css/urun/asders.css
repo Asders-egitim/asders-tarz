@@ -1,15 +1,18 @@
 /* ASDers'in kendi vurgusu yoktur: mürekkep. Renk ürünlere aittir; üst marka onların renklerini
    mozaik şeridinde taşır. Bu dosya öntanımı açıkça yazar ki bir ürün dosyasıyla aynı biçimde yüklensin. */
-:root {
+:root,
+:root[data-tema="koyu"] .as-aygit--kagit > .as-aygit__govde {
   --as-vurgu: #131a25;
   --as-vurgu-koyu: #000000;
   --as-vurgu-zemin: #e2e8f1;
   --as-vurgu-ustu: #ffffff;
 }
 
-:root[data-tema="koyu"] {
-  --as-vurgu: #e8edf5;
-  --as-vurgu-koyu: #ffffff;
-  --as-vurgu-zemin: #1d2127;
-  --as-vurgu-ustu: #0b0e12;
+@media screen {
+  :root[data-tema="koyu"] {
+    --as-vurgu: #d5ddeb;
+    --as-vurgu-koyu: #eef2f9;
+    --as-vurgu-zemin: #2a3449;
+    --as-vurgu-ustu: #121826;
+  }
 }

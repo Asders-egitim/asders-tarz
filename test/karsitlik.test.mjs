@@ -10,27 +10,51 @@ function olc(baslik, degerler, on, arka, esik) {
   });
 }
 
-// Ürüne bağlı olmayan çiftler: çekirdek belirteçler, iki temada.
-const nitr = temalar({ acik: {}, koyu: {} });
-for (const [tema, d] of Object.entries(nitr)) {
-  for (const z of ['kagit', 'kagit-gomuk', 'arac', 'arac-2', 'masa']) olc(tema, d, 'metin', z, 7);
+/*
+ * Metin ve zemin çiftleri tablosu: [ön, zeminler, eşik]. Açık ve koyu aynı tabloyla ölçülür.
+ * Eşikler (docs/TASARIM-DILI.md): yazı 7:1; vurgu dolgusu ve bağlantı 4,5:1; kenar, veri başlığı çizgisi ve odak
+ * halkası 3:1. İnce süs çizgileri (--as-cizgi, --as-cizgi-ince) ölçülmez.
+ */
+const NOTR = [
+  ['metin', ['kagit', 'kagit-gomuk', 'arac', 'arac-2', 'masa'], 7],
   // Soluk yazı masa üstünde KULLANILMAZ (7:1'i tutmaz); bu yüzden masa burada ölçülmez.
-  for (const z of ['kagit', 'kagit-gomuk', 'arac', 'arac-2']) olc(tema, d, 'soluk', z, 7);
-  // Kontrol kenarı, WCAG 1.4.11.
-  for (const z of ['kagit', 'arac', 'masa']) olc(tema, d, 'kenar', z, 3);
-  for (const durum of ['olur', 'uyari', 'engel']) olc(tema, d, `${durum}-murekkep`, `${durum}-zemin`, 7);
+  ['soluk', ['kagit', 'kagit-gomuk', 'arac', 'arac-2'], 7],
+  // Hata sözü (`.as-hata`) kâğıtta ve araç zemininde yazılır.
+  ['engel-murekkep', ['kagit', 'arac', 'engel-zemin'], 7],
+  ['olur-murekkep', ['olur-zemin'], 7],
+  ['uyari-murekkep', ['uyari-zemin'], 7],
+  // Kontrol kenarı (WCAG 1.4.11), her zeminde; tablo başlığının çizgisi; hatalı girdinin kenarı.
+  ['kenar', ['kagit', 'kagit-gomuk', 'arac', 'arac-2', 'masa'], 3],
+  ['cizgi-koyu', ['kagit'], 3],
+  ['engel', ['kagit'], 3],
+];
+/** Vurgu dörtlüsü: her ürün dosyasında ayrıca ölçülür (düğme zemini ve bağlantı rengi olarak ayrı ayrı). */
+const VURGULU = [
+  ['vurgu-ustu', ['vurgu', 'vurgu-koyu'], 4.5], // birincil düğme, seçili tema, adım numarası
+  ['vurgu', ['kagit', 'kagit-gomuk', 'arac', 'arac-2'], 4.5], // bağlantı, ürün adı
+  ['vurgu', ['masa'], 3], // odak halkası
+  ['vurgu-koyu', ['kagit', 'arac'], 7], // araç zeminindeki ve gidilmiş bağlantı
+  ['metin', ['vurgu-zemin'], 7], // not, rozet, üstüne gelinen düğme
+];
+
+const nitr = temalar({ acik: {}, koyu: {} });
+for (const tema of ['acik', 'koyu']) {
+  const d = nitr[tema];
+  for (const [on, zeminler, esik] of NOTR) for (const z of zeminler) olc(tema, d, on, z, esik);
   for (let i = 1; i <= 12; i++) olc(tema, d, 'renk-ustu', `kimlik-${i}`, 7);
 }
+// Koyu görünümde çerçevenin dış çizgisi: ekran ve telefon zeminle karışmasın.
+for (const z of ['masa', 'arac', 'kagit']) olc('koyu', nitr.koyu, 'cerceve-cizgi', z, 3);
 
-// Vurgu dörtlüsü: her ürün dosyası, iki temada.
 for (const urun of urunler) {
-  for (const [tema, d] of Object.entries(temalar(urun))) {
-    const b = `${urun.ad}, ${tema}`;
-    olc(b, d, 'vurgu-ustu', 'vurgu', 4.5);
-    olc(b, d, 'vurgu-ustu', 'vurgu-koyu', 4.5);
-    olc(b, d, 'vurgu', 'kagit', 4.5);
-    olc(b, d, 'vurgu', 'arac', 4.5);
-    olc(b, d, 'metin', 'vurgu-zemin', 7);
+  const t = temalar(urun);
+  for (const tema of ['acik', 'koyu']) {
+    for (const [on, zeminler, esik] of VURGULU) for (const z of zeminler) olc(`${urun.ad}, ${tema}`, t[tema], on, z, esik);
+  }
+  // Kâğıt çerçevesinin içi (koyu görünümde): yumuşatılmış beyazda da aynı ölçüler.
+  const k = `${urun.ad}, koyudaki kâğıt`;
+  for (const [on, zeminler, esik] of [...NOTR, ...VURGULU]) {
+    for (const z of zeminler) if (z !== 'masa') olc(k, t.kagit, on, z, esik);
   }
 }
 
@@ -45,5 +69,6 @@ test('ürün dosyaları yalnız vurgu dörtlüsünü yazar', () => {
   const dortlu = ['--as-vurgu', '--as-vurgu-koyu', '--as-vurgu-ustu', '--as-vurgu-zemin'];
   for (const urun of urunler) {
     for (const tema of ['acik', 'koyu']) assert.deepEqual(Object.keys(urun[tema]).sort(), dortlu, `${urun.ad}, ${tema}`);
+    assert.deepEqual(urun.kagit, {}, `${urun.ad}: kâğıt adasını yumuşatan yalnız belirtec.css`);
   }
 });

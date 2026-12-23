@@ -414,7 +414,7 @@
   font-size: var(--as-boy-2);
   font-weight: 600;
   line-height: 1.25;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+  box-shadow: inset 0 0 0 1px var(--as-kutu-cizgi);
 }
 
 .as-kutu > small {
@@ -912,6 +912,80 @@
   font-weight: 600;
 }
 
+/* ------------------------------------------------------------------ tema düğmesi */
+
+/* "Açık renk" / "Koyu renk" (astro/TemaDugmesi.astro, js/tema.js). İki seçenek de yazıyla görünür; geçerli olan
+   dolu ve işaretlidir. Betik yoksa `hidden` kalır: çalışmayan düğme gösterilmez. */
+.as-tema {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--as-kenar);
+  border-radius: var(--as-kose-md);
+  background: var(--as-kagit);
+}
+
+.as-tema[hidden] {
+  display: none;
+}
+
+.as-tema__secenek {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--as-bosluk-2);
+  min-height: 2.75rem; /* 44 px */
+  padding: 0 var(--as-bosluk-4) 0 var(--as-bosluk-3);
+  border: 0;
+  border-radius: calc(var(--as-kose-md) - 1px);
+  background: transparent;
+  color: var(--as-metin);
+  font-family: var(--as-yazi-arac);
+  font-size: var(--as-boy-3);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.as-tema__secenek:hover {
+  background: var(--as-vurgu-zemin);
+}
+
+/* İşaretin yeri her iki seçenekte ayrılır: seçim değişince düğme yerinden oynamaz. */
+.as-tema__secenek::before {
+  content: "";
+  width: 0.4rem;
+  height: 0.75rem;
+  margin-inline: var(--as-bosluk-1);
+  border-right: 3px solid currentColor;
+  border-bottom: 3px solid currentColor;
+  transform: rotate(45deg) translate(-1px, -1px);
+  visibility: hidden;
+}
+
+.as-tema__secenek[aria-pressed="true"] {
+  background: var(--as-vurgu);
+  color: var(--as-vurgu-ustu);
+}
+
+.as-tema__secenek[aria-pressed="true"]::before {
+  visibility: visible;
+}
+
+/* Üst bilgide yalnız geniş ekranda: dar ekranda iki satırlı üst bilginin boyu korunur, düğme alt bilgidedir. */
+@media (max-width: 63.99rem) {
+  .as-ustbilgi .as-tema,
+  .as-ustserit .as-tema {
+    display: none;
+  }
+}
+
+.as-altbilgi__tema {
+  display: flex;
+  flex-wrap: wrap;
+  padding-bottom: var(--as-bosluk-5);
+}
+
 /* ------------------------------------------------------------------ alt bilgi */
 
 .as-altbilgi {
@@ -1055,6 +1129,23 @@
   font-size: var(--as-boy-3);
 }
 
+/* İsteğe bağlı (`as-gorsel--yumusat`, görselin kendisine ya da sarmalına): açık zeminli ekran görüntüsü koyu
+   görünümde parlamasın. Süzgeç yok; ince bir kenar ve koyu zemine hafif karışma, yazı okunur kalır. Açık renkte,
+   yazdırmada ve sınıfı almayan görselde hiçbir şey değişmez. */
+@media screen {
+  :root[data-tema="koyu"] img.as-gorsel--yumusat,
+  :root[data-tema="koyu"] .as-gorsel--yumusat img {
+    border: 1px solid var(--as-cizgi);
+    opacity: 0.88;
+  }
+
+  /* Büyütülmüş görsel okunmak için açılır: orada karışma yok. */
+  :root[data-tema="koyu"] .as-gorsel--yumusat .as-pencere img {
+    border: 0;
+    opacity: 1;
+  }
+}
+
 /* Büyütme (Buyut.astro): görsel bir bağlantıdır; betik varsa aynı sayfada pencere açılır. */
 .as-buyut > a {
   display: grid;
@@ -1093,7 +1184,7 @@
 }
 
 .as-pencere::backdrop {
-  background: rgba(16, 24, 40, 0.72);
+  background: var(--as-karartma);
 }
 
 /* Pencere açıkken arkadaki sayfa tekerlek, ok tuşu ya da parmakla kaymaz; kaydırma çubuğunun yeri boş
@@ -1102,7 +1193,7 @@
   html:has(.as-pencere[open]) {
     overflow: hidden;
     scrollbar-gutter: stable;
-    background: #535964; /* boş kalan çubuk yeri karartıyla aynı görünsün */
+    background: var(--as-karartma-zemin); /* boş kalan çubuk yeri karartıyla aynı görünsün */
   }
 }
 
@@ -1557,6 +1648,23 @@ textarea.as-girdi {
   .as-adimlar > li::before {
     border: 1px solid CanvasText;
   }
+
+  /* Seçili tema seçeneği dolu kalır (birincil düğmedeki gibi). */
+  .as-tema {
+    border-color: ButtonText;
+  }
+
+  .as-tema__secenek,
+  .as-tema__secenek:hover {
+    background: ButtonFace;
+    color: ButtonText;
+  }
+
+  .as-tema__secenek[aria-pressed="true"] {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
 }
 
 @media print {
@@ -1564,6 +1672,8 @@ textarea.as-girdi {
   .as-altbilgi,
   .as-ustserit,
   .as-dugmeler,
+  .as-tema,
+  .as-altbilgi__tema,
   .as-buyut__soz {
     display: none;
   }
