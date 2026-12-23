@@ -8,7 +8,7 @@ Bu yalnız bir plandır. Uygulamaya dokunulmadı. Adlar uygulamanın `src/styles
 |---|---|---|
 | `--bg` | `--as-masa` | |
 | `--chrome` | `--as-arac` | |
-| `--chrome-2` | `--as-arac-2` | **Koyuda farklı:** uygulama `#070a0e`, paket `#11151b` |
+| `--chrome-2` | `--as-arac-2` |  |
 | `--paper` | `--as-kagit` | |
 | `--paper-sunk` | `--as-kagit-gomuk` | |
 | `--hairline` | `--as-cizgi-ince` | |
@@ -25,10 +25,10 @@ Bu yalnız bir plandır. Uygulamaya dokunulmadı. Adlar uygulamanın `src/styles
 | `--ok`, `--ok-bg`, `--ok-ink` | `--as-olur`, `--as-olur-zemin`, `--as-olur-murekkep` | |
 | `--warn`, `--warn-bg`, `--warn-ink` | `--as-uyari`, `--as-uyari-zemin`, `--as-uyari-murekkep` | |
 | `--bad`, `--bad-bg`, `--bad-ink` | `--as-engel`, `--as-engel-zemin`, `--as-engel-murekkep` | |
-| `--closed` | `--as-kapali` | **Koyuda farklı:** uygulama `#2f363e`, paket `#2a2f37` |
-| `--elev-0` … `--elev-4` | `--as-kot-0` … `--as-kot-4` | Açık temada aynı. Koyu gölgeler pakette yok, uygulamada kalır |
-| `--r-xs` … `--r-xl`, `--r-full` | `--as-kose-xs` … `--as-kose-xl`, `--as-kose-tam` | |
-| `--dur-fast`, `--dur`, `--dur-slow` | `--as-sure-hizli`, `--as-sure`, `--as-sure-yavas` | `data-motion` kuralları uygulamada kalır |
+| `--closed` | `--as-kapali` |  |
+| `--elev-1` … `--elev-4` | `--as-kot-1` … `--as-kot-4` | Açık temada aynı. Koyu gölgeler pakette yok, uygulamada kalır |
+| `--r-sm` … `--r-lg`, `--r-full` | `--as-kose-sm` … `--as-kose-lg`, `--as-kose-tam` | |
+| `--dur-fast`, `--dur` | `--as-sure-hizli`, `--as-sure` | `data-motion` kuralları uygulamada kalır |
 | `--ease` | `--as-yay` | |
 | `--press` | `--as-basma` | |
 
@@ -36,6 +36,7 @@ Bu yalnız bir plandır. Uygulamaya dokunulmadı. Adlar uygulamanın `src/styles
 
 Pakette karşılığı yok, taşınmaz:
 
+- Sitelerin kullanmadığı basamaklar: `--elev-0`, `--r-xs`, `--r-xl`, `--dur-slow`
 - Düzlem ve ızgara: `--chrome-lit`, `--band`, `--zebra`, `--day-edge`, `--hatch`
 - Bırakma ve hedef satır: `--clash`, `--drop-ok-bg`, `--drop-warn-bg`, `--drop-bad-bg`, `--can-ok-bg`, `--can-warn-bg`, `--can-no-bg`
 - Bölüm renkleri: `--sec-*`, `--wash-top`, `--wash-bot`
@@ -46,7 +47,7 @@ Pakette karşılığı yok, taşınmaz:
 
 ## Üç adım
 
-1. **Eş adlar.** Paket kurulur. Uygulama yalnız `css/belirtec.css` ve `css/urun/derzaman.css` alır (`temel.css` ve `parca.css` alınmaz). `--accent: var(--as-vurgu)` gibi eş adlar tanımlanır. Görsel fark sıfır olmalı. Mevcut renk testleri yeşil kalmalı. Yukarıda "farklı" yazan iki koyu değer önce eşitlenir ya da o iki ad eşlenmez.
+1. **Eş adlar.** Paket kurulur. Uygulama yalnız `css/belirtec.css` ve `css/urun/derzaman.css` alır (`temel.css` ve `parca.css` alınmaz). `--accent: var(--as-vurgu)` gibi eş adlar tanımlanır. Görsel fark sıfır olmalı. Mevcut renk testleri yeşil kalmalı. Koyu `--chrome-2` ve `--closed` değerleri 0.2.0'da uygulamayla eşitlendi.
 2. **Düğme ve kâğıt.** Düğmeler ve paneller `.as-dugme` ve `.as-kagit` sınıflarına geçer. Uygulamanın boyları korunur; paketin 48 px düğmesi uygulamanın satırlarına sığmaz, boylar bir değişkenle yerel ayarlanır.
 3. **Anlatı sesi.** Karşılama, Hakkında ve Yenilikler başlıkları Serif olur. Serif yüzü uygulamaya gömülmesi gereken yeni bir dosyadır ve boyutu ölçülür.
 
