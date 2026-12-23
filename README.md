@@ -1,12 +1,13 @@
 # @asders/tarz
 
-ASDers'in ortak tarz paketi. Tasarım dilinin adı "Masa ve Kâğıt". Sitelerde ve ürünlerde aynı renk, yazı ve parçalar kullanılsın diye var.
+ASDers’in ortak tarz paketi. Tasarım dilinin adı "Masa ve Kâğıt". Sitelerde ve ürünlerde aynı renk, yazı ve parçalar kullanılsın diye var.
 
 İçinde:
 
 - `css/`: belirteçler, temel, parçalar ve ürün vurguları
-- `astro/`: üst ve alt bilgi, form parçaları, iletişim listesi, görsel büyütme
+- `astro/`: üst ve alt bilgi, form parçaları, iletişim listesi, görsel büyütme (betiği `buyut-istemci.ts`)
 - `form/`: form kuralları, iletişim yolları ve form istemci betiği (TypeScript)
+- `metin/`: Türkçe yazım düzeni (`yazimDuzelt`)
 - `yazi/`: IBM Plex yazı yüzleri ve Türkçe alt kümeleri (lisansı yanında)
 - `kimlik.json`: uygulamanın 36 kimlik rengi
 - `tarz.json`: herkese gösterilebilecek ilke cümleleri, renk ve yazı tablosu
@@ -17,21 +18,21 @@ Derleme adımı ve çalışma bağımlılığı yoktur (testte yalnız `@astrojs
 
 ## Kurulum
 
-Depo GitHub'a çıkana kadar yan klasörden bağlanır:
+Depo GitHub’a çıkana kadar yan klasörden bağlanır:
 
 ```json
 { "dependencies": { "@asders/tarz": "file:../asders-tarz" } }
 ```
 
-GitHub'a çıktıktan sonra etiketle:
+GitHub’a çıktıktan sonra etiketle:
 
 ```json
-{ "dependencies": { "@asders/tarz": "github:Asders-egitim/asders-tarz#v0.2.0" } }
+{ "dependencies": { "@asders/tarz": "github:Asders-egitim/asders-tarz#v0.2.1" } }
 ```
 
-## Astro'da kullanım
+## Astro’da kullanım
 
-Ortak layout'ta önce hepsi, sonra ürün dosyası:
+Ortak layout’ta önce hepsi, sonra ürün dosyası:
 
 ```astro
 ---
@@ -63,7 +64,7 @@ ASDers sitesinde ürün dosyası `css/urun/asders.css` olur ve `ustMarka` verilm
 
 - Değer düzeltmesi: yama (0.1.1)
 - Yeni parça ya da belirteç: küçük (0.2.0)
-- Bir adı silmek ya da değiştirmek: büyük (1.0.0). 1.0.0'a kadar küçük sürümde de olabilir; aşağıdaki geçiş bölümüne yazılır.
+- Bir adı silmek ya da değiştirmek: büyük (1.0.0). 1.0.0’a kadar küçük sürümde de olabilir; aşağıdaki geçiş bölümüne yazılır.
 
 ## Test
 
@@ -71,15 +72,40 @@ ASDers sitesinde ürün dosyası `css/urun/asders.css` olur ve `ustMarka` verilm
 npm test
 ```
 
-Node 22.18 ya da üstü ve `npm ci` gerekir. Test karşıtlık oranlarını, yazı boyu kuralını, renkleri, Türkçe harf kapsamasını, form yardımcılarını, `exports` yollarını ve Astro bileşenlerinin derlendiğini sınar.
+Node 22.18 ya da üstü ve `npm ci` gerekir. Test karşıtlık oranlarını, renk ve vurgu kurallarını, Türkçe harf kapsamasını, form kurallarını (`alanHatasi`, `durumKimligi`, `iletisimYollari`), form ve büyütme betiklerini (sahte DOM ile), yazım düzenini, `exports` yollarını ve Astro bileşenlerinin derlendiğini sınar. Görünüş ve gerçek tarayıcı davranışı burada sınanmaz; onu sitelerin uçtan uca testleri sınar.
 
 ## Türkçe yazı yüzü alt kümeleri
 
 `yazi/ibm-plex-sans-turkce-wght-normal.woff2` (100-700) ve `yazi/ibm-plex-serif-turkce-{400,500,600}-normal.woff2`, latin-ext dosyalarından `pyftsubset` ile kesildi. Kapsadıkları: Ğ ğ (U+011E-011F), İ (U+0130), Ş ş (U+015E-015F), ₺ (U+20BA). ı ve öteki Türkçe harfler latin dosyasındadır. latin-ext dosyaları başka diller için durur ve Türkçe sayfada inmez. Alt kümeleri ön yüklemeyin (ölçümde ilk boyamayı geciktirdi).
 
-## 0.1.0'dan 0.2.0'a: sitede yapılacaklar
+## 0.2.0’dan 0.2.1’e: sitede yapılacaklar
 
-**Kaldırılan adlar:** `.as-etiket`, `.as-dugmeler--ortali`, `--as-masa-acik`, `--as-kot-0`, `--as-kose-xs`, `--as-kose-xl`, `--as-sure-yavas`, `./logo/*`. `--as-boy-1` artık 16 px'lik eski bir addır; kullanmayın.
+Kaldırılan ya da adı değişen sınıf, özellik ve yol yoktur; eski çağrılar çalışır. Aşağıdakiler yeni davranışı açar.
+
+**`Buyut`:** büyük görselin gerçek boyunu verin (`width`, `height`; 2x çekimde dosyanın yarısı). Pencere onu 1:1 açar ve "Sığdır" / "Gerçek boy" düğmesi çıkar; sitedeki `.as-pencere__ic img { width: … }` kuralları silinir. Ölçü verilmezse görünüş eskisi gibidir. Bağlantının adı küçük görselin alt metninden okunsun istenirse `etiket=""`.
+
+**Form:**
+- Seçim kutusu: `tur="secim" denetim="metin" bos="…"` (ilk seçeneğin değeri boş). Sitedeki yan `submit` dinleyicisi ve elle yazılan hata paragrafı silinir.
+- İsteğe bağlı ama denetlenen alan: `zorunlu={false}` ile `denetim="telefon"` (`tur="tel"`) ya da `denetim="sayi"` (1-9999).
+- Alan adı dışındaki sunucu kodları: `kodlar={["iletisim-bos", "iletisim-yanlis"]}`.
+- Uzun yazı: `sinirSozu="5000 harften fazlası yazılmaz."`
+- Robot denetimi ve betiksiz hâl: `FormKabugu` üstünde `yedek={{ eposta, uyari, konu }}`. Sitedeki kendi `data-robot-yok` paragrafı ve betiği silinir. Bu hâlde "Gönder" gizlenir: betiksiz gönderimi ya da engellenmiş denetimden sonra sonucu sınayan uçtan uca testler güncellenir.
+- Sunucunun alan hatasında odak artık sonuç iletisine değil alana gider (ileti formun üstünde açılmaz).
+
+**Stil (kod istemez, görünüşe bakın):** `.as-akis` başlık altı 16 px, bölüm çizgisinin üstü 48 altı 32 px; `p` ve `li` en çok 35rem; `.as-not` sütun genişliğinde; SSS sorusu 18 px; alt bilgi sütun adları `h2` değil `p.as-altbilgi__baslik`; telefonda menü daha sıkı.
+
+**Yeni:** `.as-icindekiler` (ve yan sütun için `.as-yanli`), `@asders/tarz/metin/yazim`:
+
+```js
+import { yazimDuzelt } from "@asders/tarz/metin/yazim"; // kesme ’, bölünmez boşluk, "e-posta"
+// denetim testi: her görünen metin için yazimDuzelt(metin) === metin
+```
+
+`yazimDuzelt` yalnız düz yazıya uygulanır (adres, kod ve dosya adı değil). Metni değiştirdiği için düz kesmeyle metin arayan testler de güncellenir.
+
+## 0.1.0’dan 0.2.0’a: sitede yapılacaklar
+
+**Kaldırılan adlar:** `.as-etiket`, `.as-dugmeler--ortali`, `--as-masa-acik`, `--as-kot-0`, `--as-kose-xs`, `--as-kose-xl`, `--as-sure-yavas`, `./logo/*`. `--as-boy-1` artık 16 px’lik eski bir addır; kullanmayın.
 
 **Davranışı değişenler** (kod değişikliği istemez, görünüşe bakın):
 - `.as-kucuk`, menü, alt bilgi, rozet, form sözleri, tablo, görsel altı: 18 px.
@@ -89,7 +115,7 @@ Node 22.18 ya da üstü ve `npm ci` gerekir. Test karşıtlık oranlarını, yaz
 - `.as-bolum--siki` geniş ekranda 48 px (önceden 64).
 - Masa bölümündeki bağlantılar mürekkep, araç zeminindekiler `--as-vurgu-koyu`. Sitedeki kopya kuralı silin.
 
-**Astro'da:**
+**Astro’da:**
 - `tarz` sayfası iç belgeyi okumasın: `import tarz from "@asders/tarz/tarz.json"` (`ilkeler`, `renkler`, `yazi`, `aileler`).
 - İletişim bağlantıları: telefon ile WhatsApp aynı numara olsa da iki satır gelir; `telefonVeWhatsapp` etiketi yoktur.
 - Tek başına duran bağlantıya `class="as-baglanti--tek"`.
@@ -108,7 +134,7 @@ import type { Durum } from "@asders/tarz/form/durumlar";
 const siteAnahtari = import.meta.env.PUBLIC_TURNSTILE_SITEKEY || "1x00000000000000000000AA";
 const durumlar: Durum[] = [
   ["gonderildi", "Teşekkürler, mesajınız bize ulaştı.", true],
-  ["gecersiz-ad", "Adınız boş kaldı.", false],
+  ["gecersiz-ad", "Adınızı yazmadınız.", false],
   ["hata", "Yazınız gönderilemedi. Yeniden “Gönder”e basın.", false],
 ];
 ---
@@ -116,17 +142,19 @@ const durumlar: Durum[] = [
 <FormKabugu uc="/api/iletisim" kimlik="iletisim" gizli={{ dil: "tr" }} durumlar={durumlar}
   siteAnahtari={siteAnahtari} dil="tr"
   metinler={{ dugme: "Gönder", gonderiliyor: "Gönderiliyor", balKovasi: "Bu alanı boş bırakın" }}>
-  <Alan ad="ad" kimlik="iletisim-ad" etiket="Adınız" denetim="metin" bos="Adınızı yazın." enUzun={100} />
+  <Alan ad="ad" kimlik="iletisim-ad" etiket="Adınız" denetim="metin" bos="Adınızı yazmadınız." enUzun={100} />
 </FormKabugu>
 
-<Kanallar yollar={iletisimYollari(ayar, "ornek.example.com", { eposta: "E-posta", telefon: "Telefon", whatsapp: "WhatsApp" })} />
+<Kanallar yollar={iletisimYollari(ayar, "example.com", { eposta: "E-posta", telefon: "Telefon", whatsapp: "WhatsApp" })} />
 
-<Buyut href={buyuk.src} ad="Program ekranı" alt="Haftalık ders programı">
+<Buyut href={buyuk.src} ad="Program ekranı" alt="Haftalık ders programı" width={1200} height={800}>
   <img src={kucuk.src} alt="Haftalık ders programı" width="560" height="400" />
   <Fragment slot="altyazi">Seçili öğretmenin uygun saatleri.</Fragment>
 </Buyut>
 ```
 
 Sunucu sözleşmesi: form gönderimine 303 `…#<durum>`, JSON isteğine `{ durum, alanlar? }`. Sayfadaki kimlikler `gonderildi`, `hata`, `gecersiz-<alan>` gibi durum adlarıdır; `hata` listede bulunmalıdır. `:target` için sitede ayrıca CSS yazılmaz.
+
+Betikli gönderimde `{ durum: "gecersiz", alanlar: ["telefon"] }` yanıtı, adı (ya da `kodlar` listesi) eşleşen ve hata kutusu olan alanın altına `gecersiz-telefon` cümlesini yazar, odağı alana götürür. Hata kutusu `denetim` ya da `yanlis` verilen alanda vardır.
 
 Soru başlığı deseni: `<details id="excel"><summary><h3>Soru</h3></summary><p>Yanıt</p></details>`.

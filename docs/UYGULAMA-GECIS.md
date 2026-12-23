@@ -47,7 +47,7 @@ Pakette karşılığı yok, taşınmaz:
 
 ## Üç adım
 
-1. **Eş adlar.** Paket kurulur. Uygulama yalnız `css/belirtec.css` ve `css/urun/derzaman.css` alır (`temel.css` ve `parca.css` alınmaz). `--accent: var(--as-vurgu)` gibi eş adlar tanımlanır. Görsel fark sıfır olmalı. Mevcut renk testleri yeşil kalmalı. Koyu `--chrome-2` ve `--closed` değerleri 0.2.0'da uygulamayla eşitlendi.
+1. **Eş adlar.** Paket kurulur. Uygulama yalnız `css/belirtec.css` ve `css/urun/derzaman.css` alır (`temel.css` ve `parca.css` alınmaz). `--accent: var(--as-vurgu)` gibi eş adlar tanımlanır. Görsel fark sıfır olmalı. Mevcut renk testleri yeşil kalmalı. Koyu `--chrome-2` ve `--closed` değerleri 0.2.0’da uygulamayla eşitlendi.
 2. **Düğme ve kâğıt.** Düğmeler ve paneller `.as-dugme` ve `.as-kagit` sınıflarına geçer. Uygulamanın boyları korunur; paketin 48 px düğmesi uygulamanın satırlarına sığmaz, boylar bir değişkenle yerel ayarlanır.
 3. **Anlatı sesi.** Karşılama, Hakkında ve Yenilikler başlıkları Serif olur. Serif yüzü uygulamaya gömülmesi gereken yeni bir dosyadır ve boyutu ölçülür.
 

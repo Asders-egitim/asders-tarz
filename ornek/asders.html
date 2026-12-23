@@ -71,8 +71,9 @@
       </div>
       <div class="as-akis">
         <div class="as-sayfa as-sayfa--dar">
-          <section><h2>Tek kâğıt akışı</h2><p>Bant yok: bölümleri ince çizgi ayırır. <a href="#form">Paragraf içi bağlantı</a> satırda kalır.</p></section>
-          <section><h2>İkinci bölüm</h2><p>Arası 48 px, başlığın altı da 48 px.</p></section>
+          <section class="as-yigin"><h2>Tek kâğıt akışı</h2><p>Bant yok: bölümleri ince çizgi ayırır. <a href="#form">Paragraf içi bağlantı</a> satırda kalır.</p><p>Başlık kendi metnine yakın durur: altında 16 px, üstünde en az iki katı.</p></section>
+          <section class="as-yigin"><h2>İkinci bölüm</h2><p>Çizginin üstünde 48, altında 32 px vardır. Başlığın hangi bölüme ait olduğu boşluktan okunur.</p></section>
+          <section><h2>Yığınsız bölüm</h2><p>Aynı kural yığın sınıfı olmayan bölümde de geçerlidir.</p><h2>Bölüm içinde ikinci başlık</h2><p>Üstünde 32 px, altında 16 px.</p></section>
         </div>
       </div>
 
@@ -227,8 +228,12 @@
             <a href="gorsel.svg" aria-label="Örnek program ekranı: büyüt"><img src="gorsel.svg" alt="Üç günlük örnek ders ızgarası" width="560" height="400" /><span class="as-buyut__soz">Büyüt</span></a>
             <figcaption>Görselin sözü burada durur.</figcaption>
             <dialog class="as-pencere" aria-label="Örnek program ekranı">
-              <button type="button" class="as-dugme as-pencere__kapat">Kapat</button>
-              <div class="as-pencere__ic" tabindex="0" role="region" aria-label="Örnek program ekranı"><img src="gorsel.svg" alt="Üç günlük örnek ders ızgarası" loading="lazy" /></div>
+              <div class="as-pencere__ust">
+                <span class="as-pencere__ipucu">Parmağınızla kaydırın</span>
+                <button type="button" class="as-dugme as-pencere__boy" data-sigdir="Sığdır" data-gercek="Gerçek boy">Sığdır</button>
+                <button type="button" class="as-dugme as-pencere__kapat" autofocus>Kapat</button>
+              </div>
+              <div class="as-pencere__ic" tabindex="0" role="region" aria-label="Örnek program ekranı"><img src="gorsel.svg" alt="Üç günlük örnek ders ızgarası" width="1200" height="857" loading="lazy" /></div>
             </dialog>
           </figure>
         </div>
@@ -270,7 +275,7 @@
             <div class="as-dugmeler"><button type="button" class="as-dugme as-dugme--birincil">Gönderin</button></div>
           </form>
           <ul class="as-yigin as-yigin--dar as-kanallar">
-            <li><a class="as-baglanti--tek" href="mailto:bilgi@ornek.example.com">E-posta: bilgi@ornek.example.com</a></li>
+            <li><a class="as-baglanti--tek" href="mailto:ad@example.com">E-posta: ad@example.com</a></li>
             <li><a class="as-baglanti--tek" href="tel:05320000000">Telefon: 0532 000 00 00</a></li>
           </ul>
           <div class="kaydir">
@@ -291,9 +296,9 @@
       <div class="as-mozaik" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
       <div class="as-sayfa">
         <nav class="as-altbilgi__ic" aria-label="Alt bilgi">
-          <div><h2>ASDers</h2><ul><li><a href="#renkler">Renkler</a></li><li><a href="#form">Form</a></li></ul></div>
-          <div><h2>Yardım</h2><ul><li><a href="#internet">Sık sorulanlar</a></li><li><a href="#form">Bize yazın</a></li></ul></div>
-          <div><h2>Kurum</h2><ul><li><a href="#">Hakkımızda</a></li><li><a href="#">Gizlilik</a></li></ul></div>
+          <div><p class="as-altbilgi__baslik" id="alt-0">ASDers</p><ul aria-labelledby="alt-0"><li><a href="#renkler">Renkler</a></li><li><a href="#form">Form</a></li></ul></div>
+          <div><p class="as-altbilgi__baslik" id="alt-1">Yardım</p><ul aria-labelledby="alt-1"><li><a href="#internet">Sık sorulanlar</a></li><li><a href="#form">Bize yazın</a></li></ul></div>
+          <div><p class="as-altbilgi__baslik" id="alt-2">Kurum</p><ul aria-labelledby="alt-2"><li><a href="#">Hakkımızda</a></li><li><a href="#">Gizlilik</a></li></ul></div>
         </nav>
         <div class="as-imza">
           <p>ASDers, dershane ve kurs araçları yapar.</p>
@@ -302,10 +307,29 @@
       </div>
     </footer>
     <script>
+      // Buyut.astro’nun betiğinin (astro/buyut-istemci.ts) kısa eşi: dosyadan açılan sayfa modül yükleyemez.
       for (const kok of document.querySelectorAll(".as-buyut")) {
+        const bag = kok.querySelector("a");
         const pencere = kok.querySelector("dialog");
-        kok.querySelector("a").addEventListener("click", (olay) => { olay.preventDefault(); pencere.showModal(); });
-        pencere.querySelector("button").addEventListener("click", () => pencere.close());
+        const konum = { left: 0, top: 0 };
+        bag.addEventListener("click", (olay) => {
+          olay.preventDefault();
+          konum.left = scrollX;
+          konum.top = scrollY;
+          pencere.showModal();
+        });
+        const boy = pencere.querySelector(".as-pencere__boy");
+        const sigdir = (acik) => {
+          pencere.toggleAttribute("data-sigdir", acik);
+          boy.textContent = acik ? boy.dataset.gercek : boy.dataset.sigdir;
+        };
+        boy.addEventListener("click", () => sigdir(!pencere.hasAttribute("data-sigdir")));
+        pencere.querySelector(".as-pencere__kapat").addEventListener("click", () => pencere.close());
+        pencere.addEventListener("close", () => {
+          sigdir(false);
+          bag.focus({ preventScroll: true });
+          scrollTo({ ...konum, behavior: "instant" });
+        });
       }
     </script>
   </body>

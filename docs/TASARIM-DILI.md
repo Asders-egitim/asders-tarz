@@ -2,7 +2,7 @@
 
 ## 1. Neden var
 
-ASDers'in bütün ürünleri ve siteleri, zor gören ve teknolojiden anlamayan birine aynı yerden ve aynı açıklıkta konuşsun diye.
+ASDers’in bütün ürünleri ve siteleri, zor gören ve teknolojiden anlamayan birine aynı yerden ve aynı açıklıkta konuşsun diye.
 
 ## 2. Yedi ilke
 
@@ -17,12 +17,12 @@ Masa zemin, araç kabuk, kâğıt okunan yerdir. Masa yalnız ilk ekranda ve kap
 
 Her ürünün tek vurgu rengi vardır. Süs olarak yalnız kimlik renkli ders kutuları kullanılır. Yeşil, sarı ve kırmızı yalnız iş görür: olur, uyarı, engel.
 
-- Böyle yapılır: Ayşe Hoca'nın dersi her yerde aynı renkte.
+- Böyle yapılır: Ayşe Hoca’nın dersi her yerde aynı renkte.
 - Böyle yapılmaz: bir bölümü güzel görünsün diye kırmızıya boyamak.
 
 ### İki ses
 
-Anlatı sesi IBM Plex Serif'tir: sitelerde h1, h2 ve kurucu notu. Araç sesi IBM Plex Sans'tır: geri kalan her şey ve uygulamanın tamamı. İkisi aynı ailedendir; biri anlatır, öbürü çalışır.
+Anlatı sesi IBM Plex Serif’tir: sitelerde h1, h2 ve kurucu notu. Araç sesi IBM Plex Sans’tır: geri kalan her şey ve uygulamanın tamamı. İkisi aynı ailedendir; biri anlatır, öbürü çalışır.
 
 - Böyle yapılır: bölüm başlığı Serif, altındaki adımlar ve düğme Sans.
 - Böyle yapılmaz: düğmeyi ya da tabloyu Serif ile yazmak.
@@ -50,14 +50,14 @@ Okura "siz" denir. Düğme fiille başlar. Teknik söz kullanılmaz. İddia yeri
 
 ### Az gören için ölçü
 
-Okunan her metin en az 18 px'tir: gövde, menü, alt bilgi, form etiketi, yardım ve hata sözü, görsel altı, rozet ve güven satırı. Tek istisna ızgara içindeki ders kutusu yazısıdır: en az 16 px. Dokunulacak yer en az 44 px'tir (paragraf içi bağlantı hariç). Yazı zemine karşı en az 7:1 okunur; vurgu dolgusu ve bağlantı en az 4.5:1. Kontrol kenarı en az 3:1'dir. Düğme en az 48 px yüksektir. Odak her yerde görünür; masa ve üst şeritte mürekkep halkadır. Windows karşıtlık temasında düğme, girdi, kutu ve kâğıt kenarı görünür kalır. Türkçe başlıkta satır aralığı en az 1.14'tür ve büyük harfli etiket yoktur.
+Okunan her metin en az 18 px’tir: gövde, menü, alt bilgi, form etiketi, yardım ve hata sözü, görsel altı, rozet ve güven satırı. Tek istisna ızgara içindeki ders kutusu yazısıdır: en az 16 px. Dokunulacak yer en az 44 px’tir (paragraf içi bağlantı hariç). Yazı zemine karşı en az 7:1 okunur; vurgu dolgusu ve bağlantı en az 4.5:1. Kontrol kenarı en az 3:1’dir. Düğme en az 48 px yüksektir. Odak her yerde görünür; masa ve üst şeritte mürekkep halkadır. Windows karşıtlık temasında düğme, girdi, kutu ve kâğıt kenarı görünür kalır. Türkçe başlıkta satır aralığı en az 1.14’tür ve büyük harfli etiket yoktur.
 
 - Böyle yapılır: hata alanın altında, sözle ve kalın yazılır.
 - Böyle yapılmaz: hatayı yalnız kırmızı kenarla anlatmak.
 
 ## 3. Belirteçler
 
-Kaynak `css/belirtec.css`. Bu tablo ondan üretildi. Kullanan taraf ham değeri kopyalamaz, adı kullanır. Koyu tema yalnız `<html data-tema="koyu">` ile açılır. Koyu sütununda "aynı" yazan değer temayla değişmez. Ürün dosyası vurgu dörtlüsünü ezer; tablodaki vurgu ASDers'in mürekkebidir. Derzaman: `#373bdb`, `#2a20bc`, `#e1ecff`, `#ffffff` (koyu: `#8eb2ff`, `#b5d5ff`, `#1b2857`, `#070d25`).
+Kaynak `css/belirtec.css`. Bu tablo ondan üretildi. Kullanan taraf ham değeri kopyalamaz, adı kullanır. Koyu tema yalnız `<html data-tema="koyu">` ile açılır. Koyu sütununda "aynı" yazan değer temayla değişmez. Ürün dosyası vurgu dörtlüsünü ezer; tablodaki vurgu ASDers’in mürekkebidir. Derzaman: `#373bdb`, `#2a20bc`, `#e1ecff`, `#ffffff` (koyu: `#8eb2ff`, `#b5d5ff`, `#1b2857`, `#070d25`).
 
 | Ad | Açık | Koyu | Görev |
 |---|---|---|---|
@@ -109,7 +109,7 @@ Kaynak `css/belirtec.css`. Bu tablo ondan üretildi. Kullanan taraf ham değeri 
 | `--as-kose-tam` | `999px` | aynı | rozet |
 | `--as-yazi-arac` | `"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Arial, sans-serif` | aynı | araç sesi |
 | `--as-yazi-anlati` | `"IBM Plex Serif", Georgia, "Times New Roman", serif` | aynı | anlatı sesi |
-| `--as-boy-1` | `1rem` | aynı | eski ad; kullanılmaz, 1.0.0'da silinir |
+| `--as-boy-1` | `1rem` | aynı | eski ad; kullanılmaz, 1.0.0’da silinir |
 | `--as-boy-2` | `1rem` | aynı | yalnız ızgaradaki ders kutusu |
 | `--as-boy-3` | `1.125rem` | aynı | gövde, menü, etiket, alt bilgi: okunan her şey |
 | `--as-boy-4` | `1.3125rem` | aynı | giriş cümlesi |
@@ -131,7 +131,7 @@ Kaynak `css/belirtec.css`. Bu tablo ondan üretildi. Kullanan taraf ham değeri 
 | `--as-bosluk-9` | `6rem` | aynı | boşluk basamağı 9 |
 | `--as-sayfa` | `72rem` | aynı | geniş içerik genişliği |
 | `--as-sayfa-dar` | `46rem` | aynı | okuma genişliği |
-| `--as-olcu` | `62ch` | aynı | satır uzunluğu |
+| `--as-olcu` | `35rem` | aynı | satır uzunluğu |
 | `--as-kenar-boslugu` | `clamp(1rem, 4vw, 2.5rem)` | aynı | sayfanın yan boşluğu |
 | `--as-sure-hizli` | `110ms` | aynı | kontrolün cevabı |
 | `--as-sure` | `180ms` | aynı | açılıp kapanan düzlem |
@@ -165,11 +165,12 @@ Kaynak `css/belirtec.css`. Bu tablo ondan üretildi. Kullanan taraf ham değeri 
 | `.as-rozet`, `--olur`, `--uyari`, `--engel` | Kısa durum sözü | Tıklanacak şey |
 | `.as-not`, `--uyari`, `--olur` | Atlanmaması gereken tek cümle | Her paragrafı çerçevelemek |
 | `.as-ustbilgi`, `.as-ustbilgi__ic`, `__eylem`, `.as-ad`, `--ust`, `.as-menu` | Sitenin başı; menü en çok dört öğe | Uygulamanın içi |
-| `.as-ustserit`, `__ic` | Ürün sitesinde "Bir ASDers ürünü" | ASDers'in kendi sitesi |
+| `.as-ustserit`, `__ic` | Ürün sitesinde "Bir ASDers ürünü" | ASDers’in kendi sitesi |
 | `.as-altbilgi`, `__ic`, `.as-imza` | Sitenin sonu | Uygulamanın içi |
 | `.as-adimlar` | Gerçek bir sıra | Sırasız özellik listesi |
 | `.as-ekran` | Gerçek uygulama görüntüsü ve sözü | Stok çizim, küçültülmüş tam ekran |
-| `.as-pencere`, `.as-buyut` (`Buyut.astro`) | Görseli aynı sayfada büyütmek | Form ya da uyarı kutusu |
+| `.as-icindekiler`, `.as-yanli` | Uzun sayfanın bölüm listesi; 80rem’den geniş ekranda yanda yapışır | Kısa sayfa |
+| `.as-pencere`, `.as-buyut` (`Buyut.astro`) | Görseli aynı sayfada büyütmek: gerçek boy, "Sığdır", "Kapat" | Form ya da uyarı kutusu |
 | `.as-sss` | Sık sorulanlar (`details`; soru `summary` içinde `h3`, her soruya `id`) | Herkesin okuması gereken bilgiyi saklamak |
 | `.as-alan`, `.as-girdi`, `.as-hata` | Form; etiket hep görünür | Yer tutucuyu etiket yerine kullanmak |
 | `.as-formkabugu`, `.as-durum` (`FormKabugu.astro`) | Gönderim sonucu iletileri | Sayfadaki sabit not (`.as-not`) |
@@ -185,7 +186,7 @@ Kaynak `css/belirtec.css`. Bu tablo ondan üretildi. Kullanan taraf ham değeri 
 | Ad | Nötr renkler ve üç düzlem |
 | Simge | Yazı yüzleri ve merdiveni |
 | Tek vurgu dörtlüsü (`css/urun/<ad>.css`) | İş gören renkler ve kimlik renkleri |
-| İmza nesnesi (Derzaman'da haftalık ızgara) | Köşe, boşluk, gölge, hareket |
+| İmza nesnesi (Derzaman’da haftalık ızgara) | Köşe, boşluk, gölge, hareket |
 | Gerçek ekran görüntüsü | Parçalar, üst ve alt bilginin sırası |
 | Metin | Söz kuralları ve az gören ölçüleri |
 
@@ -210,9 +211,9 @@ Bordo elendi: kırmızıya yakın durur ve hata gibi okunabilir.
 
 - Ürün sitesinin en üstünde ince şerit durur: "Bir ASDers ürünü".
 - Ad yazısı yalnız yazıdır (simge henüz seçilmedi). Yazımı tektir: "ASDers" ve "Derzaman"; büyük harfe çevrilmez, "AS" ayrı renklenmez. Üst marka IBM Plex Serif 600 ve mürekkep, ürün adı IBM Plex Sans 700, ürünün vurgusunda ve -0.015em harf aralığıyla yazılır.
-- Alt bilgide imza cümlesi yazar: "<Ürün>'ı ASDers tasarlıyor, geliştiriyor ve destekliyor." Ek, ürün adının sesine göre yazılır (Derzaman'ı).
-- Uygulamanın içinde ASDers yalnız Hakkında'da anılır.
-- ASDers'in kendi rengi yoktur, mürekkep kullanır. Mozaik şeridi onun imzasıdır.
+- Alt bilgide imza cümlesi yazar: "<Ürün>'ı ASDers tasarlıyor, geliştiriyor ve destekliyor." Ek, ürün adının sesine göre yazılır (Derzaman’ı).
+- Uygulamanın içinde ASDers yalnız Hakkında’da anılır.
+- ASDers’in kendi rengi yoktur, mürekkep kullanır. Mozaik şeridi onun imzasıdır.
 
 ## 8. Kaçınılacaklar
 
@@ -229,6 +230,6 @@ Bordo elendi: kırmızıya yakın durur ve hata gibi okunabilir.
 ## 9. Ekran görüntüsü kırpım kuralı
 
 - Bir görüntü tek bir işi gösterir.
-- Kırpım yaklaşık 560×400 CSS px'tir ve 1:1 basılır; arayüz yazısı küçültülmez.
+- Kırpım yaklaşık 560×400 CSS px’tir ve 1:1 basılır; arayüz yazısı küçültülmez.
 - Telefon için ayrı, dar bir kırpım alınır.
-- Görsele basınca aynı sayfada büyük hâli açılır (`Buyut.astro`); altında 18 px sözü olur.
+- Görsele basınca aynı sayfada büyük hâli gerçek boyda açılır, iki yöne kaydırılır, "Sığdır" ile pencereye sığar (`Buyut.astro`); altında 18 px sözü olur. Pencere açıkken arkadaki sayfa kaymaz.
