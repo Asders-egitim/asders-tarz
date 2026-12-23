@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tarz örneği: Derzaman</title>
+    <link rel="stylesheet" href="../css/hepsi.css" />
+    <link rel="stylesheet" href="../css/urun/derzaman.css" />
+    <style>
+      /* Yalnız bu sayfanın düzeni. */
+      .renkler { display: grid; gap: var(--as-bosluk-4); grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); padding: 0; list-style: none; }
+      .renkler li { display: grid; margin: 0; font-size: var(--as-boy-2); overflow-wrap: anywhere; }
+      .renkler code { font-size: var(--as-boy-1); }
+      .renkler i { height: 3.5rem; border: 1px solid var(--as-cizgi-koyu); border-radius: var(--as-kose-md); }
+      .dersler { display: grid; gap: var(--as-bosluk-2); grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
+      .dersler .as-kutu { min-height: 3.5rem; }
+      .uclu { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .boy { max-width: none; overflow-wrap: anywhere; line-height: var(--as-satir-siki); }
+      .ustunde { border-color: var(--dugme-kenar-ustunde); background: var(--dugme-zemin-ustunde); color: var(--dugme-yazi-ustunde); }
+      .odakli { outline: var(--as-odak); outline-offset: var(--as-odak-boslugu); }
+      .kaydir { overflow-x: auto; }
+    </style>
+  </head>
+  <body>
+    <a class="as-atla" href="#icerik">İçeriğe atla</a>
+    <div class="as-ustserit"><div class="as-sayfa as-ustserit__ic"><span>Bir <a href="asders.html">ASDers</a> ürünü</span></div></div>
+    <header class="as-ustbilgi">
+      <div class="as-sayfa as-ustbilgi__ic">
+        <a class="as-ad" href="#">Derzaman</a>
+        <nav aria-label="Ana menü">
+          <ul class="as-menu">
+            <li><a href="index.html" aria-current="page">Derzaman (çivit)</a></li>
+            <li><a href="asders.html">ASDers (mürekkep)</a></li>
+          </ul>
+        </nav>
+        <a class="as-dugme as-dugme--birincil as-ustbilgi__eylem" href="#duzlemler">Parçalara bakın</a>
+      </div>
+    </header>
+
+    <main id="icerik">
+      <section class="as-bolum as-bolum--masa" id="duzlemler">
+        <div class="as-sayfa as-yigin as-yigin--genis as-ortali">
+          <h1 class="as-ilk-baslik">Masa ve Kâğıt: Derzaman örneği</h1>
+          <p class="as-giris">Burası masa. Üstünde yalnız başlık ve kısa bir giriş cümlesi okunur.</p>
+          <div class="as-dugmeler">
+            <a class="as-dugme as-dugme--birincil as-dugme--buyuk" href="#renkler">Renkleri görün</a>
+            <a class="as-dugme as-dugme--buyuk" href="#form">Formu deneyin</a>
+          </div>
+          <div class="as-kagit as-kagit--yuksek as-yigin">
+            <p><strong>Burası kâğıt.</strong> Okunan her şey burada durur.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="as-bolum as-bolum--arac as-bolum--siki">
+        <div class="as-sayfa as-yigin">
+          <h2>Burası araç zemini</h2>
+          <p class="as-soluk">Üst bilgi, şeritler ve alt bilgi bu zeminde durur. Soluk yazı burada okunur.</p>
+        </div>
+      </section>
+
+      <section class="as-bolum" id="renkler">
+        <div class="as-sayfa as-yigin as-yigin--genis">
+          <h2>Renkler</h2>
+          <ul class="renkler">
+              <li><i style="background: var(--as-masa)"></i><code>--as-masa</code><span>#cfd8e4</span></li>
+              <li><i style="background: var(--as-masa-acik)"></i><code>--as-masa-acik</code><span>#e2e8f1</span></li>
+              <li><i style="background: var(--as-arac)"></i><code>--as-arac</code><span>#f3f6fb</span></li>
+              <li><i style="background: var(--as-arac-2)"></i><code>--as-arac-2</code><span>#ecf0f6</span></li>
+              <li><i style="background: var(--as-kagit)"></i><code>--as-kagit</code><span>#ffffff</span></li>
+              <li><i style="background: var(--as-kagit-gomuk)"></i><code>--as-kagit-gomuk</code><span>#f1f5fa</span></li>
+              <li><i style="background: var(--as-cizgi-ince)"></i><code>--as-cizgi-ince</code><span>#e0e4eb</span></li>
+              <li><i style="background: var(--as-cizgi)"></i><code>--as-cizgi</code><span>#c6cdd7</span></li>
+              <li><i style="background: var(--as-cizgi-koyu)"></i><code>--as-cizgi-koyu</code><span>#8a93a0</span></li>
+              <li><i style="background: var(--as-kenar)"></i><code>--as-kenar</code><span>#6d7784</span></li>
+              <li><i style="background: var(--as-metin)"></i><code>--as-metin</code><span>#131a25</span></li>
+              <li><i style="background: var(--as-soluk)"></i><code>--as-soluk</code><span>#464d58</span></li>
+              <li><i style="background: var(--as-vurgu)"></i><code>--as-vurgu</code><span>#373bdb</span></li>
+              <li><i style="background: var(--as-vurgu-koyu)"></i><code>--as-vurgu-koyu</code><span>#2a20bc</span></li>
+              <li><i style="background: var(--as-vurgu-zemin)"></i><code>--as-vurgu-zemin</code><span>#e1ecff</span></li>
+              <li><i style="background: var(--as-vurgu-ustu)"></i><code>--as-vurgu-ustu</code><span>#ffffff</span></li>
+              <li><i style="background: var(--as-olur)"></i><code>--as-olur</code><span>#177431</span></li>
+              <li><i style="background: var(--as-olur-zemin)"></i><code>--as-olur-zemin</code><span>#d5f0dc</span></li>
+              <li><i style="background: var(--as-olur-murekkep)"></i><code>--as-olur-murekkep</code><span>#0e5422</span></li>
+              <li><i style="background: var(--as-uyari)"></i><code>--as-uyari</code><span>#8a6100</span></li>
+              <li><i style="background: var(--as-uyari-zemin)"></i><code>--as-uyari-zemin</code><span>#fdf0cf</span></li>
+              <li><i style="background: var(--as-uyari-murekkep)"></i><code>--as-uyari-murekkep</code><span>#654600</span></li>
+              <li><i style="background: var(--as-engel)"></i><code>--as-engel</code><span>#b0201c</span></li>
+              <li><i style="background: var(--as-engel-zemin)"></i><code>--as-engel-zemin</code><span>#fbdcda</span></li>
+              <li><i style="background: var(--as-engel-murekkep)"></i><code>--as-engel-murekkep</code><span>#8d1814</span></li>
+              <li><i style="background: var(--as-kapali)"></i><code>--as-kapali</code><span>#d5d8dd</span></li>
+          </ul>
+          <h3 class="as-serit-baslik">Kimlik renkleri</h3>
+          <div class="dersler">
+              <div class="as-kutu" data-renk="1">Matematik<small>--as-kimlik-1</small></div>
+              <div class="as-kutu" data-renk="2">Fizik<small>--as-kimlik-2</small></div>
+              <div class="as-kutu" data-renk="3">Kimya<small>--as-kimlik-3</small></div>
+              <div class="as-kutu" data-renk="4">Biyoloji<small>--as-kimlik-4</small></div>
+              <div class="as-kutu" data-renk="5">Türkçe<small>--as-kimlik-5</small></div>
+              <div class="as-kutu" data-renk="6">Tarih<small>--as-kimlik-6</small></div>
+              <div class="as-kutu" data-renk="7">Coğrafya<small>--as-kimlik-7</small></div>
+              <div class="as-kutu" data-renk="8">İngilizce<small>--as-kimlik-8</small></div>
+              <div class="as-kutu" data-renk="9">Geometri<small>--as-kimlik-9</small></div>
+              <div class="as-kutu" data-renk="10">Edebiyat<small>--as-kimlik-10</small></div>
+              <div class="as-kutu" data-renk="11">Felsefe<small>--as-kimlik-11</small></div>
+              <div class="as-kutu" data-renk="12">Din Kültürü<small>--as-kimlik-12</small></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="as-bolum as-bolum--arac">
+        <div class="as-sayfa">
+          <div class="as-kagit as-kagit--genis as-yigin">
+            <h2>Yazı merdiveni: iki ses</h2>
+            <p class="boy" style="font-size: var(--as-boy-8); font-family: var(--as-yazi-anlati)">Anlatı sesi, boy 8: Çağrı Işık’ın İngilizce dersi 09.40’ta. ğ ş ı İ ö ü ç 0123456789</p>
+            <p class="boy" style="font-size: var(--as-boy-7); font-family: var(--as-yazi-anlati)">Anlatı sesi, boy 7: Çağrı Işık’ın İngilizce dersi 09.40’ta. ğ ş ı İ ö ü ç 0123456789</p>
+            <p class="boy" style="font-size: var(--as-boy-6); font-family: var(--as-yazi-anlati)">Anlatı sesi, boy 6: Çağrı Işık’ın İngilizce dersi 09.40’ta. ğ ş ı İ ö ü ç 0123456789</p>
+            <p class="boy" style="font-size: var(--as-boy-5)">Araç sesi, boy 5: Çağrı Işık’ın İngilizce dersi 09.40’ta. ğ ş ı İ ö ü ç 0123456789</p>
+            <p class="boy" style="font-size: var(--as-boy-4)">Araç sesi, boy 4: Çağrı Işık’ın İngilizce dersi 09.40’ta. ğ ş ı İ ö ü ç 0123456789</p>
+            <p class="boy" style="font-size: var(--as-boy-3)">Araç sesi, boy 3: Çağrı Işık’ın İngilizce dersi 09.40’ta. ğ ş ı İ ö ü ç 0123456789</p>
+            <p class="boy" style="font-size: var(--as-boy-2)">Araç sesi, boy 2: Çağrı Işık’ın İngilizce dersi 09.40’ta. ğ ş ı İ ö ü ç 0123456789</p>
+            <p class="boy" style="font-size: var(--as-boy-1)">Araç sesi, boy 1: Çağrı Işık’ın İngilizce dersi 09.40’ta. ğ ş ı İ ö ü ç 0123456789</p>
+            <h3>Kâğıt içindeki başlık</h3>
+            <h4>Küçük başlık</h4>
+            <p class="as-giris">Giriş cümlesi: <strong>kalın</strong>, <a href="#renkler">bağlantı</a> ve düz yazı.</p>
+            <p class="as-kucuk as-soluk">Küçük ve soluk yazı: İlk sınav 12 Şubat’ta, saat 09.00’da.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="as-bolum">
+        <div class="as-sayfa as-yigin as-yigin--genis">
+          <h2>Düğmeler</h2>
+          <div class="as-yigin">
+            <div class="as-dugmeler">
+              <button class="as-dugme as-dugme--birincil">Dersleri yerleştir</button>
+              <button class="as-dugme as-dugme--birincil ustunde">Üstüne gelinmiş</button>
+              <button class="as-dugme as-dugme--birincil odakli">Odakta</button>
+              <button class="as-dugme as-dugme--birincil" disabled>Kapalı</button>
+            </div>
+            <div class="as-dugmeler">
+              <button class="as-dugme ">Listeyi yazdır</button>
+              <button class="as-dugme  ustunde">Üstüne gelinmiş</button>
+              <button class="as-dugme  odakli">Odakta</button>
+              <button class="as-dugme " disabled>Kapalı</button>
+            </div>
+            <div class="as-dugmeler"><a class="as-dugme as-dugme--birincil as-dugme--buyuk" href="#">Büyük düğme</a><button class="as-dugme" aria-disabled="true">Kapalı (aria-disabled)</button></div>
+          </div>
+          <h2>Kâğıt türleri</h2>
+          <div class="as-izgara as-izgara--4">
+            <div class="as-kagit as-yigin as-yigin--dar"><h4>Düz kâğıt</h4><p><code>.as-kagit</code></p></div>
+            <div class="as-kagit as-kagit--yuksek as-yigin as-yigin--dar"><h4>Yüksek</h4><p><code>--yuksek</code></p></div>
+            <div class="as-kagit as-kagit--genis as-yigin as-yigin--dar"><h4>Geniş</h4><p><code>--genis</code></p></div>
+            <div class="as-kagit as-kagit--duz as-yigin as-yigin--dar"><h4>Gömülü</h4><p><code>--duz</code></p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="as-bolum as-bolum--arac">
+        <div class="as-sayfa">
+          <div class="as-kagit as-kagit--genis as-yigin as-yigin--genis">
+            <h2>Rozet ve not</h2>
+            <div class="as-dugmeler">
+              <span class="as-rozet">24 ders</span>
+              <span class="as-rozet as-rozet--olur">Yerleşti</span>
+              <span class="as-rozet as-rozet--uyari">Salı gelemiyor</span>
+              <span class="as-rozet as-rozet--engel">Çakışma var</span>
+            </div>
+            <div class="as-not"><strong>Bilgi:</strong> program bu bilgisayarda saklanır.</div>
+            <div class="as-not as-not--olur"><strong>Tamam:</strong> bütün dersler yerleşti.</div>
+            <div class="as-not as-not--uyari"><strong>Dikkat:</strong> dosyaya kaydetmeyi unutmayın.</div>
+            <h2>Adımlar</h2>
+            <ol class="as-adimlar">
+              <li><h3>Bilgileri girin</h3><p>Öğretmenleri, sınıfları ve ders saatlerini yazın.</p></li>
+              <li><h3>Dizin</h3><p>Tek düğmeyle bütün hafta yerleşir.</p></li>
+              <li><h3>Yazdırın</h3><p>Sınıfa ve öğretmene ayrı kâğıt çıkar.</p></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="as-bolum">
+        <div class="as-sayfa as-ikili">
+          <div class="as-yigin">
+            <h2>İkili düzen</h2>
+            <p>Solda söz, sağda görsel durur. Dar ekranda alt alta gelir.</p>
+          </div>
+          <figure class="as-ekran">
+            <div class="as-kagit as-kagit--yuksek dersler uclu" aria-label="Örnek ders kutuları">
+              <div class="as-kutu" data-renk="8">Fizik<small>Murat Hoca</small></div>
+              <div class="as-kutu" data-renk="7">Kimya<small>Yeliz Hoca</small></div>
+              <div class="as-kutu" data-renk="3">Türkçe<small>Hatice Hoca</small></div>
+            </div>
+            <figcaption>Gerçek ekran görüntüsünün sözü burada durur.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="as-bolum as-bolum--arac">
+        <div class="as-sayfa as-sayfa--dar as-yigin as-yigin--genis">
+          <h2>Sık sorulanlar</h2>
+          <div class="as-sss">
+            <details open><summary>İnternet gerekir mi?</summary><p>Hayır. Windows’a kurulan sürüm internetsiz çalışır.</p></details>
+            <details><summary>Listemi Excel’den getirebilir miyim?</summary><p>Evet. Kopyalayıp yapıştırın.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <section class="as-bolum" id="form">
+        <div class="as-sayfa as-sayfa--dar as-yigin as-yigin--genis">
+          <h2>Form ve tablo</h2>
+          <form class="as-yigin">
+            <div class="as-alan"><label for="ad">Adınız</label><input class="as-girdi" id="ad" placeholder="Örnek: İlknur Şahin" /><small>Size böyle sesleneceğiz.</small></div>
+            <div class="as-alan"><label for="eposta">E-posta adresiniz</label><input class="as-girdi" id="eposta" value="ilknur@" aria-invalid="true" aria-describedby="eposta-hata" /><span class="as-hata" id="eposta-hata">Adres yarım kalmış. @ işaretinden sonrasını yazın.</span></div>
+            <div class="as-alan"><label for="kurum">Kurum türü</label><select class="as-girdi" id="kurum"><option>Dershane</option><option>Okul</option></select></div>
+            <div class="as-alan"><label for="not">İletiniz</label><textarea class="as-girdi" id="not"></textarea></div>
+            <div class="as-dugmeler"><button type="button" class="as-dugme as-dugme--birincil">Gönderin</button></div>
+          </form>
+          <div class="kaydir">
+            <table class="as-tablo">
+              <thead><tr><th>Öğretmen</th><th>Ders</th><th>Saat</th></tr></thead>
+              <tbody>
+                <tr><td>Ayşe Yıldız</td><td>Matematik</td><td>24</td></tr>
+                <tr><td>Murat Çelik</td><td>Fizik</td><td>18</td></tr>
+                <tr><td>Yeliz Güneş</td><td>Kimya</td><td>16</td></tr>
+                <tr><td>Kemal Öztürk</td><td>Biyoloji</td><td>12</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="as-altbilgi">
+      <div class="as-mozaik" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="as-sayfa">
+        <nav class="as-altbilgi__ic" aria-label="Alt bilgi">
+          <div><h2>Derzaman</h2><ul><li><a href="#renkler">Renkler</a></li><li><a href="#form">Form</a></li></ul></div>
+          <div><h2>Yardım</h2><ul><li><a href="#">Sık sorulanlar</a></li><li><a href="#">Bize yazın</a></li></ul></div>
+          <div><h2>Kurum</h2><ul><li><a href="#">Hakkımızda</a></li><li><a href="#">Gizlilik</a></li></ul></div>
+        </nav>
+        <div class="as-imza">
+          <p>Derzaman’ı <a href="asders.html">ASDers</a> tasarlıyor, geliştiriyor ve destekliyor.</p>
+          <p>© 2026 ASDers</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
