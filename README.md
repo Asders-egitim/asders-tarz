@@ -91,6 +91,22 @@ Kaldırılan ya da adı değişen sınıf, özellik ve yol yoktur; eski çağrı
 - Uzun yazı: `sinirSozu="5000 harften fazlası yazılmaz."`
 - Robot denetimi ve betiksiz hâl: `FormKabugu` üstünde `yedek={{ eposta, uyari, konu }}`. Sitedeki kendi `data-robot-yok` paragrafı ve betiği silinir. Bu hâlde "Gönder" gizlenir: betiksiz gönderimi ya da engellenmiş denetimden sonra sonucu sınayan uçtan uca testler güncellenir.
 - Sunucunun alan hatasında odak artık sonuç iletisine değil alana gider (ileti formun üstünde açılmaz).
+- Hatalı alan görünümün ortasına kaydırılır (`block: "center"`): sitedeki kendi kaydırma betiği silinir.
+
+**`UstBilgi` (beş menü ögesi ve dokunmatik yuvası):** ikisi de istemeyen çağrıyı değiştirmez.
+
+```astro
+<UstBilgi ad="Derzaman" adHref="/tr/" menu={besOge} menuSigdir eylem={{ ad: "Tarayıcıda aç", href: uygulama }}>
+  <BaglantiGonder slot="eylem-dokunmatik" />
+</UstBilgi>
+```
+
+- `menuSigdir`: telefonda menü öğeleri adın yanından başlayıp altına akar (320-390 px'te iki satır, üst şeritle en çok 140 px), 44-64rem arasında aralar daralır. Sitedeki kendi üst bilgi kuralları (dikey boşluk, `::before` ile ada yer açma, tablet aralığı) silinir.
+- `slot="eylem-dokunmatik"`: dokunmatik tablette (`hover: none`, en az 44rem) eylem düğmesinin yerine geçer; fareli ekranda ve telefonda görünmez. İçine öge basılmazsa düğme yerinde kalır. Sitedeki gizli sarmal ve onu üst bilgiye taşıyan betik silinir.
+
+**Sık sorulanlar:** çapa yanıtın içindeki bir ögeyi gösterdiğinde de soru satırı işaretlenir (`details:has(:target)`); tarayıcı kutuyu betiksiz açar. Sitedeki kopya kural silinir.
+
+**`tarz.json`:** "Renk kimliktir" cümlesi değişti (durum renkleri ile ders kutusu renkleri ayrıldı). İlkeleri buradan okuyan sayfa kendiliğinden yenilenir.
 
 **Stil (kod istemez, görünüşe bakın):** `.as-akis` başlık altı 16 px, bölüm çizgisinin üstü 48 altı 32 px; `p` ve `li` en çok 35rem; `.as-not` sütun genişliğinde; SSS sorusu 18 px; alt bilgi sütun adları `h2` değil `p.as-altbilgi__baslik`; telefonda menü daha sıkı.
 

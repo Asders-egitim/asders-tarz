@@ -34,17 +34,19 @@
     <header>
       <div class="as-ustserit"><div class="as-sayfa as-ustserit__ic"><span>Bir <a href="asders.html">ASDers</a> ürünü</span></div></div>
       <div class="as-ustbilgi">
-        <div class="as-sayfa as-ustbilgi__ic">
+        <div class="as-sayfa as-ustbilgi__ic as-ustbilgi__ic--sigdir">
           <a class="as-ad" href="#">Derzaman</a>
           <nav aria-label="Ana menü">
             <ul class="as-menu">
-              <li><a href="index.html" aria-current="page">Derzaman</a></li>
-              <li><a href="asders.html">ASDers</a></li>
-              <li><a href="#durumlar">Durumlar</a></li>
-              <li><a href="#form">Form</a></li>
+              <li><a href="#duzlemler" aria-current="page">Özellikler</a></li>
+              <li><a href="#renkler">İndir</a></li>
+              <li><a href="#durumlar">Lisans</a></li>
+              <li><a href="#internet">Yardım</a></li>
+              <li><a href="#form">İletişim</a></li>
             </ul>
           </nav>
-          <a class="as-dugme as-dugme--birincil as-ustbilgi__eylem" href="#duzlemler">Parçalara bakın</a>
+          <div class="as-ustbilgi__dokunmatik"><button type="button" class="as-dugme as-dugme--birincil">Bağlantıyı gönder</button></div>
+          <a class="as-dugme as-dugme--birincil as-ustbilgi__eylem" href="#duzlemler">Tarayıcıda aç</a>
         </div>
       </div>
     </header>
@@ -259,8 +261,10 @@
           <div class="as-sss">
             <details id="internet" open><summary><h3>İnternet gerekir mi?</h3></summary><p>Hayır. Windows’a kurulan sürüm internetsiz çalışır.</p></details>
             <details id="excel"><summary><h3>Listemi Excel’den getirebilir miyim?</h3></summary><p>Evet. Kopyalayıp yapıştırın.</p></details>
+            <details><summary><h3>Yedek nasıl alınır?</h3></summary><div id="yedek"><p>Programı dosyaya kaydedin. Bu sorunun çapası yanıtın içindedir.</p></div></details>
           </div>
           <p><a class="as-baglanti--tek" href="#excel">Excel sorusuna git</a></p>
+          <p><a class="as-baglanti--tek" href="#yedek">Yedek yanıtına git</a></p>
         </div>
       </section>
 

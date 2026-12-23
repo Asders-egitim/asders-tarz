@@ -1,6 +1,7 @@
 ---
 // Sitelerin üst bilgisi. Bütün ASDers sitelerinde aynı sıra: (üst marka şeridi) ad, menü, tek eylem.
-// Menü en çok dört öğe taşır ve dar ekranda gizlenmez: gizli menü, teknolojiden anlamayan okuru kaybeder.
+// Menü dar ekranda gizlenmez: gizli menü, teknolojiden anlamayan okuru kaybeder. En çok dört öğe; beşinci öğe
+// `menuSigdir` ister. `eylem-dokunmatik` yuvası, dokunmatik tablette eylem düğmesinin yerine geçer.
 // Şerit de <header> yer iminin içindedir: yer imi dışında yazı kalmaz.
 interface Baglanti {
   ad: string;
@@ -14,8 +15,13 @@ interface Props {
   adHref: string;
   /** Ad bağlantısının ekran okuyucudaki adı (ör. "Derzaman, ana sayfa"). Görünen adla başlamalıdır. */
   adEtiketi?: string;
-  /** En çok dört öğe. */
+  /** En çok dört öğe; `menuSigdir` ile beş. */
   menu?: Baglanti[];
+  /**
+   * Beş öğeli menü için sıkı düzen: telefonda öğeler adın yanından başlayıp altına akar (üst şeritle birlikte
+   * 140 px'i geçmez), tablette aralar daralır. Öntanım kapalı: var olan üst bilgiler aynen kalır.
+   */
+  menuSigdir?: boolean;
   /** Şu anki sayfanın yolu; menüde seçili olanı işaretler. */
   suAn?: string;
   /** Sağdaki tek düğme: sitenin ana işi. Dar ekranda gizlenir. */
@@ -27,6 +33,9 @@ interface Props {
 }
 
 const { ad, adHref, adEtiketi, menu = [], suAn = "", eylem, ustMarka, menuAdi = "Ana menü" } = Astro.props;
+const { menuSigdir = false } = Astro.props;
+/* Dokunmatik tablette (hover yok, en az 44rem) eylem düğmesinin yerine geçen öge, ör. "Bağlantıyı gönder". */
+const dokunmatikYuvasi = Astro.slots.has("eylem-dokunmatik");
 const duz = (yol: string): string => yol.replace(/\/+$/, "");
 ---
 
@@ -44,7 +53,7 @@ const duz = (yol: string): string => yol.replace(/\/+$/, "");
     )
   }
   <div class="as-ustbilgi">
-    <div class="as-sayfa as-ustbilgi__ic">
+    <div class:list={["as-sayfa", "as-ustbilgi__ic", { "as-ustbilgi__ic--sigdir": menuSigdir }]}>
       <a class:list={["as-ad", { "as-ad--ust": !ustMarka }]} href={adHref} aria-label={adEtiketi}>
         <slot name="simge" />
         {ad}
@@ -62,6 +71,13 @@ const duz = (yol: string): string => yol.replace(/\/+$/, "");
               ))}
             </ul>
           </nav>
+        )
+      }
+      {
+        dokunmatikYuvasi && (
+          <div class="as-ustbilgi__dokunmatik">
+            <slot name="eylem-dokunmatik" />
+          </div>
         )
       }
       {

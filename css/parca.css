@@ -592,6 +592,28 @@
   }
 }
 
+/* `eylem-dokunmatik` yuvası: fareli ekranda yoktur; dokunmatik tablette eylem düğmesinin yerine geçer. İçine
+   öge basılmamışsa (koşullu çağrı) düğme yerinde kalır. */
+.as-ustbilgi__dokunmatik {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) and (min-width: 44rem) {
+  .as-ustbilgi__dokunmatik:has(*) {
+    display: block;
+  }
+
+  .as-ustbilgi__dokunmatik:has(*) ~ .as-ustbilgi__eylem {
+    display: none;
+  }
+
+  .as-ustbilgi__dokunmatik .as-dugme {
+    min-height: 3rem;
+    padding-inline: var(--as-bosluk-5);
+    font-size: var(--as-boy-3);
+  }
+}
+
 .as-ustbilgi__ic > nav {
   min-width: 0;
   max-width: 100%;
@@ -642,6 +664,50 @@
   .as-menu a {
     justify-content: center;
     min-width: 2.75rem;
+    padding-inline: var(--as-bosluk-1);
+  }
+}
+
+/* Beş öğeli menü (UstBilgi `menuSigdir`). Telefonda dikey boşluk kalkar; ad sola yaslanır, menü öğeleri adın
+   yanından başlar, sığmayanlar alt satırda tam genişliği kullanır. Ada ölçü yazılmaz, menü gizlenmez. */
+@media (max-width: 43.99rem) {
+  .as-ustbilgi__ic--sigdir {
+    display: flow-root;
+    min-height: 0;
+    padding-block: 0.125rem;
+  }
+
+  .as-ustbilgi__ic--sigdir > .as-ad {
+    float: inline-start;
+    margin-inline-end: var(--as-bosluk-3);
+  }
+
+  .as-ustbilgi__ic--sigdir .as-menu {
+    display: block;
+  }
+
+  .as-ustbilgi__ic--sigdir .as-menu li {
+    display: inline;
+    margin-inline-end: var(--as-bosluk-1);
+  }
+
+  /* Satır tam 44 px; menü yazısı 24 px'lik ad yazısıyla aynı taban çizgisine iner. */
+  .as-ustbilgi__ic--sigdir .as-menu a {
+    padding-block-start: var(--as-bosluk-1);
+    vertical-align: top;
+  }
+}
+
+@media (min-width: 44rem) and (max-width: 63.99rem) {
+  .as-ustbilgi__ic--sigdir {
+    column-gap: var(--as-bosluk-4);
+  }
+
+  .as-ustbilgi__ic--sigdir .as-menu {
+    column-gap: var(--as-bosluk-1);
+  }
+
+  .as-ustbilgi__ic--sigdir .as-menu a {
     padding-inline: var(--as-bosluk-1);
   }
 }
@@ -1006,6 +1072,13 @@
 
 /* Çapa bağlantısıyla gelinen soru (<details id="...">). */
 .as-sss > details:target > summary {
+  background: var(--as-vurgu-zemin);
+  box-shadow: inset 4px 0 0 var(--as-vurgu);
+}
+
+/* Çapa yanıtın içindeki bir ögeyi gösteriyorsa da (tarayıcı kutuyu betiksiz kendisi açar). Ayrı kural:
+   `:has` tanımayan tarayıcı üstteki kuralı da atmasın. */
+.as-sss > details:has(:target) > summary {
   background: var(--as-vurgu-zemin);
   box-shadow: inset 4px 0 0 var(--as-vurgu);
 }
