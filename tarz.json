@@ -1,0 +1,196 @@
+{
+  "ilkeler": [
+    {
+      "baslik": "Üç düzlem",
+      "cumle": "Zemin masadır, düğmeler ve şeritler araçtır, okuduğunuz her şey beyaz bir kâğıdın üstündedir."
+    },
+    {
+      "baslik": "Renk kimliktir",
+      "cumle": "Her ürünün tek bir ana rengi vardır; yeşil, sarı ve kırmızı yalnız olur, dikkat ve olmaz demek için kullanılır ve yanlarında işaret ya da yazı bulunur."
+    },
+    {
+      "baslik": "İki ses",
+      "cumle": "Başlıklar ve mektuplar IBM Plex Serif ile, düğmeler, tablolar ve metinler IBM Plex Sans ile yazılır."
+    },
+    {
+      "baslik": "Tek hareket",
+      "cumle": "Siz dokunmadan sayfada bir şey oynamaz; hareketi azalttıysanız hareketlerin hepsi durur."
+    },
+    {
+      "baslik": "Düzen",
+      "cumle": "İçerik iki genişlikten birine oturur, gözünüz bir sonraki satırı aynı yerde bulur."
+    },
+    {
+      "baslik": "Söz",
+      "cumle": "“Siz” deriz, düğmeye yapacağı işin adını yazarız ve yalnız ölçtüğümüz sayıyı söyleriz."
+    },
+    {
+      "baslik": "Az gören için ölçü",
+      "cumle": "Okunan metin en az 18 pikseldir (ders kutuları 16), dokunulacak yer en az 44 pikseldir ve odak her yerde görünür."
+    }
+  ],
+  "renkler": [
+    {
+      "belirtec": "--as-masa",
+      "acik": "#cfd8e4",
+      "koyu": "#010204",
+      "gorev": "Masa: zemin. Yalnız ilk ekran ve kapanış."
+    },
+    {
+      "belirtec": "--as-arac",
+      "acik": "#f3f6fb",
+      "koyu": "#0c1015",
+      "gorev": "Araç: üst bilgi ve alt bilgi."
+    },
+    {
+      "belirtec": "--as-arac-2",
+      "acik": "#ecf0f6",
+      "koyu": "#070a0e",
+      "gorev": "İkinci araç zemini: üst marka şeridi, tablonun çift satırı."
+    },
+    {
+      "belirtec": "--as-kagit",
+      "acik": "#ffffff",
+      "koyu": "#16191e",
+      "gorev": "Kâğıt: okunan her şey."
+    },
+    {
+      "belirtec": "--as-kagit-gomuk",
+      "acik": "#f1f5fa",
+      "koyu": "#0b0e12",
+      "gorev": "Kâğıtta gömük yüzey."
+    },
+    {
+      "belirtec": "--as-cizgi-ince",
+      "acik": "#e0e4eb",
+      "koyu": "#242930",
+      "gorev": "Kabuk çizgisi."
+    },
+    {
+      "belirtec": "--as-cizgi",
+      "acik": "#c6cdd7",
+      "koyu": "#39404a",
+      "gorev": "Veri çizgisi."
+    },
+    {
+      "belirtec": "--as-cizgi-koyu",
+      "acik": "#8a93a0",
+      "koyu": "#78818f",
+      "gorev": "En belirgin çizgi."
+    },
+    {
+      "belirtec": "--as-kenar",
+      "acik": "#6d7784",
+      "koyu": "#717a88",
+      "gorev": "Kontrol kenarı."
+    },
+    {
+      "belirtec": "--as-metin",
+      "acik": "#131a25",
+      "koyu": "#e8edf5",
+      "gorev": "Yazı."
+    },
+    {
+      "belirtec": "--as-soluk",
+      "acik": "#464d58",
+      "koyu": "#b6bec9",
+      "gorev": "İkincil yazı."
+    },
+    {
+      "belirtec": "--as-vurgu",
+      "acik": "#131a25",
+      "koyu": "#e8edf5",
+      "gorev": "Ana eylem ve bağlantı."
+    },
+    {
+      "belirtec": "--as-vurgu-koyu",
+      "acik": "#000000",
+      "koyu": "#ffffff",
+      "gorev": "Üstüne gelinen ve gidilmiş bağlantı."
+    },
+    {
+      "belirtec": "--as-vurgu-zemin",
+      "acik": "#e2e8f1",
+      "koyu": "#1d2127",
+      "gorev": "Not ve seçili zemin."
+    },
+    {
+      "belirtec": "--as-vurgu-ustu",
+      "acik": "#ffffff",
+      "koyu": "#0b0e12",
+      "gorev": "Vurgu dolgusunun üstündeki yazı."
+    },
+    {
+      "belirtec": "--as-olur",
+      "acik": "#177431",
+      "koyu": "#74e79f",
+      "gorev": "Olur."
+    },
+    {
+      "belirtec": "--as-uyari",
+      "acik": "#8a6100",
+      "koyu": "#f3cf6d",
+      "gorev": "Uyarı."
+    },
+    {
+      "belirtec": "--as-engel",
+      "acik": "#b0201c",
+      "koyu": "#ff9089",
+      "gorev": "Engel."
+    },
+    {
+      "belirtec": "--as-kapali",
+      "acik": "#d5d8dd",
+      "koyu": "#2f363e",
+      "gorev": "Kapalı alan."
+    }
+  ],
+  "yazi": [
+    {
+      "belirtec": "--as-boy-8",
+      "boy": "38 - 68 px",
+      "ses": "anlatı",
+      "kullanim": "İlk ekran başlığı"
+    },
+    {
+      "belirtec": "--as-boy-7",
+      "boy": "34 - 52 px",
+      "ses": "anlatı",
+      "kullanim": "Sayfa başlığı"
+    },
+    {
+      "belirtec": "--as-boy-6",
+      "boy": "28 - 36 px",
+      "ses": "anlatı",
+      "kullanim": "Bölüm başlığı"
+    },
+    {
+      "belirtec": "--as-boy-5",
+      "boy": "26 px",
+      "ses": "araç",
+      "kullanim": "Kâğıt başlığı"
+    },
+    {
+      "belirtec": "--as-boy-4",
+      "boy": "21 px",
+      "ses": "araç",
+      "kullanim": "Giriş cümlesi"
+    },
+    {
+      "belirtec": "--as-boy-3",
+      "boy": "18 px",
+      "ses": "araç",
+      "kullanim": "Okunan her metin"
+    },
+    {
+      "belirtec": "--as-boy-2",
+      "boy": "16 px",
+      "ses": "araç",
+      "kullanim": "Yalnız ızgaradaki ders kutusu"
+    }
+  ],
+  "aileler": {
+    "anlati": "IBM Plex Serif",
+    "arac": "IBM Plex Sans"
+  }
+}

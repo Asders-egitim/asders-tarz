@@ -13,7 +13,7 @@ function olc(baslik, degerler, on, arka, esik) {
 // Ürüne bağlı olmayan çiftler: çekirdek belirteçler, iki temada.
 const nitr = temalar({ acik: {}, koyu: {} });
 for (const [tema, d] of Object.entries(nitr)) {
-  for (const z of ['kagit', 'kagit-gomuk', 'arac', 'arac-2', 'masa-acik', 'masa']) olc(tema, d, 'metin', z, 7);
+  for (const z of ['kagit', 'kagit-gomuk', 'arac', 'arac-2', 'masa']) olc(tema, d, 'metin', z, 7);
   // Soluk yazı masa üstünde KULLANILMAZ (7:1'i tutmaz); bu yüzden masa burada ölçülmez.
   for (const z of ['kagit', 'kagit-gomuk', 'arac', 'arac-2']) olc(tema, d, 'soluk', z, 7);
   // Kontrol kenarı, WCAG 1.4.11.
