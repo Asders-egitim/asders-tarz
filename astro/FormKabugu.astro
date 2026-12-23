@@ -29,6 +29,8 @@ interface Props {
     jsGerekli?: string;
     /** Düğmenin üstündeki söz (ör. yazılanla ne yapılacağı). */
     bilgi?: string;
+    /** Hatalı gönderimde ekran okuyucuya okunan tek cümle; `{sayi}` hatalı alan sayısıdır. */
+    ozet?: string;
   };
 }
 
@@ -73,6 +75,7 @@ const bol = (cumle: string): [once: string, sonra: string] => {
       {bol(yedek.uyari)[1]}
     </p>
   )}
+  <p class="as-gorunmez" role="status" data-ozet={metinler.ozet ?? "{sayi} alan eksik ya da yanlış."}></p>
   <form method="post" action={uc} accept-charset="utf-8" class="as-yigin" data-gonderiliyor={metinler.gonderiliyor}>
     {Object.entries(gizli).map(([ad, deger]) => <input type="hidden" name={ad} value={deger} />)}
     <slot />

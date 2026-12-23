@@ -1,7 +1,8 @@
 ---
 // Form alanı: görünür etiket, isteğe bağlı yardım sözü ve altında hata cümlesi. `denetim` verilirse alan
 // zorunludur (`zorunlu={false}` ile isteğe bağlı) ve betik hatayı burada gösterir (`bos` ve `yanlis`
-// cümleleri). Seçim kutusunda `denetim="metin"` boş değerli seçeneği "seçilmedi" sayar. Sunucunun alan
+// cümleleri). Hata kutusu kendini duyurmaz (boş gönderimde hepsi birden okunurdu): alana bağlıdır, toplam
+// sayıyı formun tek durum cümlesi söyler (FormKabugu). Seçim kutusunda `denetim="metin"` boş değerli seçeneği "seçilmedi" sayar. Sunucunun alan
 // hatası da hata kutusu olan alana yazılır; yalnız onun için `yanlis` vermek yeter.
 interface Props {
   ad: string;
@@ -63,6 +64,7 @@ const ortak = {
     )
   }
   {yardim && <small id={`${kimlik}-yardim`}>{yardim}</small>}
-  {sinirSozu && <p class="as-sinir" id={`${kimlik}-sinir`} role="status" hidden>{sinirSozu}</p>}
-  {hataKutusu && <p class="as-hata" id={`${kimlik}-hata`} role="alert" hidden></p>}
+  {/* Canlı bölge baştan erişilebilirlik ağacında ve boştur: cümleyi sınıra yaklaşınca betik yazar. */}
+  {sinirSozu && <p class="as-sinir" id={`${kimlik}-sinir`} role="status" data-soz={sinirSozu}></p>}
+  {hataKutusu && <p class="as-hata" id={`${kimlik}-hata`} hidden></p>}
 </div>

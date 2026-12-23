@@ -24,8 +24,10 @@ function kur(alanlar, yanit, ek = {}) {
   });
   for (const g of girdiler) g.form = form;
   const durumlar = new Oge({ querySelectorAll: () => iletiler, contains: () => false });
+  const ozet = new Oge({ dataset: { ozet: '{sayi} alan eksik ya da yanlış.' } });
   const kabuk = new Oge({
-    querySelector: (secici) => ({ form, '[data-durumlar]': durumlar, '[data-yedek-uyari]': ek.uyari })[secici] ?? null,
+    querySelector: (secici) =>
+      ({ form, '[data-durumlar]': durumlar, '[data-yedek-uyari]': ek.uyari, '[data-ozet]': ozet })[secici] ?? null,
   });
   const kimlikler = new Map([...iletiler, ...alanlar.flatMap((a) => [a.kutu, a.sinir]).filter(Boolean)].map((o) => [o.id, o]));
   const istekler = [];
@@ -43,7 +45,7 @@ function kur(alanlar, yanit, ek = {}) {
     return { json: async () => yanit };
   };
   formlariKur();
-  sayfa = { form, iletiler, istekler, dugme };
+  sayfa = { form, iletiler, istekler, dugme, ozet };
 }
 
 const gonder = async () => {
@@ -155,16 +157,52 @@ test('yeni "Gönder" önceki sonuç iletisini siler, alan hatalı olsa bile', as
   assert.deepEqual(acik(), []);
 });
 
-test('sınır sözü yüzde 90 dolunca görünür', () => {
-  const mesaj = alan('mesaj');
-  mesaj.girdi.setAttribute('maxlength', '100');
-  mesaj.sinir = new Oge({ id: 'f-mesaj-sinir', hidden: true });
+const SOZ = '5000 harften fazlası yazılmaz.';
+function sinirliMesaj() {
+  const mesaj = alan('mesaj', { yardim: true });
+  mesaj.girdi.setAttribute('maxlength', '5000');
+  mesaj.sinir = new Oge({ id: 'f-mesaj-sinir', dataset: { soz: SOZ } });
+  return mesaj;
+}
+
+test('sınır sözü yüzde 90 dolunca boş canlı bölgeye yazılır ve alana bağlanır, azalınca silinir', () => {
+  const mesaj = sinirliMesaj();
   kur([mesaj], {});
-  for (const [uzunluk, gizli] of [[10, true], [89, true], [90, false], [100, false], [5, true]]) {
+  for (const [uzunluk, dolu] of [[10, false], [4499, false], [4500, true], [5000, true], [5, false]]) {
     mesaj.girdi.value = 'a'.repeat(uzunluk);
     yay(sayfa.form, 'input', mesaj.girdi);
-    assert.equal(mesaj.sinir.hidden, gizli, String(uzunluk));
+    assert.equal(mesaj.sinir.textContent, dolu ? SOZ : '', String(uzunluk));
+    assert.equal(mesaj.girdi.getAttribute('aria-describedby'), dolu ? 'f-mesaj-yardim f-mesaj-sinir' : 'f-mesaj-yardim');
   }
+});
+
+test('başarılı gönderimden sonra sınır sözü silinir', async () => {
+  const mesaj = sinirliMesaj();
+  kur([mesaj], { durum: 'gonderildi' });
+  // Gerçek "reset" alanı boşaltır; sahte form için burada.
+  sayfa.form.reset = () => (mesaj.girdi.value = '');
+  mesaj.girdi.value = 'a'.repeat(4600);
+  yay(sayfa.form, 'input', mesaj.girdi);
+  assert.equal(mesaj.sinir.textContent, SOZ);
+  await gonder();
+  assert.deepEqual(acik(), ['gonderildi']);
+  assert.equal(mesaj.sinir.textContent, '');
+  assert.equal(mesaj.girdi.getAttribute('aria-describedby'), 'f-mesaj-yardim');
+});
+
+test('hatalı gönderim tek cümleyle duyurulur: kaç alan; düzelince cümle silinir', async () => {
+  const ad = alan('ad', { dataset: { denetim: 'metin', bos: 'Adınızı yazın.' } });
+  const konu = alan('konu', { dataset: { denetim: 'metin', bos: 'Konu seçin.' } });
+  kur([ad, konu], { durum: 'gonderildi' });
+  await gonder();
+  assert.equal(sayfa.ozet.textContent, '2 alan eksik ya da yanlış.');
+  ad.girdi.value = 'Deneme';
+  await gonder();
+  assert.equal(sayfa.ozet.textContent, '1 alan eksik ya da yanlış.');
+  konu.girdi.value = 'lisans';
+  await gonder();
+  assert.equal(sayfa.ozet.textContent, '');
+  assert.equal(sayfa.istekler.length, 1);
 });
 
 function yedekKur(turnstile) {

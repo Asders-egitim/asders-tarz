@@ -123,11 +123,25 @@ async function gonder(form: HTMLFormElement, durumlar: HTMLElement): Promise<voi
   goster(durumlar, kimlik);
 }
 
-/** Sınıra yaklaşınca (yüzde 90) alanın `sinirSozu` görünür. */
+/**
+ * Sınıra yaklaşınca (yüzde 90) alanın `sinirSozu` yazılır ve alana bağlanır. Yalnız değişince yazılır: her
+ * tuşta yeniden okunmasın.
+ */
 function sinirBak(girdi: Girdi): void {
   const soz = document.getElementById(`${girdi.id}-sinir`);
+  if (!soz) return;
   const sinir = Number(girdi.getAttribute("maxlength"));
-  if (soz && sinir > 0) soz.hidden = girdi.value.length < sinir * 0.9;
+  const yakin = sinir > 0 && girdi.value.length >= sinir * 0.9;
+  const cumle = yakin ? (soz.dataset.soz ?? "") : "";
+  if (soz.textContent === cumle) return;
+  soz.textContent = cumle;
+  tarifle(girdi, soz.id, yakin);
+}
+
+/** Hatalı gönderimin tek duyurusu ("3 alan eksik ya da yanlış."); 0 ile temizlenir. */
+function ozetle(kabuk: HTMLElement, sayi: number): void {
+  const ozet = kabuk.querySelector<HTMLElement>("[data-ozet]");
+  if (ozet) ozet.textContent = sayi ? (ozet.dataset.ozet ?? "").replace("{sayi}", String(sayi)) : "";
 }
 
 /** mailto adresi uzun olunca bazı posta programları açmaz: gövde bu uzunlukta kesilir. */
@@ -199,6 +213,7 @@ function kur(kabuk: HTMLElement): void {
     goster(durumlar, ""); // önceki sonuç iletisi yeni denemede kalmaz
     for (const alan of sunucuHatasi.keys()) if (alan.form === form) sunucuHatasiniSil(alan);
     const hatali = alanlar.filter((a) => !denetle(a));
+    ozetle(kabuk, hatali.length);
     if (hatali[0]) {
       odakla(hatali[0]);
       return;

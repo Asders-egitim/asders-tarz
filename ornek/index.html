@@ -228,7 +228,7 @@
             <p><strong>Kırpım kuralı:</strong> her görüntü tek bir işi gösterir; yaklaşık 560×400 CSS px, 1:1 (küçültülmez). Telefon için ayrı, dar bir kırpım alınır. Küçültülmüş tam ekran konmaz.</p>
           </div>
           <figure class="as-ekran as-buyut">
-            <a href="gorsel.svg" aria-label="Örnek program ekranı: büyüt"><img src="gorsel.svg" alt="Üç günlük örnek ders ızgarası" width="560" height="400" /><span class="as-buyut__soz">Büyüt</span></a>
+            <a href="gorsel.svg" aria-label="Örnek program ekranı: büyüt" data-dar-etiket="Örnek program ekranı: tamamını gör"><img src="gorsel.svg" alt="Üç günlük örnek ders ızgarası" width="560" height="400" /><span class="as-buyut__soz"><span class="as-buyut__genis">Büyüt</span><span class="as-buyut__dar">Tamamını gör</span></span></a>
             <figcaption>Görselin sözü burada durur.</figcaption>
             <dialog class="as-pencere" aria-label="Örnek program ekranı">
               <div class="as-pencere__ust">
@@ -317,10 +317,16 @@
         const bag = kok.querySelector("a");
         const pencere = kok.querySelector("dialog");
         const konum = { left: 0, top: 0 };
+        const dar = matchMedia("(max-width: 39.99rem), (max-height: 30rem) and (hover: none) and (pointer: coarse)");
+        const genisAd = bag.getAttribute("aria-label");
+        const adlandir = () => bag.setAttribute("aria-label", dar.matches ? bag.dataset.darEtiket : genisAd);
+        adlandir();
+        dar.addEventListener("change", adlandir);
         bag.addEventListener("click", (olay) => {
           olay.preventDefault();
           konum.left = scrollX;
           konum.top = scrollY;
+          sigdir(dar.matches);
           pencere.showModal();
         });
         const boy = pencere.querySelector(".as-pencere__boy");

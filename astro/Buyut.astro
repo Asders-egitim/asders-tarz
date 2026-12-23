@@ -1,7 +1,8 @@
 ---
 // Görsele basınca aynı sayfada büyük hâli gerçek boyda (1:1) açılır; "Sığdır" / "Gerçek boy" düğmesi
-// (`width` verilmişse) pencereye sığdırır ve geri alır; "Kapat" düğmesi ve Esc kapatır. Betik yoksa bağlantı
-// görsele gider. Küçük görsel varsayılan yuvaya (img ya da picture), görsel altı yazısı `altyazi` yuvasına.
+// (`width` verilmişse) pencereye sığdırır ve geri alır; "Kapat" düğmesi ve Esc kapatır. Dar ekranda (40rem'den
+// dar, ya da yatay telefon) bağlantının sözü "Tamamını gör"dür ve pencere sığdırılmış açılır; bunun için
+// çağrıda bir şey değişmez (söz CSS'te, açılış buyut-istemci.ts'te). Betik yoksa bağlantı görsele gider. Küçük görsel varsayılan yuvaya (img ya da picture), görsel altı yazısı `altyazi` yuvasına.
 // CSP: satır içi betik yok; kullanan site vite.build.assetsInlineLimit = 0 ile derlemeli.
 interface Props {
   /** Büyük görselin adresi. */
@@ -23,6 +24,8 @@ interface Props {
    */
   etiket?: string;
   buyut?: string;
+  /** Dar ekranda `buyut` yerine geçen söz. */
+  tamaminiGor?: string;
   kapat?: string;
   sigdir?: string;
   gercekBoy?: string;
@@ -32,13 +35,17 @@ interface Props {
 
 const { href, ad, alt, width, height, etiket, buyut = "Büyüt", kapat = "Kapat" } = Astro.props;
 const { sigdir = "Sığdır", gercekBoy = "Gerçek boy", kaydirSozu = "Parmağınızla kaydırın" } = Astro.props;
-const baglantiAdi = etiket ?? `${ad}: ${buyut.toLocaleLowerCase("tr")}`;
+const { tamaminiGor = "Tamamını gör" } = Astro.props;
+const adlandir = (soz: string): string => `${ad}: ${soz.toLocaleLowerCase("tr")}`;
+const baglantiAdi = etiket ?? adlandir(buyut);
+// Erişilebilir ad görünen sözü taşır: dar ekranda betik bunu yazar. Site kendi adını verdiyse dokunulmaz.
+const darAd = etiket === undefined ? adlandir(tamaminiGor) : undefined;
 ---
 
 <figure class="as-ekran as-buyut" data-buyut>
-  <a href={href} aria-label={baglantiAdi || undefined}>
+  <a href={href} aria-label={baglantiAdi || undefined} data-dar-etiket={darAd}>
     <slot />
-    <span class="as-buyut__soz">{buyut}</span>
+    <span class="as-buyut__soz"><span class="as-buyut__genis">{buyut}</span><span class="as-buyut__dar">{tamaminiGor}</span></span>
   </a>
   {Astro.slots.has("altyazi") && <figcaption><slot name="altyazi" /></figcaption>}
   <dialog class="as-pencere" aria-label={ad}>

@@ -167,7 +167,7 @@
   }
 }
 
-/* İçindekiler: <nav class="as-icindekiler" aria-label="…"><ul><li><a href="#…">. Dar ekranda üstte, akışta;
+/* İçindekiler (isteğe bağlı): <nav class="as-icindekiler" aria-label="…"><ul><li><a href="#…">. Dar ekranda üstte, akışta;
    80rem'den geniş ekranda yanda yapışır. Yan sütun için sarmal: <div class="as-sayfa as-yanli">nav + içerik. */
 .as-icindekiler ul {
   columns: 17rem 2;
@@ -989,6 +989,11 @@
   object-fit: contain;
 }
 
+/* Dar ekranda bağlantının sözü "Tamamını gör" olur; pencereyi sığdırılmış açan buyut-istemci.ts'tir. */
+.as-buyut__dar {
+  display: none;
+}
+
 /* Küçük pencere ya da dokunmatik cihaz (telefon, tablet, yüksek büyütme): kenarsız tam ekran. */
 @media (max-width: 43.99rem), (max-height: 30rem), (hover: none) and (pointer: coarse) {
   .as-pencere,
@@ -1011,6 +1016,23 @@
   .as-pencere__ic img:not([width]) {
     width: 48rem;
     max-width: none;
+  }
+}
+
+/* Telefon (buyut-istemci.ts `DAR_EKRAN` ile aynı koşul). Ölçüsü verilmemiş görselin "Gerçek boy" düğmesi
+   yoktur: o da ekrana sığdırılır. İki parmakla yakınlaştırma açıktır (touch-action kısıtlanmaz). */
+@media (max-width: 39.99rem), (max-height: 30rem) and (hover: none) and (pointer: coarse) {
+  .as-buyut__genis {
+    display: none;
+  }
+
+  .as-buyut__dar {
+    display: inline;
+  }
+
+  .as-pencere__ic img:not([width]) {
+    width: 100%;
+    max-width: 100%;
   }
 }
 
@@ -1176,6 +1198,11 @@ textarea.as-girdi {
 /* "Sınıra geldiniz" sözü (Alan `sinirSozu`): yazı sınıra yaklaşınca görünür. */
 .as-sinir {
   color: var(--as-soluk);
+}
+
+/* Boşken yer (ve ızgara boşluğu) tutmaz ama erişilebilirlik ağacında kalır. */
+.as-sinir:empty {
+  position: absolute;
 }
 
 /* Alçak ekran (ekran klavyesi açık): mesaj kutusu kısalır; etiket, kutu ve hata birlikte sığar. */

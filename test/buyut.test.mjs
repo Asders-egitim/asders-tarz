@@ -1,15 +1,14 @@
 // Büyütme penceresi: açılır, kapanınca sayfa açıldığı yerde durur ve odak bağlantıya döner; arka sayfa kaymaz.
 import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
-import { buyutleriKur } from '../astro/buyut-istemci.ts';
+import { buyutleriKur, DAR_EKRAN } from '../astro/buyut-istemci.ts';
 import { oku } from './renk.mjs';
 import { Oge, yay } from './sahte-dom.mjs';
 
 let bag, pencere, kapat, boy;
 
-beforeEach(() => {
-  Oge.odakli = undefined;
-  bag = new Oge();
+/** Yeni pencere ve düğmeleri: her kurulum kendi ögelerine bağlanır. */
+function ogeler() {
   kapat = new Oge();
   boy = new Oge({ textContent: 'Sığdır', dataset: { sigdir: 'Sığdır', gercek: 'Gerçek boy' } });
   pencere = new Oge({
@@ -23,8 +22,19 @@ beforeEach(() => {
       yay(this, 'close');
     },
   });
+}
+
+/** `bag`lı tek bir [data-buyut] kökü olan sayfa. */
+function sayfaKur() {
   const kok = new Oge({ querySelector: (secici) => (secici === 'a' ? bag : pencere) });
   globalThis.document = { querySelectorAll: () => [kok] };
+}
+
+beforeEach(() => {
+  Oge.odakli = undefined;
+  bag = new Oge();
+  ogeler();
+  sayfaKur();
   globalThis.window = {
     scrollX: 0,
     scrollY: 1962,
@@ -89,18 +99,75 @@ test('pencerenin içine basmak kapatmaz', () => {
   assert.equal(pencere.acik, true);
 });
 
+/** Ekranı `dar` olan bir sayfa kurar; dönen işlev ekranı döndürür (genişlik değişir). */
+function darKur(dar) {
+  const sorgu = new Oge({ matches: dar });
+  bag = new Oge({ dataset: { darEtiket: 'Program: tamamını gör' } });
+  bag.setAttribute('aria-label', 'Program: büyüt');
+  ogeler();
+  sayfaKur();
+  window.matchMedia = (metin) => {
+    assert.equal(metin, DAR_EKRAN);
+    return sorgu;
+  };
+  buyutleriKur();
+  return (yeni) => {
+    sorgu.matches = yeni;
+    yay(sorgu, 'change');
+  };
+}
+
+test('dar ekran: pencere sığdırılmış açılır, "Gerçek boy" düğmesi gerçek boya geçirir', () => {
+  darKur(true);
+  yay(bag, 'click');
+  assert.equal(pencere.hasAttribute('data-sigdir'), true);
+  assert.equal(boy.textContent, 'Gerçek boy');
+  yay(boy, 'click');
+  assert.equal(pencere.hasAttribute('data-sigdir'), false);
+  assert.equal(boy.textContent, 'Sığdır');
+  pencere.close();
+  yay(bag, 'click');
+  assert.equal(pencere.hasAttribute('data-sigdir'), true, 'yeni açılış yine sığdırılmış');
+});
+
+test('bağlantının adı ekrandaki sözü taşır; ekran dönünce değişir', () => {
+  const dondur = darKur(false);
+  assert.equal(bag.getAttribute('aria-label'), 'Program: büyüt');
+  yay(bag, 'click');
+  assert.equal(pencere.hasAttribute('data-sigdir'), false, 'geniş ekran gerçek boyda açar');
+  pencere.close();
+  dondur(true);
+  assert.equal(bag.getAttribute('aria-label'), 'Program: tamamını gör');
+  dondur(false);
+  assert.equal(bag.getAttribute('aria-label'), 'Program: büyüt');
+});
+
 const css = oku('css/parca.css');
 
-test('CSS: pencere açıkken arka sayfa kaymaz, içerideki kaydırma dışarı taşmaz', () => {
+test('sözleşme: dar ekran koşulu betikte ve CSS\'te aynı; "Tamamını gör" yalnız orada görünür', () => {
+  const blok = css.slice(css.indexOf(`@media ${DAR_EKRAN} {`));
+  assert.notEqual(css.indexOf(`@media ${DAR_EKRAN} {`), -1);
+  assert.match(blok, /\.as-buyut__genis\s*\{\s*display:\s*none;/);
+  assert.match(blok, /\.as-buyut__dar\s*\{\s*display:\s*inline;/);
+  assert.match(css, /\n\.as-buyut__dar\s*\{\s*display:\s*none;/);
+  assert.ok(oku('ornek/index.html').includes(DAR_EKRAN), 'örnek sayfanın kopyası');
+});
+
+test('sözleşme: iki parmakla yakınlaştırma hiçbir stilde ya da görünüm etiketinde kapatılmaz', () => {
+  for (const dosya of ['css/temel.css', 'css/parca.css']) assert.doesNotMatch(oku(dosya), /touch-action\s*:/, dosya);
+  assert.doesNotMatch(oku('ornek/index.html'), /user-scalable|maximum-scale|touch-action\s*:/);
+});
+
+test('sözleşme (CSS): pencere açıkken arka sayfa kaymaz, içerideki kaydırma dışarı taşmaz', () => {
   assert.match(css, /html:has\(\.as-pencere\[open\]\)\s*\{[^}]*overflow:\s*hidden;[^}]*scrollbar-gutter:\s*stable;/);
   assert.match(css, /\.as-pencere__ic\s*\{[^}]*overscroll-behavior:\s*contain;/);
 });
 
-test('CSS: "Sığdır" seçicisi sitenin ".ekran[data-tam] .as-pencere__ic img" genişlik kuralından güçlüdür', () => {
+test('sözleşme (CSS): "Sığdır" seçicisi sitenin ".ekran[data-tam] .as-pencere__ic img" genişlik kuralından güçlüdür', () => {
   assert.match(css, /\.as-pencere\[data-sigdir\] \.as-pencere__ic > img\[width\]\s*\{[^}]*object-fit:\s*contain;/);
 });
 
-test('CSS: ölçüsü verilen görsel küçültülmez, yazdırmada "Büyüt" basılmaz', () => {
+test('sözleşme (CSS): ölçüsü verilen görsel küçültülmez, yazdırmada "Büyüt" basılmaz', () => {
   assert.match(css, /\.as-pencere__ic img\[width\]\s*\{[^}]*max-width:\s*none;/);
   assert.match(css.slice(css.indexOf('@media print')), /\.as-buyut__soz[^{}]*\{\s*display:\s*none;/);
 });

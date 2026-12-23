@@ -6,8 +6,8 @@ ASDers’in ortak tarz paketi. Tasarım dilinin adı "Masa ve Kâğıt". Siteler
 
 - `css/`: belirteçler, temel, parçalar ve ürün vurguları
 - `astro/`: üst ve alt bilgi, form parçaları, iletişim listesi, görsel büyütme (betiği `buyut-istemci.ts`)
-- `form/`: form kuralları, iletişim yolları ve form istemci betiği (TypeScript)
-- `metin/`: Türkçe yazım düzeni (`yazimDuzelt`)
+- `form/`: form kuralları, iletişim yolları, Turnstile anahtarı kuralı ve form istemci betiği (TypeScript)
+- `metin/`: Türkçe yazım düzeni (`yazimDuzelt`, isteğe bağlı)
 - `yazi/`: IBM Plex yazı yüzleri ve Türkçe alt kümeleri (lisansı yanında)
 - `kimlik.json`: uygulamanın 36 kimlik rengi
 - `tarz.json`: herkese gösterilebilecek ilke cümleleri, renk ve yazı tablosu
@@ -82,13 +82,19 @@ Node 22.18 ya da üstü ve `npm ci` gerekir. Test karşıtlık oranlarını, ren
 
 Kaldırılan ya da adı değişen sınıf, özellik ve yol yoktur; eski çağrılar çalışır. Aşağıdakiler yeni davranışı açar.
 
-**`Buyut`:** büyük görselin gerçek boyunu verin (`width`, `height`; 2x çekimde dosyanın yarısı). Pencere onu 1:1 açar ve "Sığdır" / "Gerçek boy" düğmesi çıkar; sitedeki `.as-pencere__ic img { width: … }` kuralları silinir. Ölçü verilmezse görünüş eskisi gibidir. Bağlantının adı küçük görselin alt metninden okunsun istenirse `etiket=""`.
+**`Buyut`:** büyük görselin gerçek boyunu verin (`width`, `height`; 2x çekimde dosyanın yarısı). Pencere onu 1:1 açar ve "Sığdır" / "Gerçek boy" düğmesi çıkar; sitedeki `.as-pencere__ic img { width: … }` kuralları silinir. Ölçü verilmezse geniş ekranda görünüş eskisi gibidir. Bağlantının adı küçük görselin alt metninden okunsun istenirse `etiket=""`.
+
+**Dar ekran (kod istemez):** 40rem'den dar ekranda ve yatay telefonda bağlantının sözü "Tamamını gör" olur (`tamaminiGor` ile değişir), erişilebilir adı da ("<ad>: tamamını gör"), pencere sığdırılmış açılır; "Gerçek boy" düğmesi durur, iki parmakla yakınlaştırma açıktır. Ölçüsü verilmemiş görsel orada ekrana sığdırılır (önceden 48rem çiziliyordu). Sitedeki uçtan uca test dar ekranda "büyüt" adını ya da 1:1 açılışı arıyorsa güncellenir.
 
 **Form:**
 - Seçim kutusu: `tur="secim" denetim="metin" bos="…"` (ilk seçeneğin değeri boş). Sitedeki yan `submit` dinleyicisi ve elle yazılan hata paragrafı silinir.
 - İsteğe bağlı ama denetlenen alan: `zorunlu={false}` ile `denetim="telefon"` (`tur="tel"`) ya da `denetim="sayi"` (1-9999).
 - Alan adı dışındaki sunucu kodları: `kodlar={["iletisim-bos", "iletisim-yanlis"]}`.
-- Uzun yazı: `sinirSozu="5000 harften fazlası yazılmaz."`
+- Uzun yazı: `sinirSozu="5000 harften fazlası yazılmaz."`. Söz boş bir canlı bölgeye betikle yazılır (ekran okuyucu duyar) ve o sırada alana bağlanır.
+- Alan hata kutuları artık `role="alert"` taşımaz; hatalı gönderimde formun tek durum cümlesi okunur ("3 alan eksik ya da yanlış."; `metinler.ozet` ile değişir).
+- Turnstile anahtarı: sitedeki deneme anahtarı denetimi yerine
+  `export const siteAnahtari = siteAnahtariSec({ anahtar: import.meta.env.PUBLIC_TURNSTILE_SITEKEY, formAcik, uretim: import.meta.env.PROD });`
+  (`@asders/tarz/form/anahtar`; üretimde açık formda anahtar yoksa ya da deneme anahtarıysa derlemeyi kırar).
 - Robot denetimi ve betiksiz hâl: `FormKabugu` üstünde `yedek={{ eposta, uyari, konu }}`. Sitedeki kendi `data-robot-yok` paragrafı ve betiği silinir. Bu hâlde "Gönder" gizlenir: betiksiz gönderimi ya da engellenmiş denetimden sonra sonucu sınayan uçtan uca testler güncellenir.
 - Sunucunun alan hatasında odak artık sonuç iletisine değil alana gider (ileti formun üstünde açılmaz).
 - Hatalı alan görünümün ortasına kaydırılır (`block: "center"`): sitedeki kendi kaydırma betiği silinir.
@@ -110,7 +116,7 @@ Kaldırılan ya da adı değişen sınıf, özellik ve yol yoktur; eski çağrı
 
 **Stil (kod istemez, görünüşe bakın):** `.as-akis` başlık altı 16 px, bölüm çizgisinin üstü 48 altı 32 px; `p` ve `li` en çok 35rem; `.as-not` sütun genişliğinde; SSS sorusu 18 px; alt bilgi sütun adları `h2` değil `p.as-altbilgi__baslik`; telefonda menü daha sıkı.
 
-**Yeni:** `.as-icindekiler` (ve yan sütun için `.as-yanli`), `@asders/tarz/metin/yazim`:
+**Yeni, isteğe bağlı** (kullanmayan sitede bir şey değişmez): `.as-icindekiler` (ve yan sütun için `.as-yanli`), `@asders/tarz/metin/yazim`:
 
 ```js
 import { yazimDuzelt } from "@asders/tarz/metin/yazim"; // kesme ’, bölünmez boşluk, "e-posta"

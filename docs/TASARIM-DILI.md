@@ -170,7 +170,7 @@ Kaynak `css/belirtec.css`. Bu tablo ondan üretildi. Kullanan taraf ham değeri 
 | `.as-adimlar` | Gerçek bir sıra | Sırasız özellik listesi |
 | `.as-ekran` | Gerçek uygulama görüntüsü ve sözü | Stok çizim, küçültülmüş tam ekran |
 | `.as-icindekiler`, `.as-yanli` | Uzun sayfanın bölüm listesi; 80rem’den geniş ekranda yanda yapışır | Kısa sayfa |
-| `.as-pencere`, `.as-buyut` (`Buyut.astro`) | Görseli aynı sayfada büyütmek: gerçek boy, "Sığdır", "Kapat" | Form ya da uyarı kutusu |
+| `.as-pencere`, `.as-buyut` (`Buyut.astro`) | Görseli aynı sayfada büyütmek: gerçek boy, "Sığdır", "Kapat"; telefonda "Tamamını gör" ile sığdırılmış açılır | Form ya da uyarı kutusu |
 | `.as-sss` | Sık sorulanlar (`details`; soru `summary` içinde `h3`, her soruya `id`) | Herkesin okuması gereken bilgiyi saklamak |
 | `.as-alan`, `.as-girdi`, `.as-hata` | Form; etiket hep görünür | Yer tutucuyu etiket yerine kullanmak |
 | `.as-formkabugu`, `.as-durum` (`FormKabugu.astro`) | Gönderim sonucu iletileri | Sayfadaki sabit not (`.as-not`) |

@@ -2,6 +2,7 @@
 // .ts dosyaları Node'un tür soymasıyla doğrudan okunur.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { DENEME_SITE_ANAHTARI, denemeAnahtariMi, siteAnahtariSec } from '../form/anahtar.ts';
 import { alanHatasi, EN_AZ_RAKAM, EN_UZUN_MESAJ } from '../form/denetim.ts';
 import { durumKimligi, HATA, hataKodu } from '../form/durumlar.ts';
 import { epostaAdresi, iletisimYollari } from '../form/kanallar.ts';
@@ -124,4 +125,20 @@ test('WhatsApp: baştaki 0 ülke koduna (90), 00 ve + olduğu gibi ülke koduna 
 test('telefon bağlantısı: yerel numarada + eklenmez', () => {
   const [yol] = iletisimYollari(ayar({ telefon: '0312 000 00 00' }), 'ornek.com', ETIKET);
   assert.equal(yol.href, 'tel:03120000000');
+});
+
+test('Turnstile anahtarı: deneme anahtarları tanınır, gerçek anahtar değil', () => {
+  for (const anahtar of [DENEME_SITE_ANAHTARI, '2x00000000000000000000AB', '3x00000000000000000000FF']) {
+    assert.equal(denemeAnahtariMi(anahtar), true, anahtar);
+  }
+  for (const anahtar of ['0x4AAAAAAAbcdefghij', '']) assert.equal(denemeAnahtariMi(anahtar), false, anahtar);
+});
+
+test('Turnstile anahtarı: açık formda üretim derlemesi anahtarsız ya da deneme anahtarıyla kırılır', () => {
+  for (const anahtar of [undefined, '', DENEME_SITE_ANAHTARI]) {
+    assert.throws(() => siteAnahtariSec({ anahtar, formAcik: true, uretim: true }), /PUBLIC_TURNSTILE_SITEKEY/);
+  }
+  assert.equal(siteAnahtariSec({ anahtar: '0x4AAAgercek', formAcik: true, uretim: true }), '0x4AAAgercek');
+  assert.equal(siteAnahtariSec({ anahtar: undefined, formAcik: true, uretim: false }), DENEME_SITE_ANAHTARI);
+  assert.equal(siteAnahtariSec({ anahtar: '', formAcik: false, uretim: true }), DENEME_SITE_ANAHTARI);
 });

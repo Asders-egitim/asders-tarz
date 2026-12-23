@@ -1,5 +1,5 @@
-// Türkçe yazım düzeni (saf): sitelerin metinleri derlemede buradan geçer; denetim testi de aynı işlevdir:
-// `yazimDuzelt(metin) === metin`. Yalnız okunan düz yazıya uygulanır: adrese, koda, dosya adına değil.
+// Türkçe yazım düzeni (saf), isteğe bağlı: metnini buradan geçirmek isteyen site için; denetim testi de aynı
+// işlevdir: `yazimDuzelt(metin) === metin`. Yalnız okunan düz yazıya uygulanır: adrese, koda, dosya adına değil.
 
 const BOSLUK = "\u00a0"; // bölünmez boşluk
 const BAGLAYICI = "\u2060"; // görünmez; iki yanında satır kırılmaz
