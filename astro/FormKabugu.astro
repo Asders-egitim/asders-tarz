@@ -12,7 +12,7 @@ interface Props {
   /** Gizli alanlar, ör. { dil: "tr", tur: "iletisim" }. */
   gizli?: Record<string, string>;
   durumlar: Durum[];
-  /** Turnstile herkese açık site anahtarı; verilmezse kutu ve betiği basılmaz. */
+  /** Turnstile herkese açık site anahtarı; verilmezse kutu basılmaz ve betiği yüklenmez. */
   siteAnahtari?: string;
   /** Turnstile kutusunun dili. */
   dil?: string;
@@ -31,6 +31,8 @@ interface Props {
     bilgi?: string;
     /** Hatalı gönderimde ekran okuyucuya okunan tek cümle; `{sayi}` hatalı alan sayısıdır. */
     ozet?: string;
+    /** "Gönder"e robot denetimi hazır olmadan basılınca düğmenin yanında gösterilen söz. */
+    denetimBekleniyor?: string;
   };
 }
 
@@ -85,10 +87,12 @@ const bol = (cumle: string): [once: string, sonra: string] => {
     </div>
     {siteAnahtari && <div class="cf-turnstile" data-sitekey={siteAnahtari} data-language={dil} />}
     {metinler.bilgi && <p>{metinler.bilgi}</p>}
-    <p><button type="submit" class="as-dugme as-dugme--birincil as-dugme--buyuk">{metinler.dugme}</button></p>
+    <p>
+      <button type="submit" class="as-dugme as-dugme--birincil as-dugme--buyuk">{metinler.dugme}</button>
+      {siteAnahtari && <span role="status" data-bekleme={metinler.denetimBekleniyor ?? "Robot denetimi hazırlanıyor…"} />}
+    </p>
   </form>
 </div>
-{siteAnahtari && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />}
 
 <script>
   import { formlariKur } from "../form/istemci.ts";

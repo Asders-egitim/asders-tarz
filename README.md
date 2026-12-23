@@ -27,7 +27,7 @@ Depo GitHub’a çıkana kadar yan klasörden bağlanır:
 GitHub’a çıktıktan sonra etiketle:
 
 ```json
-{ "dependencies": { "@asders/tarz": "github:Asders-egitim/asders-tarz#v0.2.1" } }
+{ "dependencies": { "@asders/tarz": "github:Asders-egitim/asders-tarz#v0.2.2" } }
 ```
 
 ## Astro’da kullanım
@@ -77,6 +77,23 @@ Node 22.18 ya da üstü ve `npm ci` gerekir. Test karşıtlık oranlarını, ren
 ## Türkçe yazı yüzü alt kümeleri
 
 `yazi/ibm-plex-sans-turkce-wght-normal.woff2` (100-700) ve `yazi/ibm-plex-serif-turkce-{400,500,600}-normal.woff2`, latin-ext dosyalarından `pyftsubset` ile kesildi. Kapsadıkları: Ğ ğ (U+011E-011F), İ (U+0130), Ş ş (U+015E-015F), ₺ (U+20BA). ı ve öteki Türkçe harfler latin dosyasındadır. latin-ext dosyaları başka diller için durur ve Türkçe sayfada inmez. Alt kümeleri ön yüklemeyin (ölçümde ilk boyamayı geciktirdi).
+
+## 0.2.1’den 0.2.2’ye
+
+Sitenin kodunda değişiklik gerekmez.
+
+- Turnstile betiği artık sayfa açılışında değil, ziyaretçi formla ilk etkileşime girdiğinde (odak, dokunma, yazma) yüklenir; iki formda tek betik eklenir. CSP değişmez.
+- "Gönder"e belirteç hazır olmadan basılırsa düğmenin yanında "Robot denetimi hazırlanıyor…" yazar (isteğe bağlı `metinler.denetimBekleniyor`), belirteç gelince gönderim sürer. 15 saniyede gelmezse yedek yol açılır (`yedek` verilmemişse form eskisi gibi gönderilir, kararı sunucu verir).
+- "Robot denetimi açılamadı" uyarısı sayfa açılışında değil, yükleme denemesi başarısız olunca çıkar.
+- Sitenin uçtan uca testleri güncellenir: sahte Turnstile kutuya dolu belirteç koymalı, yoksa gönderim 15 saniye bekleyip yedek yola geçer; engellenmiş denetimin uyarısını arayan test önce bir alana odaklanmalıdır.
+
+```js
+// page.route ile verilen sahte api.js
+window.turnstile = { reset() {} };
+for (const kutu of document.querySelectorAll(".cf-turnstile")) {
+  kutu.insertAdjacentHTML("beforeend", '<input type="hidden" name="cf-turnstile-response" value="deneme">');
+}
+```
 
 ## 0.2.0’dan 0.2.1’e: sitede yapılacaklar
 

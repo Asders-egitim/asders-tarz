@@ -12,26 +12,50 @@ function alan(ad, { dataset = {}, value = '', kutu = true, yardim = false } = {}
   return { girdi, kutu: kutu ? new Oge({ id: `f-${ad}-hata`, hidden: true }) : undefined };
 }
 
+const BETIK = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+
+/** Sahte Turnstile kutusu: `belirtec` dolunca gizli alan değeri verir. */
+function turnstileKutusu() {
+  const kutu = new Oge({ belirtec: '' });
+  kutu.querySelector = () => (kutu.belirtec ? { value: kutu.belirtec } : null);
+  return kutu;
+}
+
 function kur(alanlar, yanit, ek = {}) {
   const durum = (id, cumle) => new Oge({ id, textContent: cumle });
   const iletiler = [durum('gonderildi', 'Teşekkürler.'), durum('gecersiz-telefon', 'Telefon yanlış.'), durum('gecersiz-ad', 'Adınız boş kaldı.'), durum('gecersiz-iletisim-yanlis', 'Adres yanlış.'), durum('hata', 'Gönderilemedi.')];
   const girdiler = alanlar.map((a) => a.girdi);
   const dugme = new Oge({ textContent: 'Gönder', parentElement: new Oge() });
+  const bekleme = new Oge({ dataset: { bekleme: 'Robot denetimi hazırlanıyor…' } });
   const form = new Oge({
     querySelectorAll: (secici) => (secici === '[data-denetim]' ? girdiler.filter((g) => g.dataset.denetim) : girdiler),
-    querySelector: (secici) => (secici.startsWith('button') ? dugme : null),
+    querySelector: (secici) => {
+      if (secici === '.cf-turnstile') return ek.kutu ?? null;
+      return secici.startsWith('button') ? dugme : null;
+    },
     reset() {},
   });
   for (const g of girdiler) g.form = form;
   const durumlar = new Oge({ querySelectorAll: () => iletiler, contains: () => false });
   const ozet = new Oge({ dataset: { ozet: '{sayi} alan eksik ya da yanlış.' } });
-  const kabuk = new Oge({
-    querySelector: (secici) =>
-      ({ form, '[data-durumlar]': durumlar, '[data-yedek-uyari]': ek.uyari, '[data-ozet]': ozet })[secici] ?? null,
-  });
+  const kabukYap = (f) =>
+    new Oge({
+      querySelector: (secici) =>
+        ({ form: f, '[data-durumlar]': durumlar, '[data-yedek-uyari]': ek.uyari, '[data-ozet]': ozet, '[data-bekleme]': bekleme })[secici] ?? null,
+    });
+  const kabuklar = [kabukYap(form)];
+  const ikinci = ek.ikinciForm ? new Oge({ querySelectorAll: () => [], querySelector: () => ek.kutu }) : undefined;
+  if (ikinci) kabuklar.push(kabukYap(ikinci));
   const kimlikler = new Map([...iletiler, ...alanlar.flatMap((a) => [a.kutu, a.sinir]).filter(Boolean)].map((o) => [o.id, o]));
   const istekler = [];
-  globalThis.document = { readyState: 'complete', querySelectorAll: () => [kabuk], getElementById: (id) => kimlikler.get(id) ?? null };
+  const betikler = [];
+  globalThis.document = {
+    querySelectorAll: () => kabuklar,
+    getElementById: (id) => kimlikler.get(id) ?? null,
+    querySelector: () => ek.eldekiBetik ?? null,
+    createElement: () => new Oge(),
+    head: { append: (o) => betikler.push(o) },
+  };
   globalThis.window = new Oge();
   if (ek.turnstile) globalThis.window.turnstile = { reset() {} };
   globalThis.location = { hash: '' };
@@ -45,7 +69,7 @@ function kur(alanlar, yanit, ek = {}) {
     return { json: async () => yanit };
   };
   formlariKur();
-  sayfa = { form, iletiler, istekler, dugme, ozet };
+  sayfa = { form, ikinci, iletiler, istekler, dugme, ozet, bekleme, betikler };
 }
 
 const gonder = async () => {
@@ -205,22 +229,170 @@ test('hatalı gönderim tek cümleyle duyurulur: kaç alan; düzelince cümle si
   assert.equal(sayfa.istekler.length, 1);
 });
 
-function yedekKur(turnstile) {
+/** Robot denetimli form; `yedek` false ise yedek yol verilmemiş gibi. */
+function robotKur({ yedek = true, alanAyari, ...ek } = {}) {
   const bag = new Oge({ href: 'mailto:ad@example.com' });
-  const uyari = new Oge({ hidden: true, dataset: { eposta: 'ad@example.com', konu: 'Site formu' }, querySelector: () => bag });
-  const ad = alan('ad');
+  const uyari = yedek
+    ? new Oge({ hidden: true, textContent: 'Robot denetimi açılamadı.', dataset: { eposta: 'ad@example.com', konu: 'Site formu' }, querySelector: () => bag })
+    : undefined;
+  const ad = alan('ad', alanAyari);
   ad.girdi.labels = [{ textContent: 'Adınız' }];
   const bal = alan('website', { value: 'robot' });
-  kur([ad, bal], { durum: 'gonderildi' }, { uyari, turnstile });
-  return { bag, uyari, ad };
+  const kutu = turnstileKutusu();
+  kur([ad, bal], { durum: 'gonderildi' }, { uyari, kutu, ...ek });
+  return { bag, uyari, ad, kutu };
 }
 
-test('robot denetimi açılmadıysa: uyarı görünür, "Gönder" gizlenir, istek gitmez, e-posta yazılanlarla dolar', async () => {
-  const { bag, uyari, ad } = yedekKur(false);
+const tur = () => new Promise((r) => setImmediate(r));
+/** Betik yüklendi: `turnstile` false ise engelleyicinin boş dosyası gibi. */
+const yuklendi = async (turnstile = true) => {
+  if (turnstile) globalThis.window.turnstile = { reset() {} };
+  yay(sayfa.betikler[0], 'load');
+  await tur();
+};
+/** Sahte saati `ms` kadar, betiğin yoklama aralığıyla ilerletir. */
+const gecir = async (t, ms) => {
+  for (let i = 0; i < ms; i += 100) {
+    t.mock.timers.tick(100);
+    await tur();
+  }
+};
+
+test('sayfa açılışında betik eklenmez, yedek uyarı da görünmez', () => {
+  const { uyari } = robotKur();
+  assert.equal(sayfa.betikler.length, 0);
+  assert.equal(uyari.hidden, true);
+  assert.notEqual(sayfa.dugme.parentElement.hidden, true);
+});
+
+test('ilk etkileşimde betik bir kez eklenir (odak, dokunma, yazma)', () => {
+  for (const olay of ['focusin', 'pointerdown', 'touchstart', 'input']) {
+    robotKur();
+    yay(sayfa.form, olay, new Oge());
+    assert.equal(sayfa.betikler.length, 1, olay);
+    for (const sonraki of ['focusin', 'pointerdown', 'touchstart', 'input']) yay(sayfa.form, sonraki, new Oge());
+    assert.equal(sayfa.betikler.length, 1, olay);
+    assert.equal(sayfa.betikler[0].src, BETIK);
+    assert.equal(sayfa.betikler[0].async, true);
+  }
+});
+
+test('iki formda tek betik; açılamazsa ikisi de yedek yola geçer', async () => {
+  const { uyari } = robotKur({ ikinciForm: true });
+  yay(sayfa.form, 'focusin');
+  yay(sayfa.ikinci, 'focusin');
+  assert.equal(sayfa.betikler.length, 1);
+  yay(sayfa.betikler[0], 'error');
+  await tur();
   assert.equal(uyari.hidden, false);
+});
+
+test('betik sayfada zaten varsa yeniden eklenmez, yüklenmesi beklenir', async () => {
+  const eldekiBetik = new Oge();
+  const { uyari } = robotKur({ eldekiBetik });
+  yay(sayfa.form, 'focusin');
+  assert.equal(sayfa.betikler.length, 0);
+  yay(eldekiBetik, 'error');
+  await tur();
+  assert.equal(uyari.hidden, false);
+
+  robotKur({ turnstile: true });
+  yay(sayfa.form, 'focusin');
+  assert.equal(sayfa.betikler.length, 0);
+});
+
+test('denetim formu olmayan sayfada etkileşim betik eklemez', () => {
+  kur([alan('ad')], {});
+  yay(sayfa.form, 'focusin');
+  assert.equal(sayfa.betikler.length, 0);
+});
+
+test('belirteçsiz gönderim bekler; belirteç gelince kendiliğinden sürer', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const { uyari, kutu } = robotKur();
+  await gonder();
+  assert.equal(sayfa.betikler.length, 1);
+  assert.equal(sayfa.bekleme.textContent, 'Robot denetimi hazırlanıyor…');
+  assert.equal(sayfa.dugme.disabled, true);
+  await yuklendi();
+  await gecir(t, 3000);
+  assert.equal(sayfa.istekler.length, 0);
+  assert.deepEqual(acik(), []);
+  kutu.belirtec = 'belirtec';
+  await gecir(t, 100);
+  assert.equal(sayfa.istekler.length, 1);
+  assert.deepEqual(acik(), ['gonderildi']);
+  assert.equal(sayfa.bekleme.textContent, '');
+  assert.equal(sayfa.dugme.disabled, false);
+  assert.equal(uyari.hidden, true);
+});
+
+test('belirteç hazırsa beklenmez', async () => {
+  const { kutu } = robotKur({ turnstile: true });
+  kutu.belirtec = 'belirtec';
+  await gonder();
+  assert.equal(sayfa.istekler.length, 1);
+  assert.equal(sayfa.bekleme.textContent, '');
+});
+
+test('beklerken alan boşaltılırsa gönderilmez, hata alanın altında', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const { ad, kutu } = robotKur({ alanAyari: { dataset: { denetim: 'metin', bos: 'Adınızı yazın.' }, value: 'Deneme' } });
+  await gonder();
+  await yuklendi();
+  ad.girdi.value = '';
+  kutu.belirtec = 'belirtec';
+  await gecir(t, 100);
+  assert.equal(sayfa.istekler.length, 0);
+  assert.equal(ad.kutu.textContent, 'Adınızı yazın.');
+  assert.equal(sayfa.dugme.disabled, false);
+});
+
+test('belirteç 15 saniyede gelmezse yedek yol: istek gitmez, odak uyarıda', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const { uyari } = robotKur();
+  await gonder();
+  await yuklendi();
+  await gecir(t, 14_900);
+  assert.equal(uyari.hidden, true);
+  await gecir(t, 200);
+  assert.equal(uyari.hidden, false);
+  assert.equal(Oge.odakli, uyari);
   assert.equal(sayfa.dugme.parentElement.hidden, true);
+  assert.equal(sayfa.bekleme.textContent, '');
+  assert.equal(sayfa.istekler.length, 0);
+});
+
+test('yedek yol verilmemişse süre dolunca form gönderilir: karar sunucunun', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  robotKur({ yedek: false });
+  await gonder();
+  await gecir(t, 15_100);
+  assert.equal(sayfa.istekler.length, 1);
+});
+
+test('beklerken betik açılamazsa süre beklenmeden yedek yol', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const { uyari } = robotKur();
+  await gonder();
+  yay(sayfa.betikler[0], 'error');
+  await tur();
+  assert.equal(uyari.hidden, false);
+  await gecir(t, 100);
+  assert.equal(Oge.odakli, uyari);
+  assert.equal(sayfa.istekler.length, 0);
+});
+
+test('betik açılamadıysa: uyarı görünür ve okunur, "Gönder" gizlenir, istek gitmez, e-posta yazılanlarla dolar', async () => {
+  const { bag, uyari, ad } = robotKur();
   ad.girdi.value = 'İlknur Şahin';
   yay(sayfa.form, 'input', ad.girdi);
+  yay(sayfa.betikler[0], 'error');
+  await tur();
+  assert.equal(uyari.hidden, false);
+  assert.equal(sayfa.dugme.parentElement.hidden, true);
+  assert.equal(sayfa.ozet.textContent, 'Robot denetimi açılamadı.');
+  assert.equal(Oge.odakli, undefined);
   const adres = new URL(bag.href);
   assert.equal(adres.pathname, 'ad@example.com');
   assert.equal(adres.searchParams.get('subject'), 'Site formu');
@@ -233,9 +405,11 @@ test('robot denetimi açılmadıysa: uyarı görünür, "Gönder" gizlenir, iste
   assert.ok(new URL(bag.href).searchParams.get('body').length <= 1501);
 });
 
-test('robot denetimi açıldıysa yedek uyarı görünmez, form gönderilir', async () => {
-  const { uyari } = yedekKur(true);
-  assert.equal(uyari.hidden, true);
-  await gonder();
-  assert.equal(sayfa.istekler.length, 1);
+test('betik boş gelirse de yedek yol; gizlenen düğmedeki odak uyarıya gider', async () => {
+  const { uyari } = robotKur();
+  yay(sayfa.form, 'focusin');
+  globalThis.document.activeElement = sayfa.dugme;
+  await yuklendi(false);
+  assert.equal(uyari.hidden, false);
+  assert.equal(Oge.odakli, uyari);
 });

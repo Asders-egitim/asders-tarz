@@ -162,31 +162,88 @@ function epostaBagi(form: HTMLFormElement, adres: string, konu: string): string 
   return ek ? `mailto:${adres}?${ek}` : `mailto:${adres}`;
 }
 
+/** Robot denetimi betiği; sayfa açılışında değil, formla ilk etkileşimde yüklenir. */
+const BETIK = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+/** Belirteç bu sürede gelmezse yedek yola geçilir. */
+const BEKLEME_SINIRI = 15_000;
+const BEKLEME_ARALIGI = 100;
+
+const yuklemeler = new WeakMap<Document, Promise<boolean>>();
+
+/** Betiği sayfaya bir kez ekler (iki formda da tek betik). Sonuç: denetim açıldı mı. */
+function betigiYukle(): Promise<boolean> {
+  let yukleme = yuklemeler.get(document);
+  if (!yukleme) {
+    yukleme = new Promise((coz) => {
+      if ("turnstile" in window) return coz(true);
+      const eldeki = document.querySelector<HTMLScriptElement>(`script[src^="${BETIK}"]`);
+      const betik = eldeki ?? document.createElement("script");
+      betik.addEventListener("load", () => coz("turnstile" in window), { once: true });
+      betik.addEventListener("error", () => coz(false), { once: true });
+      if (eldeki) return;
+      betik.src = BETIK;
+      betik.async = true;
+      document.head.append(betik);
+    });
+    yuklemeler.set(document, yukleme);
+  }
+  return yukleme;
+}
+
+/** Kutunun ürettiği tek kullanımlık belirteç; henüz yoksa boş. */
+function belirtec(kutu: Element): string {
+  return kutu.querySelector<HTMLInputElement>('[name="cf-turnstile-response"]')?.value ?? "";
+}
+
+/** Belirteç gelene dek bekler. Denetim açılamazsa ya da süre dolarsa false. */
+function belirtecBekle(kutu: Element, acilamadi: () => boolean): Promise<boolean> {
+  return new Promise((coz) => {
+    let gecen = 0;
+    const bak = (): void => {
+      if (belirtec(kutu)) return coz(true);
+      if (acilamadi() || gecen >= BEKLEME_SINIRI) return coz(false);
+      gecen += BEKLEME_ARALIGI;
+      setTimeout(bak, BEKLEME_ARALIGI);
+    };
+    bak();
+  });
+}
+
 /**
- * Yedek yol (FormKabugu `yedek`): robot denetimi betiği açılmadıysa uyarı formun başında görünür, "Gönder"
- * gizlenir ve e-posta bağlantısı yazılanları taşır. Dönüş: "denetim açılamadı mı" sorusu.
+ * Yedek yol (FormKabugu `yedek`): robot denetimi açılamadıysa uyarı formun başında görünür, "Gönder"
+ * gizlenir ve e-posta bağlantısı yazılanları taşır.
  */
-function yedekYol(kabuk: HTMLElement, form: HTMLFormElement, dugme: HTMLButtonElement | null): () => boolean {
+function yedekYol(
+  kabuk: HTMLElement,
+  form: HTMLFormElement,
+  dugme: HTMLButtonElement | null,
+): { kapali: () => boolean; kapat: () => void } {
   const uyari = kabuk.querySelector<HTMLElement>("[data-yedek-uyari]");
   const bag = uyari?.querySelector("a");
   let kapali = false;
-  if (!uyari) return () => kapali;
+  if (!uyari) return { kapali: () => kapali, kapat: () => {} };
   const yaz = (): void => {
     if (kapali && bag) bag.href = epostaBagi(form, uyari.dataset.eposta ?? "", uyari.dataset.konu ?? "");
   };
-  const bak = (): void => {
-    if ("turnstile" in window) return;
+  const kapat = (): void => {
+    if (kapali) return;
     kapali = true;
+    const odakDugmede = dugme !== null && document.activeElement === dugme;
     uyari.hidden = false;
     // Düğmenin kendisi `display` kuralı taşır; sarmalı gizlenir.
     if (dugme?.parentElement) dugme.parentElement.hidden = true;
     yaz();
+    // Uyarı artık form doldurulurken çıkar: gizlenen düğmedeki odak uyarıya gider, yoksa odak yerinde kalır ve
+    // uyarı ekran okuyucuya okunur.
+    if (odakDugmede) uyari.focus();
+    else {
+      const ozet = kabuk.querySelector<HTMLElement>("[data-ozet]");
+      if (ozet) ozet.textContent = uyari.textContent?.replace(/\s+/g, " ").trim() ?? "";
+    }
   };
-  if (document.readyState === "complete") bak();
-  else window.addEventListener("load", bak, { once: true });
   form.addEventListener("input", yaz);
   form.addEventListener("change", yaz);
-  return () => kapali;
+  return { kapali: () => kapali, kapat };
 }
 
 function kur(kabuk: HTMLElement): void {
@@ -201,25 +258,58 @@ function kur(kabuk: HTMLElement): void {
     dugme.disabled = kilit;
     dugme.textContent = kilit ? (form.dataset.gonderiliyor ?? yazi) : yazi;
   };
-  const denetimKapali = yedekYol(kabuk, form, dugme);
+  const yedek = yedekYol(kabuk, form, dugme);
+  const uyarida = (): void => kabuk.querySelector<HTMLElement>("[data-yedek-uyari]")?.focus();
+  const kutu = form.querySelector(".cf-turnstile");
+  const bekleme = kabuk.querySelector<HTMLElement>("[data-bekleme]");
+  let acilamadi = false;
+  let istendi = false;
+  const denetimiIste = (): void => {
+    if (!kutu || istendi) return;
+    istendi = true;
+    void betigiYukle().then((acildi) => {
+      if (acildi) return;
+      acilamadi = true;
+      yedek.kapat();
+    });
+  };
+  for (const tur of ["focusin", "pointerdown", "touchstart", "input"]) {
+    form.addEventListener(tur, denetimiIste, { passive: true });
+  }
+  /** Gönderimden önce belirteç beklenir. False: gönderilmez, yedek yol açıldı. */
+  const denetimHazir = async (): Promise<boolean> => {
+    if (!kutu || belirtec(kutu)) return true;
+    denetimiIste();
+    if (bekleme) bekleme.textContent = bekleme.dataset.bekleme ?? "";
+    const geldi = await belirtecBekle(kutu, () => acilamadi);
+    if (bekleme) bekleme.textContent = "";
+    // Yedek yolu olmayan formda karar sunucunundur.
+    if (geldi || !kabuk.querySelector("[data-yedek-uyari]")) return true;
+    yedek.kapat();
+    uyarida();
+    return false;
+  };
+  /** Alanları denetler; hatalı ilk alana gider. */
+  const alanlarUygun = (): boolean => {
+    for (const alan of sunucuHatasi.keys()) if (alan.form === form) sunucuHatasiniSil(alan);
+    const hatali = alanlar.filter((a) => !denetle(a));
+    ozetle(kabuk, hatali.length);
+    if (hatali[0]) odakla(hatali[0]);
+    return !hatali[0];
+  };
   form.noValidate = true;
   form.addEventListener("submit", async (olay) => {
     olay.preventDefault();
     // Enter tuşu gizli düğmeyi de basar: gönderilemeyecek form gönderilmez.
-    if (denetimKapali()) {
-      kabuk.querySelector<HTMLElement>("[data-yedek-uyari]")?.focus();
+    if (yedek.kapali()) {
+      uyarida();
       return;
     }
     goster(durumlar, ""); // önceki sonuç iletisi yeni denemede kalmaz
-    for (const alan of sunucuHatasi.keys()) if (alan.form === form) sunucuHatasiniSil(alan);
-    const hatali = alanlar.filter((a) => !denetle(a));
-    ozetle(kabuk, hatali.length);
-    if (hatali[0]) {
-      odakla(hatali[0]);
-      return;
-    }
+    if (!alanlarUygun()) return;
     kilitle(true);
-    await gonder(form, durumlar);
+    // Beklerken yazılan değişmiş olabilir: alanlar yeniden denetlenir.
+    if ((await denetimHazir()) && alanlarUygun()) await gonder(form, durumlar);
     kilitle(false);
   });
   // Seçim kutusu her tarayıcıda "input" vermez: "change" de dinlenir.
