@@ -200,6 +200,11 @@ a {
   text-underline-offset: 0.18em;
 }
 
+/* Gidilmiş bağlantı bir ton koyu. :where özgüllüğü düşük tutar: düğme ve menü kendi rengini korur. */
+a:where(:visited) {
+  color: var(--as-vurgu-koyu);
+}
+
 a:hover {
   color: var(--as-vurgu-koyu);
   text-decoration-thickness: 0.14em;
@@ -230,6 +235,12 @@ select,
 textarea {
   font: inherit;
   color: inherit;
+}
+
+/* Masa koyuca bir zemin: vurgu halkası 3:1'i her üründe tutsun diye mürekkep. */
+.as-bolum--masa :focus-visible,
+.as-ustserit :focus-visible {
+  outline-color: var(--as-metin);
 }
 
 /* Yalnız ekran okuyucuya. */
@@ -266,7 +277,9 @@ textarea {
 
 /* Windows karşıtlık temaları: zemin farkı kaybolur, kenar onun yerini tutar. */
 @media (forced-colors: active) {
-  :focus-visible {
+  :focus-visible,
+  .as-bolum--masa :focus-visible,
+  .as-ustserit :focus-visible {
     outline: 3px solid Highlight;
   }
 }

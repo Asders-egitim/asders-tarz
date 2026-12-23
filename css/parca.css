@@ -10,8 +10,34 @@
   padding-inline: var(--as-kenar-boslugu);
 }
 
+/* İki içerik genişliği vardır: geniş (--as-sayfa, 72rem) ve okuma (--as-sayfa-dar, 46rem). Her bölüm bunlardan
+   birine oturur. --dar ortalar (baştan sona okuma sütunu olan sayfa); --sola geniş sayfada okuma sütununu
+   geniş içeriğin sol kenarına hizalar. */
 .as-sayfa--dar {
   max-width: var(--as-sayfa-dar);
+}
+
+.as-sayfa--sola > * {
+  width: 100%;
+  max-width: calc(var(--as-sayfa-dar) - 2 * var(--as-kenar-boslugu));
+}
+
+/* İç sayfa başlığı: sola yaslı, okuma sütununda; dikey boşluk ilk ekranın yarısı. */
+.as-sayfa-basi {
+  padding-block: var(--as-bosluk-6);
+  background: var(--as-kagit);
+  text-align: start;
+}
+
+/* Bantsız tek kâğıt akışı: alternatif zemin yok, bölümleri ince çizgi ayırır (arası 48 px). */
+.as-akis {
+  padding-block: var(--as-bosluk-7);
+}
+
+.as-akis > section + section {
+  margin-top: var(--as-bosluk-5);
+  padding-top: var(--as-bosluk-5);
+  border-top: 1px solid var(--as-cizgi-ince);
 }
 
 /* Bölüm: sayfanın bir yatay dilimi. Zemin düzlemini söyler; öntanım kâğıt. */
@@ -39,7 +65,11 @@
   }
 
   .as-bolum--siki {
-    padding-block: var(--as-bosluk-8);
+    padding-block: var(--as-bosluk-7);
+  }
+
+  .as-sayfa-basi {
+    padding-block: var(--as-bosluk-7);
   }
 }
 
@@ -47,7 +77,9 @@
 .as-yigin {
   display: flex;
   flex-direction: column;
-  gap: var(--as-yigin-boslugu, var(--as-bosluk-4));
+  --as-yigin-boslugu: var(--as-bosluk-4);
+
+  gap: var(--as-yigin-boslugu);
 }
 
 .as-yigin--genis {
@@ -56,6 +88,15 @@
 
 .as-yigin--dar {
   --as-yigin-boslugu: var(--as-bosluk-2);
+}
+
+/* Bölüm başlığının altı her yerde aynı: 48 px (yığın boşluğu bunun içinden sayılır). */
+.as-yigin > h2:first-child:not(:last-child) {
+  margin-bottom: calc(var(--as-bosluk-7) - var(--as-yigin-boslugu));
+}
+
+.as-akis h2:not(:last-child) {
+  margin-bottom: var(--as-bosluk-7);
 }
 
 .as-ortali {
@@ -129,8 +170,26 @@
   color: var(--as-soluk);
 }
 
+/* İkincil söz. 0.2.0'dan beri gövdeyle aynı boyda (18 px): okunan her şey en az 18 px. */
 .as-kucuk {
-  font-size: var(--as-boy-2);
+  font-size: var(--as-boy-3);
+}
+
+/* Tek başına duran metin bağlantısı: 44 px hedef. Paragraf içindeki bağlantıya verilmez. */
+.as-baglanti--tek {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+/* Araç zemininde bağlantı 7:1 ister; masada vurgu bunu tutmaz, mürekkep yazılır. */
+.as-bolum--arac a:not(.as-dugme),
+.as-kagit--duz a:not(.as-dugme) {
+  color: var(--as-vurgu-koyu);
+}
+
+.as-bolum--masa a:not(.as-dugme) {
+  color: var(--as-metin);
 }
 
 /* Kâğıt başlığı: uygulamadaki panel başlığının aynısı. Solunda vurgu çizgisi durur. */
@@ -258,8 +317,7 @@
   align-items: center;
 }
 
-.as-ortali .as-dugmeler,
-.as-dugmeler--ortali {
+.as-ortali .as-dugmeler {
   justify-content: center;
 }
 
@@ -278,7 +336,7 @@
   border-radius: var(--as-kose-sm);
   background: var(--kutu-renk);
   color: var(--as-renk-ustu);
-  font-size: var(--as-boy-1);
+  font-size: var(--as-boy-2);
   font-weight: 600;
   line-height: 1.25;
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
@@ -286,7 +344,7 @@
 
 .as-kutu > small {
   overflow: hidden;
-  font-size: var(--as-boy-1);
+  font-size: var(--as-boy-2);
   font-weight: 400;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -308,10 +366,34 @@
    Üst markanın kendi rengi yoktur; ürünlerinin renklerini taşır. Süs olduğu için aria-hidden verilir. */
 .as-mozaik {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: 0.625rem;
   gap: 3px;
-  height: 0.625rem;
+}
+
+/* Hep tek sıra ve tam kare: genişliğe göre 12, 24 ya da 48 kare; fazlası çizilmez. */
+.as-mozaik > span:nth-child(n + 13) {
+  display: none;
+}
+
+@media (min-width: 44rem) {
+  .as-mozaik {
+    grid-template-columns: repeat(24, minmax(0, 1fr));
+  }
+
+  .as-mozaik > span:nth-child(-n + 24) {
+    display: block;
+  }
+}
+
+@media (min-width: 60rem) {
+  .as-mozaik {
+    grid-template-columns: repeat(48, minmax(0, 1fr));
+  }
+
+  .as-mozaik > span:nth-child(-n + 48) {
+    display: block;
+  }
 }
 
 .as-mozaik > span {
@@ -341,7 +423,7 @@
   border-radius: var(--as-kose-tam);
   background: var(--as-vurgu-zemin);
   color: var(--as-metin);
-  font-size: var(--as-boy-2);
+  font-size: var(--as-boy-3);
   font-weight: 600;
   line-height: 1.5;
 }
@@ -390,22 +472,36 @@
   padding-block: var(--as-bosluk-3);
 }
 
-/* Ad işareti: simge + ad. Simge yoksa yalnız ad; yer tutucu çizilmez. */
+/* Ad yazısı: simge + ad. Simge yoksa yalnız ad; yer tutucu çizilmez.
+   Yazımı tektir: "ASDers", "Derzaman" (büyük harfe çevrilmez, "AS" ayrı renklenmez).
+   Ürün adı: Sans 700, ürünün vurgusunda. Üst marka (--ust): Serif 600, mürekkep. */
 .as-ad {
   display: inline-flex;
   align-items: center;
   gap: var(--as-bosluk-2);
-  color: var(--as-metin);
+  min-height: 2.75rem;
+  color: var(--as-vurgu);
   font-family: var(--as-yazi-arac);
-  font-size: 1.375rem;
+  font-size: 1.5rem;
   font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   text-decoration: none;
+  white-space: nowrap;
 }
 
-.as-ad:hover {
+.as-ad:hover,
+.as-ad:visited {
+  color: var(--as-vurgu);
+}
+
+.as-ad--ust,
+.as-ad--ust:hover,
+.as-ad--ust:visited {
   color: var(--as-metin);
+  font-family: var(--as-yazi-anlati);
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
 .as-ad > img,
@@ -426,11 +522,16 @@
   }
 }
 
+.as-ustbilgi__ic > nav {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .as-menu {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--as-bosluk-1) var(--as-bosluk-4);
+  gap: var(--as-bosluk-1) var(--as-bosluk-3);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -447,7 +548,7 @@
   padding-inline: var(--as-bosluk-2);
   border-bottom: 3px solid transparent;
   color: var(--as-metin);
-  font-size: var(--as-boy-2);
+  font-size: var(--as-boy-3);
   font-weight: 500;
   text-decoration: none;
 }
@@ -462,11 +563,12 @@
   font-weight: 600;
 }
 
-/* Üst marka şeridi: ürün sitelerinin en üstünde, ince. "Bir ASDers ürünü". */
+/* Üst marka şeridi: ürün sitelerinin en üstünde, ince. "Bir ASDers ürünü". Sayfanın en karşıt ögesi değildir. */
 .as-ustserit {
-  background: var(--as-metin);
-  color: var(--as-kagit);
-  font-size: var(--as-boy-1);
+  border-bottom: 1px solid var(--as-cizgi-ince);
+  background: var(--as-arac-2);
+  color: var(--as-metin);
+  font-size: var(--as-boy-3);
 }
 
 .as-ustserit__ic {
@@ -474,10 +576,13 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--as-bosluk-4);
-  min-height: 2.25rem;
+  min-height: 2.75rem;
 }
 
 .as-ustserit a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   color: inherit;
   font-weight: 600;
 }
@@ -487,7 +592,7 @@
 .as-altbilgi {
   border-top: 1px solid var(--as-cizgi-ince);
   background: var(--as-arac);
-  font-size: var(--as-boy-2);
+  font-size: var(--as-boy-3);
 }
 
 .as-altbilgi__ic {
@@ -506,7 +611,7 @@
 .as-altbilgi h2 {
   margin-bottom: var(--as-bosluk-3);
   font-family: var(--as-yazi-arac);
-  font-size: var(--as-boy-2);
+  font-size: var(--as-boy-3);
   font-weight: 600;
 }
 
@@ -523,7 +628,8 @@
 .as-altbilgi li a {
   display: inline-flex;
   align-items: center;
-  min-height: 2.25rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
   color: var(--as-metin);
   text-decoration: none;
 }
@@ -590,15 +696,11 @@
   height: 2.75rem;
   margin-bottom: var(--as-bosluk-4);
   border-radius: var(--as-kose-md);
-  background: var(--as-kimlik-8);
-  color: var(--as-renk-ustu);
+  background: var(--as-vurgu);
+  color: var(--as-vurgu-ustu);
   font-size: var(--as-boy-4);
   font-weight: 700;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
 }
-
-.as-adimlar > li:nth-child(3n + 2)::before { background: var(--as-kimlik-7); }
-.as-adimlar > li:nth-child(3n + 3)::before { background: var(--as-kimlik-9); }
 
 /* ------------------------------------------------------------------ ekran çerçevesi */
 
@@ -609,8 +711,7 @@
   gap: var(--as-bosluk-3);
 }
 
-.as-ekran > img,
-.as-ekran > picture > img {
+.as-ekran img {
   width: 100%;
   border: 1px solid var(--as-cizgi);
   border-radius: var(--as-kose-lg);
@@ -620,13 +721,75 @@
 
 .as-ekran > figcaption {
   color: var(--as-soluk);
-  font-size: var(--as-boy-2);
+  font-size: var(--as-boy-3);
+}
+
+/* Büyütme (Buyut.astro): görsel bir bağlantıdır; betik varsa aynı sayfada pencere açılır. */
+.as-buyut > a {
+  display: grid;
+  gap: var(--as-bosluk-2);
+  justify-items: center;
+  font-weight: 600;
+}
+
+.as-buyut > a > :not(.as-buyut__soz) {
+  width: 100%;
+}
+
+.as-buyut__soz {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.as-pencere {
+  width: min(100% - 2rem, var(--as-sayfa));
+  max-width: none;
+  max-height: calc(100% - 2rem);
+  padding: var(--as-bosluk-4);
+  border: 1px solid var(--as-kenar);
+  border-radius: var(--as-kose-lg);
+  background: var(--as-kagit);
+  color: var(--as-metin);
+  box-shadow: var(--as-kot-4);
+}
+
+.as-pencere[open] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--as-bosluk-3);
+}
+
+.as-pencere::backdrop {
+  background: rgba(16, 24, 40, 0.72);
+}
+
+.as-pencere__kapat {
+  align-self: flex-end;
+}
+
+.as-pencere__ic {
+  min-height: 0;
+  overflow: auto;
+}
+
+.as-pencere__ic img {
+  margin-inline: auto;
+}
+
+/* Telefonda sığdırılmış görsel büyümüş sayılmaz: geniş çizilir, parmakla kaydırılır. */
+@media (max-width: 43.99rem) {
+  .as-pencere__ic img {
+    width: 48rem;
+    max-width: none;
+  }
 }
 
 /* ------------------------------------------------------------------ sık sorulanlar */
 
 .as-sss {
   border-top: 1px solid var(--as-cizgi);
+  interpolate-size: allow-keywords;
 }
 
 .as-sss > details {
@@ -639,12 +802,41 @@
   justify-content: space-between;
   gap: var(--as-bosluk-4);
   min-height: 3.75rem;
-  padding-block: var(--as-bosluk-3);
+  padding: var(--as-bosluk-3);
   font-size: var(--as-boy-4);
   font-weight: 600;
   line-height: var(--as-satir-siki);
   list-style: none;
   cursor: pointer;
+}
+
+.as-sss summary:hover {
+  background: var(--as-vurgu-zemin);
+}
+
+/* Soru başlık listesine girsin: <summary><h3>Soru</h3></summary>. Başlık yazısını summary'den alır. */
+.as-sss summary > :is(h2, h3, h4) {
+  margin: 0;
+  font: inherit;
+}
+
+/* Çapa bağlantısıyla gelinen soru (<details id="...">). */
+.as-sss > details:target > summary {
+  background: var(--as-vurgu-zemin);
+  box-shadow: inset 4px 0 0 var(--as-vurgu);
+}
+
+/* Açılıp kapanma 180 ms; azaltılmış harekette --as-sure sıfırdır. Desteklemeyen tarayıcıda anında açılır. */
+.as-sss > details::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size var(--as-sure) var(--as-yay),
+    content-visibility var(--as-sure) allow-discrete;
+}
+
+.as-sss > details[open]::details-content {
+  block-size: auto;
 }
 
 .as-sss summary::-webkit-details-marker {
@@ -668,6 +860,7 @@
 }
 
 .as-sss details > :not(summary) {
+  padding-inline: var(--as-bosluk-3);
   padding-bottom: var(--as-bosluk-5);
 }
 
@@ -678,15 +871,14 @@
   gap: var(--as-bosluk-2);
 }
 
-.as-alan > label,
-.as-etiket {
-  font-size: var(--as-boy-2);
+.as-alan > label {
+  font-size: var(--as-boy-3);
   font-weight: 600;
 }
 
 .as-alan > small {
   color: var(--as-soluk);
-  font-size: var(--as-boy-2);
+  font-size: var(--as-boy-3);
 }
 
 .as-girdi {
@@ -720,8 +912,29 @@ textarea.as-girdi {
 
 .as-hata {
   color: var(--as-engel-murekkep);
-  font-size: var(--as-boy-2);
+  font-size: var(--as-boy-3);
   font-weight: 600;
+}
+
+/* Form kabuğu (FormKabugu.astro): sonuç iletileri, sonra form. */
+.as-formkabugu p {
+  max-width: none;
+}
+
+/* Sonuç iletisi betiksiz :target ile (303 dönüşü), betikle --acik sınıfıyla görünür. */
+.as-durum {
+  display: none;
+  margin-bottom: var(--as-bosluk-4);
+}
+
+.as-durum:target,
+.as-durum--acik {
+  display: block;
+}
+
+/* Betik yeni bir sonuç gösterdiyse adresteki eski :target gizlenir. */
+[data-betik] > .as-durum:target:not(.as-durum--acik) {
+  display: none;
 }
 
 /* ------------------------------------------------------------------ tablo */
@@ -729,7 +942,7 @@ textarea.as-girdi {
 .as-tablo {
   width: 100%;
   border-collapse: collapse;
-  font-size: var(--as-boy-2);
+  font-size: var(--as-boy-3);
 }
 
 .as-tablo th,
@@ -754,15 +967,61 @@ textarea.as-girdi {
 @media (forced-colors: active) {
   .as-kutu,
   .as-kagit,
-  .as-dugme,
   .as-rozet,
-  .as-not {
+  .as-not,
+  .as-pencere {
     border: 1px solid CanvasText;
   }
 
-  .as-dugme--birincil {
+  .as-dugme,
+  .as-dugme:hover {
+    border: 1px solid ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+  }
+
+  /* Birincil düğme dolu kalır. forced-color-adjust kapatılmazsa tarayıcı yazının arkasına zemin çizer
+     ve yazı görünmez olur. */
+  .as-dugme--birincil,
+  .as-dugme--birincil:hover {
+    border-color: Highlight;
     background: Highlight;
     color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .as-dugme:disabled,
+  .as-dugme[aria-disabled="true"] {
+    border-color: GrayText;
+    background: ButtonFace;
+    color: GrayText;
+    forced-color-adjust: auto;
+  }
+
+  .as-girdi,
+  .as-girdi:hover {
+    border: 1px solid FieldText;
+  }
+
+  .as-girdi[aria-invalid="true"] {
+    border-width: 3px;
+  }
+
+  /* Saydam kenar burada görünür olur: seçili olmayan menü ögesinin çizgisi zemine boyanır. */
+  .as-menu a {
+    border-bottom-color: Canvas;
+  }
+
+  .as-menu a:hover {
+    border-bottom-color: LinkText;
+  }
+
+  .as-menu a[aria-current="page"] {
+    border-bottom-color: Highlight;
+  }
+
+  .as-adimlar > li::before {
+    border: 1px solid CanvasText;
   }
 }
 

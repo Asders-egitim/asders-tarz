@@ -18,7 +18,6 @@
      araç   : üst bilgi, şerit, alt bilgi. Bir adım geride durur.
      kâğıt  : okunan her şey. Beyaz ve önde. */
   --as-masa: #cfd8e4;
-  --as-masa-acik: #e2e8f1;
   --as-arac: #f3f6fb;
   --as-arac-2: #ecf0f6;
   --as-kagit: #ffffff;
@@ -70,29 +69,27 @@
   --as-kimlik-11: #2ae5b3;
   --as-kimlik-12: #c4e8f8;
 
-  /* ---- Kot. 0 düz, 1 kâğıt, 2 yükseltilmiş, 3 pencere, 4 sürüklenen. */
-  --as-kot-0: none;
+  /* ---- Kot. 1 kâğıt, 2 yükseltilmiş, 3 pencere, 4 sürüklenen. */
   --as-kot-1: 0 1px 2px rgba(16, 24, 40, 0.05), 0 1px 3px rgba(16, 24, 40, 0.05);
   --as-kot-2: 0 1px 3px rgba(16, 24, 40, 0.07), 0 4px 10px rgba(16, 24, 40, 0.06);
   --as-kot-3: 0 4px 12px rgba(16, 24, 40, 0.1), 0 12px 32px rgba(16, 24, 40, 0.12);
   --as-kot-4: 0 6px 16px rgba(16, 24, 40, 0.16), 0 24px 56px rgba(16, 24, 40, 0.2);
 
   /* ---- Köşe. Küçük şey küçük köşe: kutu 5, düğme 8, kâğıt 14. */
-  --as-kose-xs: 3px;
   --as-kose-sm: 5px;
   --as-kose-md: 8px;
   --as-kose-lg: 14px;
-  --as-kose-xl: 20px;
   --as-kose-tam: 999px;
 
   /* ---- Yazı. İki ses: araç çalışır (Sans), anlatı anlatır (Serif). Aynı ailenin iki kesimi. */
   --as-yazi-arac: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
   --as-yazi-anlati: "IBM Plex Serif", Georgia, "Times New Roman", serif;
 
-  /* Site merdiveni (kök 16 px). Gövde 18 px: okur zor görüyor. 14 px'in altı yok. */
-  --as-boy-1: 0.875rem; /* 14: yalnız alt bilgi ve dipnot */
-  --as-boy-2: 1rem; /* 16: etiket, menü */
-  --as-boy-3: 1.125rem; /* 18: gövde */
+  /* Site merdiveni (kök 16 px). Okunan her metin en az 18 px: okur zor görüyor.
+     Tek istisna ızgaradaki ders kutusu (boy-2, 16 px). 14 px hiçbir yerde yok. */
+  --as-boy-1: 1rem; /* eski ad (0.1.0'da 14 px); yeni kodda kullanılmaz, 1.0.0'da silinir */
+  --as-boy-2: 1rem; /* 16: yalnız ders kutusu */
+  --as-boy-3: 1.125rem; /* 18: gövde, menü, etiket, yardım, alt bilgi */
   --as-boy-4: 1.3125rem; /* 21: giriş cümlesi */
   --as-boy-5: 1.625rem; /* 26: kâğıt başlığı */
   --as-boy-6: clamp(1.75rem, 1.2rem + 2.2vw, 2.25rem); /* 28-36: bölüm başlığı */
@@ -124,7 +121,6 @@
   /* ---- Hareket. Kontrol hızlı cevap verir; düzlem daha ağır kayar. */
   --as-sure-hizli: 110ms;
   --as-sure: 180ms;
-  --as-sure-yavas: 280ms;
   --as-yay: cubic-bezier(0.2, 0, 0, 1);
   --as-basma: 1px;
 
@@ -138,9 +134,8 @@
 :root[data-tema="koyu"] {
   color-scheme: dark;
   --as-masa: #010204;
-  --as-masa-acik: #07090d;
   --as-arac: #0c1015;
-  --as-arac-2: #11151b;
+  --as-arac-2: #070a0e;
   --as-kagit: #16191e;
   --as-kagit-gomuk: #0b0e12;
   --as-cizgi-ince: #242930;
@@ -162,14 +157,13 @@
   --as-engel: #ff9089;
   --as-engel-zemin: #401614;
   --as-engel-murekkep: #ff9089;
-  --as-kapali: #2a2f37;
+  --as-kapali: #2f363e;
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
     --as-sure-hizli: 0ms;
     --as-sure: 0ms;
-    --as-sure-yavas: 0ms;
     --as-basma: 0px;
   }
 }
