@@ -4,10 +4,10 @@ ASDers’in ortak tarz paketi. Tasarım dilinin adı "Masa ve Kâğıt". Siteler
 
 İçinde:
 
-- `css/`: belirteçler (açık ve koyu), temel, parçalar, aygıt çerçeveleri ve ürün vurguları
-- `astro/`: üst ve alt bilgi, form parçaları, iletişim listesi, görsel büyütme (betiği `buyut-istemci.ts`), aygıt çerçevesi, "Açık renk / Koyu renk" düğmesi, "Bağlantıyı kendinize gönderin"
+- `css/`: belirteçler (açık ve koyu), temel, parçalar, aygıt çerçeveleri, simge ve ürün vurguları
+- `astro/`: üst ve alt bilgi, form parçaları, iletişim listesi, görsel büyütme (betiği `buyut-istemci.ts`), aygıt çerçevesi, "Açık renk / Koyu renk" düğmesi, "Bağlantıyı kendinize gönderin", simge takımı (`Simge.astro`) ve "Bu sayfada" listesi (`Icindekiler.astro`)
 - `form/`: form kuralları, iletişim yolları, Turnstile anahtarı kuralı ve form istemci betiği (TypeScript)
-- `js/`: tema düğmesinin betiği (`tema.js`), boyamadan önce çalışan küçük betik (`tema-erken.js`) ve bağlantı gönderme betiği (`gonder.js`)
+- `js/`: tema düğmesinin betiği (`tema.js`), boyamadan önce çalışan küçük betik (`tema-erken.js`), bağlantı gönderme (`gonder.js`), bulunulan bölüm (`icindekiler.js`) ve yazdırma (`yazdir.js`)
 - `metin/`: Türkçe yazım düzeni (`yazimDuzelt`, isteğe bağlı)
 - `yazi/`: IBM Plex yazı yüzleri ve Türkçe alt kümeleri (lisansı yanında)
 - `kimlik.json`: uygulamanın 36 kimlik rengi
@@ -22,7 +22,7 @@ Derleme adımı ve çalışma bağımlılığı yoktur (testte yalnız `@astrojs
 Siteler paketi etiketle bağlar:
 
 ```json
-{ "dependencies": { "@asders/tarz": "git+https://github.com/Asders-egitim/asders-tarz.git#v0.4.0" } }
+{ "dependencies": { "@asders/tarz": "git+https://github.com/Asders-egitim/asders-tarz.git#v0.5.0" } }
 ```
 
 Yayımlanmamış bir değişikliği denemek için yan klasörden: `"file:../asders-tarz"`.
@@ -88,7 +88,7 @@ ASDers sayfasında `urun` verilmez ve üst bilgi tek satır olur. Koyu görünü
 
 - Satır başına **en çok dört** bağlantı; beşincide derleme kırılır.
 - Menü gizlenmez, kesilmez, kaymaz; yazı 18 px’in altına inmez. Ada sığmayan menü alt satıra geçer, kendi satırına da sığmazsa ögeleri de sarar (metin aralığı artırılınca da).
-- Yükseklik ("Ürünler / Biz kimiz / İletişim" ve dört ürün bağlantısıyla ölçüldü): iki satır 1366 ve 820’de 111 px, 390 ve 360’ta 119, 320’de 163; tek satır 1366’da 63, 820’de 61, 390 ve 360’ta 45, 320’de 89. Ölçüler [tasarım dili, "Üst bilgi: iki satır"](docs/TASARIM-DILI.md) bölümünde.
+- Yükseklik ("Ürünler / Biz kimiz / İletişim" ve dört ürün bağlantısıyla ölçüldü): iki satır 1366 ve 820’de 112 px, 390 ve 360’ta 120, 320’de 164; tek satır 1366’da 63, 820’de 61, 390 ve 360’ta 45, 320’de 89. Ölçüler [tasarım dili, "Üst bilgi: iki satır"](docs/TASARIM-DILI.md) bölümünde.
 - Ürün eylemi telefonda gizlidir; fareli ekranda 448 px ve üstünde (büyük yakınlaştırma) görünür ve sığmazsa alt satıra iner. Dar tabletteki dokunmatik yuvası "Bağlantıyı kendinize gönderin" ile 744 px’in altında kendi satırına geçer.
 - Paket `<html>` üstünde sınıf (`.js` gibi) istemez; betiksiz hâl `@media (scripting: none)` ve `<noscript>` ile çözülür, satır içi betik ve stil yoktur.
 
@@ -207,7 +207,7 @@ Basınca `navigator.share` varsa paylaşım penceresi açılır. Yoksa, ya da pe
 npm test
 ```
 
-Node 22.18 ya da üstü ve `npm ci` gerekir. Yerleşim ölçüleri (`test/tarayici.test.mjs`) görünmez Chromium ya da kurulu Chrome ile koşar; tarayıcı yoksa yerelde atlanır (`npx playwright-core install chromium`), CI’de atlanmaz. Test açık ve koyu karşıtlık oranlarını, renk ve vurgu kurallarını, CSS’te belirteçsiz renk kalmadığını, tema düğmesini ve betiklerini, Türkçe harf kapsamasını, form kurallarını (`alanHatasi`, `durumKimligi`, `iletisimYollari`), form ve büyütme betiklerini (sahte DOM ile), yazım düzenini, `exports` yollarını, Astro bileşenlerinin derlendiğini ve `UstBilgi` ile `FormKabugu` çıktısını (küçük bir çalışma zamanı taslağıyla çizerek) sınar. Gerçek tarayıcıda yalnız üst bilginin yerleşimi ölçülür; geri kalan görünüşü sitelerin uçtan uca testleri sınar.
+Node 22.18 ya da üstü ve `npm ci` gerekir. Yerleşim ölçüleri (`test/tarayici.test.mjs`) görünmez Chromium ya da kurulu Chrome ile koşar; tarayıcı yoksa yerelde atlanır (`npx playwright-core install chromium`), CI’de atlanmaz. Test açık ve koyu karşıtlık oranlarını, renk ve vurgu kurallarını, CSS’te belirteçsiz renk kalmadığını, tema düğmesini ve betiklerini, Türkçe harf kapsamasını, form kurallarını (`alanHatasi`, `durumKimligi`, `iletisimYollari`), form ve büyütme betiklerini (sahte DOM ile), yazım düzenini, `exports` yollarını, Astro bileşenlerinin derlendiğini ve `UstBilgi` ile `FormKabugu` çıktısını (küçük bir çalışma zamanı taslağıyla çizerek) sınar. Gerçek tarayıcıda üst bilginin yerleşimi ve parçaların tek tarz ölçüleri (kart, başlık boşluğu, geçiş ve basılı hâl, tema düğmesi, simge, içindekiler, dar kapta düğme, tablo, form, yazdırma) ölçülür; sayfa düzenini sitelerin uçtan uca testleri sınar.
 
 ## Türkçe yazı yüzü alt kümeleri
 
@@ -242,7 +242,7 @@ Ağırlıklar 400, 600 ve 700; başka ağırlık yoktur. Dosyalar `@fontsource/i
 | `css/urun/derzaman.css` | `css/urun/cizelge.css` |
 | yapılandırmada `vurgu: "derzaman"` | `vurgu: "cizelge"` |
 
-`derzaman` adı (dosya ve `vurgu` değeri) 0.5.0’da kalkacak (0.4.0’da hâlâ çalışır); o sürüme geçmeden sitede `cizelge` yazılmış olmalı.
+`derzaman` adı (dosya ve `vurgu` değeri) 1.0.0’da kalkacak (0.5.0’da hâlâ çalışır); o sürüme geçmeden sitede `cizelge` yazılmış olmalı.
 
 **Sitede yapılacaklar:**
 
@@ -327,9 +327,47 @@ Sitede ayrıca yapılacaklar:
 
 **Yeni adlar:** `.as-gonder` (ve `__dugme`, `__secenekler`, `__durum`, `__kutu`, `__adres`), `.as-ustbilgi--ustte`, `--as-kutu-cizgi`, `--as-karartma`, `--as-karartma-zemin`, `--as-cerceve`, `--as-cerceve-cizgi`; `.as-tema`, `.as-altbilgi__tema`, `.as-gorsel--yumusat`; `AltBilgi` `tema` yuvası; `./js/*`.
 
-## 0.5.0 için
+## 0.4.0’dan 0.5.0’a
 
-- `derzaman` takma adı kalkacak (`css/urun/derzaman.css` ve `test/takma-ad.test.mjs`).
+Tek tarz sürümü: aynı iş için tek ölçü. Silinen ya da adı değişen sınıf ve bileşen yoktur, ama **görünüş etiket yükseltilince hemen değişir**. Kurallar: [tasarım dili, bölüm 12](docs/TASARIM-DILI.md).
+
+**Kendiliğinden değişenler** (kod istemez, sayfaları gözle gezin):
+
+1. **Kart zemine göre.** Beyaz bantta (`.as-bolum`, `.as-akis`, `.as-sayfa-basi`) kart araç zeminli ve gölgesiz; masa ve araç bandında (ve bandın dışında) beyaz ve gölgeli. Kenar her yerde 1 px `--as-cizgi`. `.as-kagit--genis` artık dar ekranda 24, geniş ekranda 32 px’tir (48 kalktı); koyu görünümde kart kenarı seçilir.
+2. **Başlık altı.** `h2` 24 px (okuma akışında 16), `h3` 8 px; **yığın dışındaki başlıklar da artık alt boşluk alır.** Aralığı `gap` ile veren kendi ızgara ve flex kaplarınızda başlığa `margin: 0` yazın; başlığı yanındaki düğmeyle ortalayan satırı denetleyin.
+3. **ASDers düğmesi** üstüne gelince `#34435e` olur (koyuda `#9fb0d0`); gidilmiş ve araç zeminindeki bağlantı da bu tondadır.
+4. Bütün kontrollerde 150 ms geçiş ve basılı hâl; notun şeridi düz iner; madde imi her listede dolu; `.as-akis` ayracı `--as-cizgi`.
+5. Üst bilgide tema düğmesi her sayfada çerçevesiz; alt bilgide geçerli seçenek mürekkep dolu (ürün vurgusu değil). Ürün satırının üst çizgisi 3 px: iki satırlı üst bilgi **1 px uzadı** (1366’da 112).
+6. `.as-tablo`: zebra kalktı. Açılır liste paketin okunu çizer; `.as-yigin` sınıflı formda alanlar arası 24 px; robot denetimi gelene dek yerinde "Robot denetimi burada açılır." yazar (`metinler.robotYeri`).
+7. Büyük düğme taşıyan kart dar olduğunda (içi 18rem’den dar) düğme 18 px’e iner. Bu kartlar ve `.as-kap` artık "kap"tır (`container-type: inline-size`): böyle bir kartı içeriğine göre genişleten (`width: fit-content`, `justify-self: start`) kendi kuralınız varsa kart daralır; genişlik verin.
+8. Yazdırmada bütün `.as-dugme`’ler gizlidir; görsel, kart ve tablo satırı bölünmez. `AltBilgi` `js/yazdir.js`’i kendisi yükler.
+9. `Buyut` sözünün başında büyüteç simgesi çıkar.
+
+**Sitede yapılacaklar:**
+
+1. Etiketi `#v0.5.0` yapın; `vite.build.assetsInlineLimit: 0` aynen kalır (yeni betikler de dış dosya çıkar).
+2. **Silinecek ezmeler:** karta zemin, kenar, gölge ya da 48 px iç boşluk veren kurallar (`.urun`, `ic-kutu`, `ozet` benzerleri); beyaz bantta elle yazılmış `as-kagit--duz` sınıfları (artık gereksiz); `.as-yigin > h2` ve `.as-akis h2` boşluğunu ezen kurallar; rehber yazısının tablo kuralları (`.ic-yazi th, .ic-yazi td`, `.ic-tablo th, .ic-tablo td` dolgusu) ve `.ic-tablo-kap` kenarı.
+3. **Yeni sınıflar:** ürün ve form kartına `as-kagit--genis-ic`; rehber tablolarına `<table class="as-tablo">` ve sarmala `as-tablo-kap` (`tabindex="0" role="region" aria-label` ile; markdown için bir rehype adımı); sık maddeli listeye `as-liste-sik`; ayıran ya da seçileni gösteren üst çizgiye `as-hat`, `as-hat as-hat--secili`.
+4. **Simge** (yalnız yön gösterdiği yerde, hep sözüyle):
+
+```astro
+---
+import Simge from "@asders/tarz/astro/Simge.astro";
+---
+
+<h3 class="as-simgeli"><Simge ad="kilit" /><span>Bilgileriniz</span></h3>
+<a class="as-dugme" href="#"><Simge ad="yazici" />Yazdır</a>
+```
+
+Adlar: `yazici`, `telefon`, `bilgisayar`, `kilit`, `takvim`, `posta`, `indir`, `buyut`, `onay`, `bilgi`, `dis-baglanti`, `ok`. React’te çizimler `@asders/tarz/astro/simgeler.ts`’ten okunur.
+
+5. **İçindekiler:** sitenin `Icindekiler.astro`’su silinip paketinki kullanılır (`baglar={[{ yol: "#kurulum", ad: "Kurulum" }]}`, isteğe bağlı `baslik`, `kimlik`, `class`; sitedeki `ad` yerine `baslik`, `yalnizGenis` yerine `class="ic-yalniz-genis"`). Kendi bileşeninizi tutacaksanız listenin üstüne `<p class="as-icindekiler__baslik">Bu sayfada</p>` koyun, gezintiyi ona bağlayın (`aria-labelledby`) ve betiği yükleyin: `<script>import "@asders/tarz/js/icindekiler.js";</script>`.
+6. **Testler:** üst bilgi yüksekliği 112 / 120 / 164; "Robot denetimi" kutusunun boş olduğunu varsayan test (kutuda artık söz var, sahte Turnstile bir öge ekleyince gizlenir); koyu ya da üstünde hâlinde `#000000` bekleyen ölçüm; bağlantı altı çizgisini içindekilerde arayan test.
+
+**Yeni adlar:** `Simge.astro`, `simgeler.ts`, `css/simge.css`, `Icindekiler.astro`, `js/icindekiler.js`, `js/yazdir.js`; `.as-kagit--genis-ic`, `.as-kap`, `.as-hat`, `.as-hat--secili`, `.as-liste-sik`, `.as-tablo-kap`, `.as-simge`, `.as-simgeli`, `.as-icindekiler__baslik`, `.as-robot-yeri`; `--as-bosluk-kart`, `--as-bosluk-kart-genis`, `--as-hat-ayirir`, `--as-hat-secili`; `metinler.robotYeri`.
+
+## 0.6.0 için
+
 - Türkçe alt küme yazı yüzlerinin ön yüklenmesi canlıda ölçülecek; sonuç bu dosyadaki öneriyi doğrular ya da değiştirir.
 
 ## 0.2.1’den 0.2.2’ye

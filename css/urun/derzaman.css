@@ -1,4 +1,4 @@
-/* Eski vurgu adı: cizelge.css'in takma adı, 0.5.0'da kalkacak. Kurallar kopyadır (@import değil): sitenin biri bu
+/* Eski vurgu adı: cizelge.css'in takma adı, 1.0.0'da kalkacak. Kurallar kopyadır (@import değil): sitenin biri bu
    dosyayı ham metin olarak okuyup seçicisini değiştiriyor. İki dosyanın eşitliğini test/takma-ad.test.mjs tutar. */
 
 :root,

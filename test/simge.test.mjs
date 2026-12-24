@@ -37,3 +37,14 @@ test('sözleşme: stil paketle yüklenir, boşluk 8 px, Lucide lisansı yanında
   assert.match(oku('astro/LUCIDE-LISANS.txt'), /ISC License[\s\S]*Lucide/);
   assert.match(oku('astro/Buyut.astro'), /<Simge ad="buyut" \/>/);
 });
+
+test('örnek sayfalar paketin çizimlerini gösterir (kopya yazılır, ayrışmasın)', () => {
+  const bilinen = new Set(Object.values(SIMGELER).map((y) => y.join('|')));
+  for (const sayfa of ['ornek/index.html', 'ornek/asders.html']) {
+    const simgeler = [...oku(sayfa).matchAll(/<svg class="as-simge"[^>]*>(.*?)<\/svg>/g)];
+    assert.ok(simgeler.length > 12, sayfa);
+    const cizimler = simgeler.map(([, ic]) => [...ic.matchAll(/<path d="([^"]+)"><\/path>/g)].map((e) => e[1]).join('|'));
+    assert.deepEqual(cizimler.filter((c) => !bilinen.has(c)), [], sayfa);
+    assert.equal(new Set(cizimler).size, bilinen.size, `${sayfa}: on iki simgenin hepsi`);
+  }
+});

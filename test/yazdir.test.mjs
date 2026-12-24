@@ -11,6 +11,8 @@ test('sözleşme (CSS): düğmeler basılmaz; figür, kart ve satır bölünmez;
   assert.match(baski, /\.as-dugme,\s*\.as-dugmeler,[^{}]*\{\s*display:\s*none;/);
   assert.match(baski, /figure,\s*\.as-kagit,\s*tr \{\s*break-inside: avoid;/);
   assert.match(baski, /h1,\s*h2,\s*h3,\s*h4 \{\s*break-after: avoid;/);
+  assert.match(baski, /select\.as-girdi \{\s*appearance: auto;/);
+  assert.match(baski, /\.as-formkabugu \.cf-turnstile \{\s*display: none;/);
 });
 
 test('betik: beforeprint tembel görselleri hemen yüklenecek yapar; alt bilgi onu yükler', async () => {

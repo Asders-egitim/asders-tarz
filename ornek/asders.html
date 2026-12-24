@@ -32,6 +32,11 @@
       .petrol { --as-vurgu: #00556a; --as-vurgu-koyu: #003f4f; --as-vurgu-zemin: #d8eff8; --as-vurgu-ustu: #ffffff; }
       @media screen { :root[data-tema="koyu"] .petrol { --as-vurgu: #52c9ef; --as-vurgu-koyu: #8fdffe; --as-vurgu-zemin: #032e3b; --as-vurgu-ustu: #00161d; } }
       .kaydir { overflow-x: auto; }
+      .simge-listesi { display: grid; gap: var(--as-bosluk-3); grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); padding: 0; list-style: none; }
+      .simge-listesi li { display: flex; align-items: center; margin: 0; }
+      .dar-kap { display: grid; gap: var(--as-bosluk-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); align-items: start; }
+      @media (min-width: 60rem) { .dar-kap { grid-template-columns: 17rem minmax(0, 1fr); } }
+      .formlar { align-items: start; }
     </style>
   </head>
   <body>
@@ -127,10 +132,10 @@
           <div class="as-dugmeler"><a class="as-dugme as-dugme--birincil as-dugme--buyuk" href="#">Büyük düğme</a><button type="button" class="as-dugme" aria-disabled="true">Kapalı (aria-disabled)</button></div>
           <h2>Kâğıt türleri</h2>
           <div class="as-izgara as-izgara--4">
-            <div class="as-kagit as-yigin as-yigin--dar"><h4>Düz kâğıt</h4><p><code>.as-kagit</code></p></div>
+            <div class="as-kagit as-yigin as-yigin--dar"><h4>Zemine göre</h4><p><code>.as-kagit</code></p></div>
             <div class="as-kagit as-kagit--yuksek as-yigin as-yigin--dar"><h4>Yüksek</h4><p><code>--yuksek</code></p></div>
-            <div class="as-kagit as-kagit--genis as-yigin as-yigin--dar"><h4>Geniş</h4><p><code>--genis</code></p></div>
-            <div class="as-kagit as-kagit--duz as-yigin as-yigin--dar"><h4>Gömülü</h4><p><code>--duz</code></p></div>
+            <div class="as-kagit as-kagit--genis-ic as-yigin as-yigin--dar"><h4>Geniş iç</h4><p><code>--genis-ic</code></p></div>
+            <div class="as-kagit as-kagit--duz as-yigin as-yigin--dar"><h4>Elle gömülü</h4><p><code>--duz</code></p></div>
           </div>
         </div>
       </section>
@@ -232,7 +237,7 @@
             <p><strong>Kırpım kuralı:</strong> her görüntü tek bir işi gösterir; yaklaşık 560×400 CSS px, 1:1 (küçültülmez). Telefon için ayrı, dar bir kırpım alınır. Küçültülmüş tam ekran konmaz.</p>
           </div>
           <figure class="as-ekran as-buyut as-gorsel--yumusat">
-            <a href="gorsel.svg" aria-label="Örnek program ekranı: büyüt"><img src="gorsel.svg" alt="Üç günlük örnek ders ızgarası" width="560" height="400" /><span class="as-buyut__soz">Büyüt</span></a>
+            <a href="gorsel.svg" aria-label="Örnek program ekranı: büyüt"><img src="gorsel.svg" alt="Üç günlük örnek ders ızgarası" width="560" height="400" /><span class="as-buyut__soz"><svg class="as-simge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11a8 8 0 1 0 16 0a8 8 0 1 0-16 0"></path><path d="M21 21l-4.35-4.35"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg>Büyüt</span></a>
             <figcaption>Görselin sözü burada durur. Bu görselde <code>as-gorsel--yumusat</code> var: koyu renkte parlamaz.</figcaption>
             <dialog class="as-pencere" aria-label="Örnek program ekranı">
               <div class="as-pencere__ust">
@@ -270,31 +275,137 @@
         </div>
       </section>
 
-      <section class="as-bolum as-bolum--arac" id="form">
-        <div class="as-sayfa as-sayfa--dar as-yigin as-yigin--genis">
-          <h2>Form ve tablo</h2>
-          <p class="as-not as-not--olur">Teşekkürler, mesajınız bize ulaştı.</p>
-          <form class="as-yigin">
-            <div class="as-alan"><label for="ad">Adınız</label><input class="as-girdi" id="ad" placeholder="Örnek: İlknur Şahin" /><small>Size böyle sesleneceğiz.</small></div>
-            <div class="as-alan"><label for="eposta">E-posta adresiniz</label><input class="as-girdi" id="eposta" value="ilknur@" aria-invalid="true" aria-describedby="eposta-hata" /><p class="as-hata" id="eposta-hata">Adres yarım kalmış. @ işaretinden sonrasını yazın.</p></div>
-            <div class="as-alan"><label for="kurum">Kurum türü</label><select class="as-girdi" id="kurum"><option>Dershane</option><option>Okul</option></select></div>
-            <div class="as-alan"><label for="not">İletiniz</label><textarea class="as-girdi" id="not"></textarea></div>
-            <div class="as-dugmeler"><button type="button" class="as-dugme as-dugme--birincil">Gönderin</button></div>
-          </form>
-          <ul class="as-yigin as-yigin--dar as-kanallar">
-            <li><a class="as-baglanti--tek" href="mailto:ad@example.com">E-posta: ad@example.com</a></li>
-            <li><a class="as-baglanti--tek" href="tel:05320000000">Telefon: 0532 000 00 00</a></li>
-          </ul>
-          <div class="kaydir">
-            <table class="as-tablo">
-              <thead><tr><th>Öğretmen</th><th>Ders</th><th>Saat</th></tr></thead>
-              <tbody>
-                <tr><td>Ayşe Yıldız</td><td>Matematik</td><td>24</td></tr>
-                <tr><td>Murat Çelik</td><td>Fizik</td><td>18</td></tr>
-                <tr><td>Yeliz Güneş</td><td>Kimya</td><td>16</td></tr>
-              </tbody>
-            </table>
+      <!-- 0.5.0: kart zemine göre -->
+      <div id="kartlar">
+      <section class="as-bolum as-bolum--siki">
+        <div class="as-sayfa as-yigin">
+          <h2>Kart: beyaz bantta</h2>
+          <p>Kart araç zeminindedir ve gölgesizdir. Sınıf yazmak gerekmez.</p>
+          <div class="as-izgara as-izgara--3">
+            <div class="as-kagit as-yigin"><h3 class="as-serit-baslik">Kart</h3><p>İç boşluk 24 px, kenar 1 px. <a href="#kartlar">Bağlantı</a> kartta da okunur.</p></div>
+            <div class="as-kagit as-kagit--genis-ic as-yigin"><h3>Ürün ve form kartı</h3><p>Geniş ekranda iç boşluk 32 px.</p><div class="as-dugmeler"><a class="as-dugme as-dugme--birincil" href="#kartlar">Deneyin</a></div></div>
+            <div class="as-kagit as-kagit--yuksek as-yigin"><h3>Yüksek</h3><p>Her zeminde beyaz ve gölgeli: elle istenir.</p></div>
           </div>
+        </div>
+      </section>
+      <section class="as-bolum as-bolum--siki as-bolum--arac">
+        <div class="as-sayfa as-yigin">
+          <h2>Kart: araç bandında</h2>
+          <p>Kart beyazdır ve hafif gölgelidir.</p>
+          <div class="as-izgara as-izgara--3">
+            <div class="as-kagit as-yigin"><h3 class="as-serit-baslik">Kart</h3><p>İç boşluk 24 px, kenar 1 px. <a href="#kartlar">Bağlantı</a> kartta da okunur.</p></div>
+            <div class="as-kagit as-kagit--genis-ic as-yigin"><h3>Ürün ve form kartı</h3><p>Geniş ekranda iç boşluk 32 px.</p><div class="as-dugmeler"><a class="as-dugme as-dugme--birincil" href="#kartlar">Deneyin</a></div></div>
+            <div class="as-kagit as-kagit--yuksek as-yigin"><h3>Yüksek</h3><p>Her zeminde beyaz ve gölgeli: elle istenir.</p></div>
+          </div>
+        </div>
+      </section>
+      <section class="as-bolum as-bolum--siki as-bolum--masa">
+        <div class="as-sayfa as-yigin">
+          <h2>Kart: masada</h2>
+          <p>Kart beyazdır ve hafif gölgelidir.</p>
+          <div class="as-izgara as-izgara--3">
+            <div class="as-kagit as-yigin"><h3 class="as-serit-baslik">Kart</h3><p>İç boşluk 24 px, kenar 1 px. <a href="#kartlar">Bağlantı</a> kartta da okunur.</p></div>
+            <div class="as-kagit as-kagit--genis-ic as-yigin"><h3>Ürün ve form kartı</h3><p>Geniş ekranda iç boşluk 32 px.</p><div class="as-dugmeler"><a class="as-dugme as-dugme--birincil" href="#kartlar">Deneyin</a></div></div>
+            <div class="as-kagit as-kagit--yuksek as-yigin"><h3>Yüksek</h3><p>Her zeminde beyaz ve gölgeli: elle istenir.</p></div>
+          </div>
+        </div>
+      </section>
+      </div>
+
+      <section class="as-bolum">
+        <div class="as-sayfa as-yanli">
+          <!-- Icindekiler.astro çıktısı (betik: js/icindekiler.js). -->
+          <nav class="as-icindekiler" id="as-icindekiler" aria-labelledby="as-icindekiler-baslik"><p class="as-icindekiler__baslik" id="as-icindekiler-baslik">Bu sayfada</p><ul><li><a href="#simgeler">Simgeler</a></li><li><a href="#cizgiler">Çizgi ve liste</a></li><li><a href="#dar-kap">Dar kapta düğme</a></li><li><a href="#tablo">Tablo</a></li></ul></nav>
+          <div class="as-yigin as-yigin--genis">
+            <section class="as-yigin" id="simgeler">
+              <h2>Simgeler</h2>
+              <p>On iki simge: 24 px, çizgi 2 px, yazının rengi. Hep bir sözün solunda durur.</p>
+              <ul class="simge-listesi"><li><svg class="as-simge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"></path><path d="M7 14h10a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1z"></path></svg>Yazıcı</li><li><svg class="as-simge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"></path><path d="M12 18h.01"></path></svg>Telefon</li><li><svg class="as-simge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M8 21h8"></path><path d="M12 17v4"></path></svg>Bilgisayar</li><li><svg class="as-simge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z"></path><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>Kilit</li><li><svg class="as-simge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3"></path><path d="M16 2v3"></path><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M3 9h18"></path></svg>Takvim</li><li><svg class="as-simge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"></path></svg>Posta</li><li><svg class="as-simge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>İndir</li><li><svg class="as-simge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11a8 8 0 1 0 16 0a8 8 0 1 0-16 0"></path><path d="M21 21l-4.35-4.35"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg>Büyüt</li><li><svg class="as-simge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"></path></svg>Onay</li><li><svg class="as-simge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0"></path><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>Bilgi</li><li><svg class="as-simge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>Dış bağlantı</li><li><svg class="as-simge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg>Ok</li></ul>
+              <div class="as-izgara as-izgara--3">
+                <div class="as-kagit as-yigin as-yigin--dar"><h3 class="as-simgeli"><svg class="as-simge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M8 21h8"></path><path d="M12 17v4"></path></svg><span>Kime uyar</span></h3><p>Kurslar, dershaneler ve okullar.</p></div>
+                <div class="as-kagit as-yigin as-yigin--dar"><h3 class="as-simgeli"><svg class="as-simge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z"></path><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span>Bilgileriniz</span></h3><p>Sizin bilgisayarınızda kalır.</p></div>
+                <div class="as-kagit as-yigin as-yigin--dar"><h3 class="as-simgeli"><svg class="as-simge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3"></path><path d="M16 2v3"></path><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M3 9h18"></path></svg><span>Deneme</span></h3><p>7 gün, kayıt istemez.</p></div>
+              </div>
+              <div class="as-not as-simgeli"><svg class="as-simge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0"></path><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg><span><strong>Bilgi:</strong> program bu bilgisayarda saklanır; yedeğini dosyaya kaydedin.</span></div>
+              <div class="as-dugmeler">
+                <button type="button" class="as-dugme"><svg class="as-simge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"></path><path d="M7 14h10a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1z"></path></svg>Yazdır</button>
+                <button type="button" class="as-dugme"><svg class="as-simge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>İndir</button>
+                <a class="as-dugme" href="#simgeler"><svg class="as-simge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"></path></svg>Bize yazın</a>
+              </div>
+              <p><a class="as-baglanti--tek" href="#simgeler"><svg class="as-simge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>Microsoft’un sayfası</a></p>
+            </section>
+            <section class="as-yigin" id="cizgiler">
+              <h2>Çizgi ve liste</h2>
+              <div class="as-izgara as-izgara--2">
+                <div class="as-hat as-yigin as-yigin--dar"><h3>1 px ayırır</h3><p>Bölümü, listeyi, satırı.</p></div>
+                <div class="as-hat as-hat--secili as-yigin as-yigin--dar"><h3>3 px seçileni gösterir</h3><p>Bulunulan bölüm, seçili sayfa.</p></div>
+              </div>
+              <div class="as-izgara as-izgara--2">
+                <ul><li>Madde imi tektir ve doludur.</li><li>İç içe listede de:<ul><li>Sınıflar</li><li>Öğretmenler</li></ul></li><li>Maddeler arası 8 px.</li></ul>
+                <ul class="as-liste-sik"><li>Sık liste: <code>as-liste-sik</code></li><li>Aylık ücret yok</li><li>Kayıt istemez</li><li>Hesap açtırmaz</li></ul>
+              </div>
+            </section>
+            <section class="as-yigin" id="dar-kap">
+              <h2>Dar kapta düğme</h2>
+              <div class="dar-kap">
+                <div class="as-kagit as-yigin"><p>18rem’den dar kart: düğme 18 px.</p><button type="button" class="as-dugme as-dugme--birincil as-dugme--buyuk">Örnek haftayı deneyin</button></div>
+                <div class="as-kagit as-yigin"><p>Geniş kart: düğme 21 px.</p><p><button type="button" class="as-dugme as-dugme--birincil as-dugme--buyuk">Örnek haftayı deneyin</button></p></div>
+              </div>
+            </section>
+            <section class="as-yigin" id="tablo">
+              <h2>Tablo</h2>
+              <p>Tek biçim. Sığmayınca sarmal yana kayar ve klavyeyle odaklanır.</p>
+              <div class="as-tablo-kap" tabindex="0" role="region" aria-label="Grupların gelebildiği zamanlar">
+                <table class="as-tablo">
+                  <thead><tr><th scope="col">Grup</th><th scope="col">Gelebildiği zaman</th><th scope="col">Haftada ders konabilecek saat</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Mezun</th><td>6 gün, günde 7 ders</td><td>42</td></tr>
+                    <tr><th scope="row">Okula giden 12. sınıf</th><td>4 akşam ikişer ders, hafta sonu iki gün altışar ders</td><td>20</td></tr>
+                    <tr><th scope="row">11. sınıf</th><td>Hafta sonu iki gün sekizer ders</td><td>16</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="as-bolum" id="form">
+        <div class="as-sayfa as-yigin as-yigin--genis">
+          <h2>Form</h2>
+          <p class="as-not as-not--olur">Teşekkürler, mesajınız bize ulaştı.</p>
+          <div class="as-izgara as-izgara--2 formlar">
+            <div class="as-kagit as-kagit--genis-ic as-yigin">
+              <h3>Boş ve odakta</h3>
+              <div class="as-formkabugu">
+                <form class="as-yigin">
+                  <div class="as-alan"><label for="bos-kurum">Kurum türü</label><select class="as-girdi" id="bos-kurum"><option value="">Seçin</option><option>Dershane</option><option>Okul</option></select></div>
+                  <div class="as-alan"><label for="bos-ad">Adınız</label><input class="as-girdi odakli" id="bos-ad" placeholder="Örnek: İlknur Şahin" /><small>Size böyle sesleneceğiz.</small></div>
+                  <div class="as-alan"><label for="bos-eposta">E-posta adresiniz</label><input class="as-girdi" id="bos-eposta" /></div>
+                  <div class="as-alan"><label for="bos-not">İletiniz</label><textarea class="as-girdi" id="bos-not"></textarea></div>
+                  <div class="cf-turnstile"><span class="as-robot-yeri">Robot denetimi burada açılır.</span></div>
+                  <p><button type="button" class="as-dugme as-dugme--birincil as-dugme--buyuk">Gönderin</button></p>
+                </form>
+              </div>
+            </div>
+            <div class="as-kagit as-kagit--genis-ic as-yigin">
+              <h3>Hatalı gönderim</h3>
+              <div class="as-formkabugu">
+                <form class="as-yigin">
+                  <div class="as-alan"><label for="hatali-kurum">Kurum türü</label><select class="as-girdi" id="hatali-kurum" aria-invalid="true" aria-describedby="hatali-kurum-hata"><option value="">Seçin</option><option>Dershane</option><option>Okul</option></select><p class="as-hata" id="hatali-kurum-hata">Kurum türünü seçmediniz.</p></div>
+                  <div class="as-alan"><label for="hatali-ad">Adınız</label><input class="as-girdi" id="hatali-ad" value="İlknur Şahin" /><small>Size böyle sesleneceğiz.</small></div>
+                  <div class="as-alan"><label for="hatali-eposta">E-posta adresiniz</label><input class="as-girdi" id="hatali-eposta" value="ilknur@" aria-invalid="true" aria-describedby="hatali-eposta-hata" /><p class="as-hata" id="hatali-eposta-hata">Adres yarım kalmış. @ işaretinden sonrasını yazın.</p></div>
+                  <div class="as-alan"><label for="hatali-not">İletiniz</label><textarea class="as-girdi" id="hatali-not"></textarea></div>
+                  <div class="cf-turnstile"><span class="as-robot-yeri">Robot denetimi burada açılır.</span></div>
+                  <p><button type="button" class="as-dugme as-dugme--birincil as-dugme--buyuk">Gönderin</button></p>
+                </form>
+              </div>
+            </div>
+          </div>
+          <ul class="as-yigin as-yigin--dar as-kanallar">
+            <li><a class="as-baglanti--tek" href="mailto:ad@example.com"><svg class="as-simge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"></path></svg>E-posta: ad@example.com</a></li>
+            <li><a class="as-baglanti--tek" href="tel:05320000000"><svg class="as-simge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"></path><path d="M12 18h.01"></path></svg>Telefon: 0532 000 00 00</a></li>
+          </ul>
         </div>
       </section>
     </main>
@@ -317,6 +428,8 @@
       </div>
     </footer>
     <script src="../js/tema.js"></script>
+    <script src="../js/icindekiler.js"></script>
+    <script src="../js/yazdir.js"></script>
     <script>
       // Buyut.astro’nun betiğinin (astro/buyut-istemci.ts) kısa eşi: dosyadan açılan sayfa modül yükleyemez.
       for (const kok of document.querySelectorAll(".as-buyut")) {

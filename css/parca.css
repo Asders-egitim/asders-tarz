@@ -1996,6 +1996,23 @@ select.as-girdi {
     overflow: visible;
   }
 
+  /* Zemin boyaları basılmaz: açılır listenin çizilen oku yerine tarayıcınınki, adım numarası mürekkeple ve
+     çerçeveli. Robot denetimi kâğıtta işe yaramaz. */
+  select.as-girdi {
+    appearance: auto;
+    background-image: none;
+  }
+
+  .as-formkabugu .cf-turnstile {
+    display: none;
+  }
+
+  .as-adimlar > li::before {
+    border: 1px solid var(--as-cizgi-koyu);
+    background: none;
+    color: var(--as-metin);
+  }
+
   .as-bolum,
   .as-bolum--masa,
   .as-bolum--arac {
