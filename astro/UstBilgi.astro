@@ -10,6 +10,11 @@
 // `ust-sag` yuvası (tema düğmesi) her genişlikte görünür: genel satırın sağında. İki satırlı düzende yuva ürün
 // satırına da çizilir ve CSS yalnız birini gösterir: dar telefonda (356-575 px) genel satırda yer yoktur, ürün adının
 // sağında durur. Yuvaya `id` taşıyan bir şey koymayın (iki kez çizilir).
+// `diller` (isteğe bağlı): kısa adlı dil bağlantıları, yuvanın önünde (astro/Diller.astro); verilmezse hiçbir şey
+// değişmez. Sığmazsa ikinci satıra iner.
+import Diller from "./Diller.astro";
+import type { Dil } from "./diller.ts";
+
 interface Baglanti {
   ad: string;
   href: string;
@@ -41,6 +46,10 @@ interface Satir {
 type Props = {
   /** Şu anki sayfanın yolu; menüde seçili olanı işaretler. */
   suAn?: string;
+  /** Dil bağlantıları. Verilmezse ya da boşsa çıktı değişmez. */
+  diller?: Dil[] | undefined;
+  /** Dil gezintisinin ekran okuyucudaki adı. */
+  dillerAdi?: string;
 } & (
   | {
       /** İki satırlı düzeni açar: her sayfada aynı kalan satır. */
@@ -81,12 +90,14 @@ type Props = {
     }
 );
 
-const { genel, urun, suAn = "" } = Astro.props;
+const { genel, urun, suAn = "", diller = [], dillerAdi = "Dil" } = Astro.props;
+const dilVar = diller.length > 0;
 const { ad, adHref, adEtiketi, menu = [], eylem, ustMarka, menuAdi = "Ana menü" } = Astro.props;
 const { menuSigdir = false } = Astro.props;
 /* Dokunmatik tablette (hover yok, en az 44rem) eylem düğmesinin yerine geçen öge, ör. "Bağlantıyı gönder". */
 const dokunmatikYuvasi = Astro.slots.has("eylem-dokunmatik");
-const sagYuvasi = Astro.slots.has("ust-sag");
+/* Sağ uç: dil bağlantıları ve `ust-sag` yuvası. İkisi de yoksa sarmalı çizilmez. */
+const sagVar = Astro.slots.has("ust-sag") || dilVar;
 const duz = (yol: string): string => yol.replace(/\/+$/, "");
 /** Tam eşleşen bağlantı "page"; ürün sayfasında genel satırdaki ürün bağlantısı "true" (içinde bulunulan bölüm). */
 const secili = (href: string, bolum?: string): "page" | "true" | undefined => {
@@ -125,8 +136,9 @@ for (const satir of [genel, urun]) {
               </ul>
             </nav>
           )}
-          {sagYuvasi && (
+          {sagVar && (
             <div class="as-ustbilgi__sag">
+              {dilVar && <Diller liste={diller} ad={dillerAdi} />}
               <slot name="ust-sag" />
             </div>
           )}
@@ -138,8 +150,9 @@ for (const satir of [genel, urun]) {
             <a class="as-ad" href={urun.adHref} aria-label={urun.adEtiketi}>
               {urun.ad}
             </a>
-            {sagYuvasi && (
+            {sagVar && (
               <div class="as-ustbilgi__sag">
+                {dilVar && <Diller liste={diller} ad={dillerAdi} />}
                 <slot name="ust-sag" />
               </div>
             )}
@@ -181,8 +194,9 @@ for (const satir of [genel, urun]) {
             <span>
               {ustMarka.once} <a href={ustMarka.href}>{ustMarka.ad}</a> {ustMarka.sonra}
             </span>
-            {sagYuvasi && (
+            {sagVar && (
               <div class="as-ustbilgi__sag">
+                {dilVar && <Diller liste={diller} ad={dillerAdi} />}
                 <slot name="ust-sag" />
               </div>
             )}
@@ -221,8 +235,9 @@ for (const satir of [genel, urun]) {
               {eylem.ad}
             </a>
           )}
-          {!ustMarka && sagYuvasi && (
+          {!ustMarka && sagVar && (
             <div class="as-ustbilgi__sag">
+              {dilVar && <Diller liste={diller} ad={dillerAdi} />}
               <slot name="ust-sag" />
             </div>
           )}

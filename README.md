@@ -5,15 +5,16 @@ ASDers’in ortak tarz paketi. Tasarım dilinin adı "Masa ve Kâğıt". Siteler
 İçinde:
 
 - `css/`: belirteçler (açık ve koyu), temel, parçalar, aygıt çerçeveleri, simge ve ürün vurguları
-- `astro/`: üst ve alt bilgi, form parçaları, iletişim listesi, görsel büyütme (betiği `buyut-istemci.ts`), aygıt çerçevesi, "Açık renk / Koyu renk" düğmesi, "Bağlantıyı kendinize gönderin", simge takımı (`Simge.astro`), "Bu sayfada" listesi (`Icindekiler.astro`) ve dar ekranda kapanan bölüm (`Acilir.astro`)
+- `astro/`: üst ve alt bilgi (isteğe bağlı dil bağlantılarıyla), form parçaları, iletişim listesi, görsel büyütme (betiği `buyut-istemci.ts`), aygıt çerçevesi, tema düğmesi (yazılı ikili ya da tek güneş / ay), ziyaretçinin kaydırdığı şerit (`Serit.astro`), "Bağlantıyı kendinize gönderin", simge takımı (`Simge.astro`), "Bu sayfada" listesi (`Icindekiler.astro`) ve dar ekranda kapanan bölüm (`Acilir.astro`)
 - `form/`: form kuralları, iletişim yolları, Turnstile anahtarı kuralı ve form istemci betiği (TypeScript)
-- `js/`: tema düğmesinin betiği (`tema.js`), boyamadan önce çalışan küçük betik (`tema-erken.js`), bağlantı gönderme (`gonder.js`), bulunulan bölüm (`icindekiler.js`), dar ekranda kapanan bölüm (`acilir.js`) ve yazdırma (`yazdir.js`)
+- `js/`: tema düğmesinin betiği (`tema.js`), şerit (`serit.js`), boyamadan önce çalışan küçük betik (`tema-erken.js`), bağlantı gönderme (`gonder.js`), bulunulan bölüm (`icindekiler.js`), dar ekranda kapanan bölüm (`acilir.js`) ve yazdırma (`yazdir.js`)
 - `metin/`: Türkçe yazım düzeni (`yazimDuzelt`, isteğe bağlı)
 - `yazi/`: IBM Plex yazı yüzleri ve Türkçe alt kümeleri (lisansı yanında)
 - `kimlik.json`: uygulamanın 36 kimlik rengi
 - `tarz.json`: herkese gösterilebilecek ilke cümleleri, renk ve yazı tablosu
 - `docs/`: [tasarım dili](docs/TASARIM-DILI.md) ve [uygulama geçiş planı](docs/UYGULAMA-GECIS.md)
-- `ornek/`: canlı örnek sayfalar. `index.html` bir ürün sayfasıdır (ASDers Çizelge vurgusu, iki satırlı üst bilgi), `asders.html` ASDers sayfasıdır (tek satır). Dosyayı tarayıcıda açmak yeter.
+- `ornek/`: canlı örnek sayfalar. `index.html` bir ürün sayfasıdır (ASDers Çizelge vurgusu, iki satırlı üst bilgi), `asders.html` ASDers sayfasıdır (tek satır; dil bağlantıları, simge tema düğmesi ve şerit). Dosyayı tarayıcıda açmak yeter.
+- [`THIRD-PARTY.md`](THIRD-PARTY.md): başkalarından alınan ya da uyarlanan parçalar ve lisansları
 
 Derleme adımı ve çalışma bağımlılığı yoktur (testte yalnız `@astrojs/compiler` ve `playwright-core`).
 
@@ -22,7 +23,7 @@ Derleme adımı ve çalışma bağımlılığı yoktur (testte yalnız `@astrojs
 Siteler paketi etiketle bağlar:
 
 ```json
-{ "dependencies": { "@asders/tarz": "git+https://github.com/Asders-egitim/asders-tarz.git#v0.5.1" } }
+{ "dependencies": { "@asders/tarz": "git+https://github.com/Asders-egitim/asders-tarz.git#v0.6.0" } }
 ```
 
 Yayımlanmamış bir değişikliği denemek için yan klasörden: `"file:../asders-tarz"`.
@@ -84,6 +85,7 @@ ASDers sayfasında `urun` verilmez ve üst bilgi tek satır olur. Koyu görünü
 | `urun` | `{ ad, adHref, adEtiketi?, menu?, menuAdi?, eylem? }`. İkinci satır. `menuAdi` öntanımı ürünün adı. `eylem` `{ ad, href, tur? }`; `tur` "birincil" (öntanım) ya da "ikincil". |
 | `suAn` | Şu anki yol. Eşleşen bağlantı `aria-current="page"` alır. Ürün sayfasında genel satırın ürün bağlantısı (`urun.adHref`) `aria-current="true"` alır. Menü ögesi `etkin` verirse o belirler (aşağıda). |
 | `eylem-dokunmatik` yuvası | Ürün satırındadır; dokunmatik tablette eylem düğmesinin yerine geçer. |
+| `diller`, `dillerAdi` | İsteğe bağlı dil bağlantıları (aşağıda, "0.5.1’den 0.6.0’a"). Verilmezse çıktı değişmez. |
 | `simge`, `ust-sag` yuvaları | Genel satırdadır (adın önü ve satırın sonu). |
 
 - Satır başına **en çok dört** bağlantı; beşincide derleme kırılır.
@@ -207,7 +209,7 @@ Basınca `navigator.share` varsa paylaşım penceresi açılır. Yoksa, ya da pe
 npm test
 ```
 
-Node 22.18 ya da üstü ve `npm ci` gerekir. Yerleşim ölçüleri (`test/tarayici.test.mjs`) görünmez Chromium ya da kurulu Chrome ile koşar; tarayıcı yoksa yerelde atlanır (`npx playwright-core install chromium`), CI’de atlanmaz. Test açık ve koyu karşıtlık oranlarını, renk ve vurgu kurallarını, CSS’te belirteçsiz renk kalmadığını, tema düğmesini ve betiklerini, Türkçe harf kapsamasını, form kurallarını (`alanHatasi`, `durumKimligi`, `iletisimYollari`), form ve büyütme betiklerini (sahte DOM ile), yazım düzenini, `exports` yollarını, Astro bileşenlerinin derlendiğini ve `UstBilgi` ile `FormKabugu` çıktısını (küçük bir çalışma zamanı taslağıyla çizerek) sınar. Gerçek tarayıcıda üst bilginin yerleşimi ve parçaların tek tarz ölçüleri (kart, başlık boşluğu, geçiş ve basılı hâl, tema düğmesi, simge, içindekiler, dar kapta düğme, tablo, form, yazdırma) ölçülür; sayfa düzenini sitelerin uçtan uca testleri sınar.
+Node 22.18 ya da üstü ve `npm ci` gerekir. Yerleşim ölçüleri (`test/tarayici.test.mjs`) görünmez Chromium ya da kurulu Chrome ile koşar; tarayıcı yoksa yerelde atlanır (`npx playwright-core install chromium`), CI’de atlanmaz. Test açık ve koyu karşıtlık oranlarını, renk ve vurgu kurallarını, CSS’te belirteçsiz renk kalmadığını, tema düğmesini ve betiklerini, Türkçe harf kapsamasını, form kurallarını (`alanHatasi`, `durumKimligi`, `iletisimYollari`), form ve büyütme betiklerini (sahte DOM ile), yazım düzenini, `exports` yollarını, Astro bileşenlerinin derlendiğini ve `UstBilgi` ile `FormKabugu` çıktısını (küçük bir çalışma zamanı taslağıyla çizerek) sınar. Şerit, dil bağlantıları ve simge tema düğmesi sıkı CSP başlığıyla gerçek tarayıcıda (klavye, fare, dokunma, betiksiz, hareketi azalt) sınanır. Gerçek tarayıcıda üst bilginin yerleşimi ve parçaların tek tarz ölçüleri (kart, başlık boşluğu, geçiş ve basılı hâl, tema düğmesi, simge, içindekiler, dar kapta düğme, tablo, form, yazdırma) ölçülür; sayfa düzenini sitelerin uçtan uca testleri sınar.
 
 ## Türkçe yazı yüzü alt kümeleri
 
@@ -412,7 +414,66 @@ import Acilir from "@asders/tarz/astro/Acilir.astro";
 
 **Yeni adlar:** `Acilir.astro`, `js/acilir.js`; `.as-acilir`, `.as-acilir__dugme`, `.as-acilir__soz`, `.as-acilir__govde`, `.as-ustbilgi__sag`, `.as-tema__yuz`, `.as-tema__simge`, `.as-tema__uzun`, `.as-tema__kisa`, `.as-bolunmez`, `.as-urun-adi`, `.as-baski-kunye`; simgeler `gunes`, `ay`; `AltBilgi` `baski`; `TemaDugmesi` `acikKisa`, `koyuKisa`.
 
-## 0.6.0 için
+## 0.5.1’den 0.6.0’a
+
+Üç yeni, **isteğe bağlı** parça: simge tema düğmesi, dil bağlantıları, şerit. Etiketi `#v0.6.0` yapmak tek başına görünüşü değiştirmez. Kurallar: [tasarım dili, bölüm 11 ve 14](docs/TASARIM-DILI.md).
+
+```astro
+---
+import UstBilgi from "@asders/tarz/astro/UstBilgi.astro";
+import AltBilgi from "@asders/tarz/astro/AltBilgi.astro";
+import TemaDugmesi from "@asders/tarz/astro/TemaDugmesi.astro";
+import Serit from "@asders/tarz/astro/Serit.astro";
+import type { Dil } from "@asders/tarz/astro/diller.ts";
+
+/* Yalnız bu sayfanın çevirisi olan diller. Liste boşsa hiçbir şey çizilmez. */
+const diller: Dil[] = [
+  { kisa: "TR", ad: "Türkçe", href: "/tr/", hreflang: "tr", acik: true },
+  { kisa: "EN", ad: "English", href: "/en/", hreflang: "en" },
+  { kisa: "DE", ad: "Deutsch", href: "/de/", hreflang: "de" },
+];
+---
+
+<UstBilgi genel={genel} suAn={suAn} diller={diller} dillerAdi="Dil">
+  <TemaDugmesi slot="ust-sag" bicim="simge" koyu="Koyu renk" />
+</UstBilgi>
+
+<div class="as-sayfa">
+  <h2 class="as-gorunmez">Ürünler</h2>
+  <Serit ad="Ürünler" kimlik="urunler" slaytlar={["ASDers Çizelge", "Sırada"]}>
+    <Fragment slot="slayt-1">
+      <h3>ASDers Çizelge</h3>
+      <div data-serit-tutma><!-- canlı ders ızgarası --></div>
+    </Fragment>
+    <Fragment slot="slayt-2"><h3>Sırada</h3></Fragment>
+  </Serit>
+</div>
+
+<AltBilgi sutunlar={sutunlar} telif="© 2026 ASDers" diller={diller} dillerAdi="Dil seçimi">
+  <TemaDugmesi slot="tema" />
+</AltBilgi>
+```
+
+| `Serit` özelliği | Anlamı |
+|---|---|
+| `ad` | Bölümün ekran okuyucudaki adı (zorunlu). |
+| `slaytlar` | 1-4 ad; düğmelerin sözü. İçerikler sırayla `slayt-1` … `slayt-4` yuvalarına. Boş yuva derlemeyi kırar. |
+| `kimlik` | Bölümün `id`’si ve slayt kimliklerinin başı (öntanım `as-serit`). |
+| `kendiliginden` | Öntanım `false`. 8 saniyede bir kayar; fare, odak, dokunuşta kalıcı durur; hareketi azaltta başlamaz. |
+| `sozler` | `karusel` ("kayan şerit"), `slayt`, `secici` ("Slayt seçin"), `yol` ("Yana kaydırılan slaytlar"), `durdur`, `durdu`. |
+| `class` | Sitenin sınıfı. |
+
+**Sitede dikkat edilecekler:**
+
+- Şeridi `.as-sayfa` içine koyun. Slaytlar kart görünüşündedir; içine bir kart daha koymayın. Kenarda görünen pay ve iç boşluk `--as-serit-gorunen`, `--as-serit-ara`, `--as-serit-ic` ile okunur.
+- Canlı ızgaranın sarmalına `data-serit-tutma` yazın; yoksa parmakla ızgaranın üstünden kaydırmak ürünü değiştirir. (`[draggable="true"]`, `role="grid"` ve `role="slider"` ögelerinde kendiliğinden geçerlidir.) Sahnenin ölçülerini pencereye değil kutusuna (`@container`) bağlayın: slayt pencereden dardır.
+- Simge biçimi yalnız üst bilgide kullanılır. O sayfada "Koyu renk" adlı iki düğme olur (üstte simge, altta yazılı): uçtan uca testte `page.locator("header")` ya da `page.locator("footer")` içinden seçin.
+- Dil bağlantılarıyla üst bilgide simge biçimini kullanın; yazılı ikili ile de taşma olmaz ama üst bilgi uzar.
+- Başka dilde: `TemaDugmesi` `acik`, `koyu`, `ad`; `Serit` `sozler`; `UstBilgi` / `AltBilgi` `dillerAdi` (ikisine farklı ad), `menuAdi`, `ad`; `Buyut` sözleri ve `yerel` ("en", "de": erişilebilir addaki küçük harf kuralı); `BaglantiGonder` `sozler` (yeni `konu`) ve `metin`.
+
+**Yeni adlar:** `Serit.astro`, `Diller.astro`, `diller.ts`, `js/serit.js`; `.as-serit`, `.as-serit__secici`, `.as-serit__dugme`, `.as-serit__durdur`, `.as-serit__yol`, `.as-serit__slayt`, `.as-diller`, `.as-diller--uzun`, `.as-altbilgi__diller`, `.as-tema-simge`; `data-serit-tutma`; `TemaDugmesi` `bicim`; `UstBilgi` ve `AltBilgi` `diller`, `dillerAdi`; `Buyut` `yerel`; `BaglantiGonder` `sozler.konu`.
+
+## Sonraki sürüm için
 
 - Türkçe alt küme yazı yüzlerinin ön yüklenmesi canlıda ölçülecek; sonuç bu dosyadaki öneriyi doğrular ya da değiştirir.
 

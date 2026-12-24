@@ -31,7 +31,7 @@ Dar kesim (IBM Plex Sans Condensed, `--as-yazi-dar`) üçüncü bir ses değildi
 
 ### Tek hareket
 
-Kendiliğinden oynayan şey yoktur. Sayfada tek orkestra anı olur ve onu okur bir düğmeye basarak başlatır. Gerisi yalnız dokunulunca cevap verir: renk, zemin ve kenar 150 ms’de döner. Hareketi azalt ayarı hepsini durdurur.
+Kendiliğinden oynayan şey yoktur. Sayfada tek orkestra anı olur ve onu okur bir düğmeye basarak başlatır. Gerisi yalnız dokunulunca cevap verir: renk, zemin ve kenar 150 ms’de döner. Hareketi azalt ayarı hepsini durdurur. Ürün şeridi bu kurala uyar: ziyaretçi kaydırmadan yerinden oynamaz (bölüm 14).
 
 - Böyle yapılır: "Dersleri yerleştir" düğmesine basılınca kutular yerine oturur.
 - Böyle yapılmaz: sayfa açılır açılmaz başlayan ve dönüp duran bir animasyon.
@@ -187,7 +187,10 @@ Kaynak `css/belirtec.css`. Bu tablo ondan üretildi. Kullanan taraf ham değeri 
 | `.as-adimlar` | Gerçek bir sıra | Sırasız özellik listesi |
 | `.as-ekran` | Gerçek uygulama görüntüsü ve sözü | Stok çizim, küçültülmüş tam ekran |
 | `.as-gorsel--yumusat` | Koyu görünümde göz alan, açık zeminli ekran görüntüsü (bölüm 11) | Her görsele; fotoğrafa, simgeye |
-| `.as-tema` (`TemaDugmesi.astro`) | "Açık renk" / "Koyu renk" seçimi: alt bilgide ve her genişlikte üst bilgide, aynı bölmeli parça | Tek başına simge olarak |
+| `.as-tema` (`TemaDugmesi.astro`) | "Açık renk" / "Koyu renk" seçimi: alt bilgide hep bu biçim; dil bağlantısı olmayan sitede üst bilgide de | Dil bağlantılarıyla aynı üst bilgide (yer kalmaz) |
+| `.as-tema-simge` (`TemaDugmesi.astro` `bicim="simge"`) | Yalnız üst bilgide: tek güneş / ay düğmesi | Alt bilgide ve sayfa içinde (orada yazılı ikili) |
+| `.as-diller` (`Diller.astro`; `UstBilgi` ve `AltBilgi` `diller`) | Dil bağlantıları: üstte "TR EN DE", altta tam adlar (bölüm 14) | Bayrak, açılır liste; çevirisi olmayan sayfaya bağlantı |
+| `.as-serit` (`Serit.astro`) | Ziyaretçinin kaydırdığı şerit: en çok dört slayt, her birine adlı düğme (bölüm 14) | Afiş; okunması şart olan bilgiyi ikinci slayta saklamak |
 | `.as-acilir` (`Acilir.astro`), `details.as-acilir` | Tek açılır bölüm biçimi (oklu satır): dar ekranda uzayan yardımcı bilgi; açıkken adı "gizle" biçimine döner | Herkesin okuması gereken bilgiyi saklamak; düğme kılığında "+" |
 | `.as-bolunmez` | Cümle ve başlık içinde marka ve ürün adı satır ortasında bölünmesin | Uzun sözler (dar ekranda taşar) |
 | `.as-aygit` (`--ekran`, `--telefon`, `--kagit`; `Aygit.astro`) | Ürünü aygıtın içinde göstermek (bölüm 10) | Süs olarak, metnin ya da formun çevresinde |
@@ -211,10 +214,11 @@ Kaynak `css/belirtec.css`. Bu tablo ondan üretildi. Kullanan taraf ham değeri 
 | Ad | Serif 600, **21 px**, mürekkep; tek satırlı üst bilgideki "ASDers" ile aynı boy, aynı yer | Sans 700, 24 px (dar ekranda 21), vurgu |
 | Bağlantı | 18 px, 400; geçerli olan 600 ve alttan 3 px çizili | 18 px, 500; geçerli olan 600 ve vurgu çizgisi |
 | Satır | **44 px**; geniş ekranda üstünde 8 px (tek satırlı üst bilgiyle aynı taban çizgisi) | 60 px (dar ekranda ad 36 + menü 44) ve 3 px vurgu çizgisi |
-| Sağ uç | Tema düğmesi (her genişlikte) | Tek eylem düğmesi; dokunmatik tablette gönderme düğmesi; 356-575 px’te ürün adının sağında tema düğmesi |
+| Sağ uç | Dil bağlantıları (verildiyse) ve tema düğmesi, her genişlikte | Tek eylem düğmesi; dokunmatik tablette gönderme düğmesi; 356-575 px’te ürün adının sağında dil bağlantıları ve tema düğmesi |
 
 - Ölçülen toplam boy: 1366 ve 820’de 116 px, 390 ve 360’ta 128, 320’de 164. Sınırlar: 120, 128 (390), 132 (360), 176 (320). Tek satırlı üst bilgi: 61 px; 576 px’ten dar ekranda 89 (ad ve tema düğmesi üstte, menü altında).
-- **Tema düğmesi kaybolmaz.** 64rem ve üstünde "Açık renk / Koyu renk"; altında (büyütme dahil) güneş / ay ve "Açık" / "Koyu". Genel satırın sağındadır; 356-575 px’te ürün sayfasında genel satırda yer olmadığı için ürün adının sağına iner.
+- **Tema düğmesi kaybolmaz.** Yazılı biçimde 64rem ve üstünde "Açık renk / Koyu renk"; altında (büyütme dahil) güneş / ay ve "Açık" / "Koyu". Simge biçimi her genişlikte aynıdır. Genel satırın sağındadır; 356-575 px’te ürün sayfasında genel satırda yer olmadığı için ürün adının sağına iner.
+- **Dil bağlantıları** tema düğmesinin solundadır ve onunla birlikte taşınır. Simge düğmesiyle üst bilginin boyu ölçülen genişliklerde değişmez; tek ayrık durum ürün sayfasında 356 px dolayıdır: ürün adının yanında yer kalmaz, öbek ikinci satıra iner (128 yerine 164 px).
 - 360 px’te ad ile "Ürünler", "Biz kimiz", "İletişim" tek satırdır. Sığmayan menü adın altına iner ve sarar: kesilmez, kaymaz, yana taşmaz.
 - 32rem’den dar ekranda ürün adının 44 px’lik bağlantı kutusu 4 px üstteki satıra, 12 px menünün iç boşluğuna biner (yazılar binmez). Adın tek başına kalan basma payı 32 px’tir.
 - Fareli ekranda 448 px ve üstünde (büyük yakınlaştırma) eylem düğmesi görünür, sığmazsa alt satıra iner.
@@ -260,7 +264,7 @@ Bordo elendi: kırmızıya yakın durur ve hata gibi okunabilir.
 
 ## 8. Kaçınılacaklar
 
-- Dönen afiş
+- Kendiliğinden dönen afiş (ziyaretçinin kaydırdığı ürün şeridi afiş değildir: bölüm 14)
 - Geçişli zemin
 - Stok çizim
 - Logo duvarı
@@ -269,7 +273,7 @@ Bordo elendi: kırmızıya yakın durur ve hata gibi okunabilir.
 - Sohbet balonu
 - Gizli menü
 - Büyük harfli etiket
-- Sözsüz simge, sözsüz ok düğmesi
+- Sözsüz simge (tek istisna üst bilgideki güneş / ay tema düğmesi), sözsüz ok düğmesi
 - Kaydırınca beliren bölüm, yükselen kart
 
 ## 9. Ekran görüntüsü kırpım kuralı
@@ -308,7 +312,8 @@ Bordo elendi: kırmızıya yakın durur ve hata gibi okunabilir.
 - **Kimlik renkleri** değişmez: bir öğretmenin rengi her yerde aynıdır ve üstündeki yazı her iki görünümde koyudur.
 - **Görseller:** varsayılan olarak dokunulmaz. Göz alan açık bir ekran görüntüsüne `as-gorsel--yumusat` verilir: süzgeçsiz, ince kenar ve hafif karışma.
 - **Yazdırma** her zaman açık renktir. **Zorlanmış renklerde** (Windows karşıtlık temaları) sistem renkleri geçerlidir; seçili seçenek dolu kalır.
-- **Düğme:** iki seçenek de yazıyla yan yana duran tek bölmeli parça; geçerli olan mürekkep dolu ve ✓ ile işaretli. Üstte ve altta aynıdır. Üst bilgide yer daralınca ✓ yerine güneş / ay gelir, sözler "Açık" / "Koyu" olur (ekran okuyucuda tam ad). Rengi hep mürekkeptir. Tek bir aç-kapa düğmesi seçilmedi: üstünde "Koyu renk" yazan düğmenin şimdiki hâli mi yapılacak işi mi söylediği anlaşılmaz. Basma hedefi 44 px (görünen kutu 36); betik yoksa hiç görünmez.
+- **Düğme, yazılı biçim:** iki seçenek de yazıyla yan yana duran tek bölmeli parça; geçerli olan mürekkep dolu ve ✓ ile işaretli. Alt bilgide hep budur. Üst bilgide yer daralınca ✓ yerine güneş / ay gelir, sözler "Açık" / "Koyu" olur (ekran okuyucuda tam ad). Rengi hep mürekkeptir. Üstünde söz yazan tek bir aç-kapa düğmesi seçilmedi: "Koyu renk" yazan düğmenin şimdiki hâli mi yapılacak işi mi söylediği anlaşılmaz. Basma hedefi 44 px (görünen kutu 36); betik yoksa hiç görünmez.
+- **Düğme, simge biçimi (yalnız üst bilgi):** tek düğme, güneş ya da ay. Sözsüz simge kuralının tek istisnasıdır: sitenin sahibi istedi, güneş / ay herkesin tanıdığı bir işarettir ve aynı sayfanın altında yazılı ikili durur. Çizim şimdiki hâli gösterir (açıkta güneş, koyuda ay); adı sabittir ("Koyu renk"), durumu `aria-pressed` söyler, `title` aynı sözü gösterir. 44 px hedef, görünen kutu 36; güneşten aya geçiş yalnız hareket azaltılmamış makinede. Aynı sayfadaki iki biçim eşzamanlıdır.
 - Böyle yapılır: kendi stilinizde `var(--as-kagit)` ve `var(--as-metin)`.
 - Böyle yapılmaz: `background: #fff` (koyuda beyaz ada kalır); `@media (prefers-color-scheme: dark)`.
 
@@ -332,9 +337,31 @@ Bordo elendi: kırmızıya yakın durur ve hata gibi okunabilir.
 
 ## 13. Simge
 
-Tek takım: Lucide (ISC; lisans `astro/LUCIDE-LISANS.txt`), yalnız on dört çizim pakete gömülüdür (`astro/simgeler.ts`); çalışma zamanı bağımlılığı yoktur. Uygulama da Lucide kullanır.
+Tek takım: Lucide (ISC; lisans `astro/LUCIDE-LISANS.txt`), yalnız on dört çizim pakete gömülüdür (`astro/simgeler.ts`); çalışma zamanı bağımlılığı yoktur. Uygulama da Lucide kullanır. Takımın dışında tek çizim vardır: simge tema düğmesinin güneş-ayı (web.dev "theme switch", Apache-2.0; `THIRD-PARTY.md`).
 
 - 24 px, çizgi 2 px, `currentColor`, `aria-hidden="true"`; **hep sözün solunda**, 8 px boşluk.
-- **Sözsüz simge yoktur.** Anlamı söz taşır; simge yalnız yerini buldurur.
+- **Sözsüz simge yoktur.** Anlamı söz taşır; simge yalnız yerini buldurur. **Tek istisna** üst bilgideki tema düğmesidir (bölüm 11); başka hiçbir simge sözsüz bırakılmaz, şeridin düğmeleri de ürün adıyla yazılır.
 - Yeri azdır: özet kutuları, "Büyüt", iletişim yolları, not başı, eylem düğmesi. Başlık dizisine ve menüye süs diye konmaz.
 - Takım: yazıcı, telefon, bilgisayar, kilit, takvim, posta, indir, büyüt, onay, bilgi, dış bağlantı, ok, güneş, ay. Yeni çizim ancak söz yetmiyorsa eklenir.
+
+## 14. Şerit ve dil bağlantıları
+
+### Şerit (`Serit.astro`)
+
+Ürünler yana kayar ve kaydıran ziyaretçidir. Yapı W3C APG karusel kalıbıdır; kaydırmayı tarayıcı yapar (`scroll-snap`), kütüphane yoktur.
+
+- **Denetim adlı düğmelerdir:** slayt başına bir düğme, görünen işaretli (seçili zemin ve 3 px vurgu). Sözsüz ok, nokta ve sayaç yoktur.
+- Sıradaki slaytın yalnız kenarı görünür (16 px; 40rem ve üstünde 24). Slaytın iç boşluğu kenardan dar olamaz: kesik harf görünmez.
+- Slaytın içindeki iş şeridi oynatmaz: ok tuşu, fare sürüklemesi ve `data-serit-tutma` taşıyan bölümden (canlı ders ızgarası) başlayan parmak. Odak şeridin kendisindeyken ← → Home End slayt değiştirir. Dikey kaydırma hep sayfanındır.
+- **Kendiliğinden kayma öntanım kapalıdır** ve açmak sitenin sahibinin kararıdır. Açılırsa (`kendiliginden`) 8 saniyede bir kayar; fare, odak ya da dokunuşta kalıcı durur, görünür "Durdur" düğmesi vardır, hareketi azaltta hiç başlamaz. O sitede "Siz dokunmadan sayfada hiçbir şey oynamaz" sözü (`tarz.json`) kullanılmaz.
+- Betik yoksa düğmeler görünmez, slaytlar yana kaydırılır ve hepsi okunur. Kâğıda bütün slaytlar alt alta basılır.
+- Şerit başlık yazmaz: sayfanın başlık sırasını site kurar (slaytın başlığı ya da şeridin üstündeki `h2`).
+- Böyle yapılır: iki slayt, iki ürün adı yazan iki düğme.
+- Böyle yapılmaz: yarım harfleri görünen sıradaki kart; kendiliğinden dönen afiş.
+
+### Dil bağlantıları (`Diller.astro`)
+
+- Üst bilgide üç düz bağlantı, "TR EN DE"; alt bilgide tam adlar, kendi dillerinde. Bayrak, küre simgesi ve açılır liste yoktur.
+- Her bağlantı `lang` ve `hreflang` taşır; açık olan `aria-current="true"`, kalın ve altı çizili. Hedef 44 px.
+- Çevirisi olmayan sayfaya bağlantı verilmez: o dil listeye konmaz. Diller açılmadan liste verilmez.
+

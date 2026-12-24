@@ -18,7 +18,7 @@ interface Props {
   dil?: string;
   class?: string;
   /** Görünen sözler. */
-  sozler?: Partial<Record<"dugme" | "grup" | "whatsapp" | "eposta" | "kopyala" | "kopyalandi" | "elle" | "adres" | "onceAdres" | "sonraAdres", string>>;
+  sozler?: Partial<Record<"dugme" | "grup" | "whatsapp" | "eposta" | "kopyala" | "kopyalandi" | "elle" | "adres" | "onceAdres" | "sonraAdres" | "konu", string>>;
 }
 
 const { adres: verilen, kisaAdres, baslik, metin, birincil = false, class: sinif, sozler = {} } = Astro.props;
@@ -38,9 +38,10 @@ const {
   adres: adresSozu = "Bağlantı adresi",
   onceAdres = "ya da bilgisayarınızda",
   sonraAdres = "yazın",
+  konu = "Bağlantı",
 } = sozler;
 const whatsappAdresi = `https://wa.me/?text=${encodeURIComponent(ileti)}`;
-const epostaAdresi = `mailto:?subject=${encodeURIComponent(ad || "Bağlantı")}&body=${encodeURIComponent(ileti)}`;
+const epostaAdresi = `mailto:?subject=${encodeURIComponent(ad || konu)}&body=${encodeURIComponent(ileti)}`;
 const dugmeSinifi = ["as-dugme", "as-dugme--buyuk", { "as-dugme--birincil": birincil }];
 ---
 

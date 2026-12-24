@@ -6,6 +6,11 @@
 // Alt bilgi her sayfada olduğu için yazdırma betiğini (js/yazdir.js) de o yükler. `baski`: yazdırmada alt bilgi
 // basılmaz; sayfanın sonunda yalnız site adresi ve e-posta kalır (ekranda görünmez). Adresler çağrıdan gelir,
 // pakette yazılmaz.
+// `diller` (isteğe bağlı): tam adlarla dil bağlantıları ("Türkçe", "English", "Deutsch"); verilmezse hiçbir şey
+// değişmez.
+import Diller from "./Diller.astro";
+import type { Dil } from "./diller.ts";
+
 interface Baglanti {
   ad: string;
   href: string;
@@ -18,9 +23,12 @@ interface Props {
   ad?: string;
   /** Kâğıdın sonuna basılacak künye: site adresi ve e-posta. Verilmezse hiçbir şey basılmaz. */
   baski?: { adres?: string; eposta?: string } | undefined;
+  diller?: Dil[] | undefined;
+  /** Dil gezintisinin ekran okuyucudaki adı; üst bilgidekinden ("Dil") farklı olmalıdır. */
+  dillerAdi?: string;
 }
 
-const { sutunlar, telif, ad = "Alt bilgi", baski } = Astro.props;
+const { sutunlar, telif, ad = "Alt bilgi", baski, diller = [], dillerAdi = "Dil seçimi" } = Astro.props;
 const kunye = [baski?.adres, baski?.eposta].filter((s): s is string => Boolean(s));
 ---
 
@@ -45,6 +53,7 @@ const kunye = [baski?.adres, baski?.eposta].filter((s): s is string => Boolean(s
         ))
       }
     </nav>
+    {diller.length > 0 && <Diller liste={diller} ad={dillerAdi} class="as-altbilgi__diller" uzun />}
     {
       Astro.slots.has("tema") && (
         <div class="as-altbilgi__tema">

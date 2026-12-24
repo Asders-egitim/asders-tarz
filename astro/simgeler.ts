@@ -1,6 +1,6 @@
 // Paketin simge takımı: Lucide (ISC; lisans metni yanında, LUCIDE-LISANS.txt) çizimlerinden yalnız gerekenler,
 // 24×24'lük kutuda yol (`d`) olarak. Çalışma zamanı bağımlılığı yoktur; rect, circle ve line şekilleri yola
-// çevrildi. Yeni simge eklemeden önce docs/TASARIM-DILI.md "Simge" bölümüne bakın: sözsüz simge olmaz.
+// çevrildi. Yeni simge eklemeden önce docs/TASARIM-DILI.md "Simge" bölümüne bakın: sözsüz simge olmaz (tek istisna tema düğmesi).
 export const SIMGELER = {
   // printer
   yazici: [

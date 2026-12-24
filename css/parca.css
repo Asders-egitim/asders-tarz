@@ -3,6 +3,8 @@
 
 /* Her kontrol aynı hızda cevap verir (150 ms; hareketi azaltta 0). Bağlantılar temel.css'te, düğme aşağıda. */
 .as-tema__yuz,
+.as-diller a,
+.as-serit__dugme,
 .as-sss summary,
 .as-acilir__dugme,
 details.as-acilir > summary,
@@ -1092,7 +1094,7 @@ details.as-acilir > summary,
 
 /* ------------------------------------------------------------------ tema düğmesi */
 
-/* "Açık renk" / "Koyu renk" (astro/TemaDugmesi.astro, js/tema.js): her yerde aynı bölmeli parça. Geçerli seçenek dolu
+/* "Açık renk" / "Koyu renk" (astro/TemaDugmesi.astro yazılı biçim, js/tema.js): her yerde aynı bölmeli parça. Geçerli seçenek dolu
    ve ✓ ile işaretlidir; rengi hep mürekkeptir (ürün vurgusu değil). Basma hedefi (düğme) 44 px'tir; görünen kutu
    36 px'tir (--tema-ust, --tema-alt kadar içeride). Betik yoksa `hidden` kalır: çalışmayan düğme gösterilmez. */
 .as-tema {
@@ -1288,6 +1290,308 @@ details.as-acilir > summary,
   display: flex;
   flex-wrap: wrap;
   padding-bottom: var(--as-bosluk-5);
+}
+
+/* ------------------------------------------------------------------ tema düğmesi: simge biçimi */
+
+/* Tek güneş / ay düğmesi (TemaDugmesi `bicim="simge"`): tasarım dilinde sözsüz simgenin tek istisnası. 44 px; adı
+   `aria-label` ve `title` taşır, durumu `aria-pressed`. Betik yoksa görünmez; betik bağlanana dek yeri ayrılır,
+   üst bilgi sonradan oynamaz. */
+.as-tema-simge {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--as-kose-md);
+  background: none;
+  color: var(--as-metin);
+  cursor: pointer;
+  isolation: isolate;
+}
+
+/* Basma hedefi 44 px; görünen kutu yazılı ikilininki gibi 36 px’tir ve üst bilginin kenarına değmez. */
+.as-tema-simge::before {
+  content: "";
+  position: absolute;
+  inset: 0.25rem;
+  z-index: -1;
+  border: 1px solid var(--as-kenar);
+  border-radius: var(--as-kose-md);
+  background: var(--as-kagit);
+  transition: background-color var(--as-sure-hizli) var(--as-yay);
+}
+
+.as-tema-simge[hidden] {
+  display: none;
+}
+
+@media (scripting: enabled) {
+  .as-tema-simge[hidden] {
+    display: inline-grid;
+    visibility: hidden;
+  }
+}
+
+.as-tema-simge:hover::before {
+  background: var(--as-vurgu-zemin);
+}
+
+.as-tema-simge:active::before {
+  background: var(--as-cizgi-ince);
+}
+
+/* Güneş-ay: web.dev "theme switch" çiziminden uyarlandı (Apache-2.0, THIRD-PARTY.md). Açıkta güneş ve ışınları;
+   koyuda ışınlar söner, güneş büyür ve bir daire onu ısırıp hilal yapar. Isırık, kimlik istemeyen bir maskedir
+   (4,5 rem’lik karonun ortasındaki boşluk); yalnız yeri değişir. */
+.as-tema-simge__cizim {
+  --tema-sure: calc(var(--as-sure) * 2);
+
+  display: grid;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.as-tema-simge__cizim > svg {
+  grid-area: 1 / 1;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.as-tema-simge__gunes {
+  -webkit-mask-image: radial-gradient(circle, transparent 0.359rem, currentColor 0.391rem);
+  mask-image: radial-gradient(circle, transparent 0.359rem, currentColor 0.391rem);
+  -webkit-mask-size: 4.5rem 4.5rem;
+  mask-size: 4.5rem 4.5rem;
+  -webkit-mask-position: -0.75rem -1.625rem;
+  mask-position: -0.75rem -1.625rem;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+@media screen {
+  :root[data-tema="koyu"] .as-tema-simge__gunes {
+    -webkit-mask-position: -1.1875rem -1.625rem;
+    mask-position: -1.1875rem -1.625rem;
+    transform: scale(1.75);
+  }
+
+  :root[data-tema="koyu"] .as-tema-simge__isinlar {
+    opacity: 0;
+    transform: rotate(-25deg);
+  }
+}
+
+/* Geçiş yalnız hareketi azaltmamış makinede. */
+@media (prefers-reduced-motion: no-preference) {
+  .as-tema-simge__gunes {
+    transition:
+      transform var(--tema-sure) var(--as-yay),
+      -webkit-mask-position var(--tema-sure) var(--as-yay),
+      mask-position var(--tema-sure) var(--as-yay);
+  }
+
+  .as-tema-simge__isinlar {
+    transition:
+      transform var(--tema-sure) var(--as-yay),
+      opacity var(--tema-sure) var(--as-yay);
+  }
+}
+
+/* ------------------------------------------------------------------ dil bağlantıları */
+
+/* astro/Diller.astro: "TR EN DE" (üst bilgi) ya da tam adlar (alt bilgi). Düz bağlantılar, 44 px; açık olan kalın
+   ve altı 3 px çizili (renge bağlı değil). */
+.as-diller ul {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.as-diller li {
+  margin: 0;
+}
+
+.as-diller a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border-radius: var(--as-kose-md);
+  color: var(--as-metin);
+  font-size: var(--as-boy-3);
+  font-weight: 500;
+  text-decoration: none;
+  text-underline-offset: 0.4em;
+}
+
+.as-diller a:hover {
+  background: var(--as-vurgu-zemin);
+  color: var(--as-metin);
+}
+
+.as-diller a[aria-current="true"] {
+  font-weight: 700;
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--as-hat-secili);
+}
+
+/* Üst bilgide dil bağlantıları ile düğme bir öbektir; kendi satırına inerse de sağda durur. */
+.as-ustbilgi__sag:has(> .as-diller) {
+  justify-content: flex-end;
+  gap: 0 var(--as-bosluk-1);
+}
+
+/* Alt bilgide tam adlar, sütunlarla aynı sol kenarda. */
+.as-altbilgi__diller {
+  padding-bottom: var(--as-bosluk-4);
+}
+
+.as-altbilgi__diller ul {
+  column-gap: var(--as-bosluk-5);
+}
+
+.as-altbilgi__diller a {
+  justify-content: flex-start;
+}
+
+/* ------------------------------------------------------------------ şerit */
+
+/* Ziyaretçinin kaydırdığı şerit (astro/Serit.astro, js/serit.js). Sıradaki slaytın yalnız kenarı görünür
+   (--as-serit-gorunen); slaytın iç boşluğu ondan dar olamaz, böylece kenarda kesik harf kalmaz. Sayfa genişliğindeki
+   bir kabın içine konur (`.as-sayfa`). */
+.as-serit {
+  --as-serit-gorunen: var(--as-bosluk-4);
+  --as-serit-ara: var(--as-bosluk-2);
+  --as-serit-ic: var(--as-bosluk-4);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--as-bosluk-3);
+}
+
+@media (min-width: 40rem) {
+  .as-serit {
+    --as-serit-gorunen: var(--as-bosluk-5);
+    --as-serit-ara: var(--as-bosluk-3);
+    --as-serit-ic: var(--as-bosluk-5);
+  }
+}
+
+.as-serit__secici {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--as-bosluk-2);
+}
+
+.as-serit__secici[hidden],
+.as-serit__dugme[hidden] {
+  display: none;
+}
+
+/* Betik bağlanana dek düğmelerin yeri ayrılır: altındaki slayt sonradan aşağı kaymaz. */
+@media (scripting: enabled) {
+  .as-serit__secici[hidden] {
+    display: flex;
+    visibility: hidden;
+  }
+}
+
+/* Adlı düğme: görünen slaytınki seçili zeminli, altı 3 px vurgu. */
+.as-serit__dugme {
+  min-height: 2.75rem;
+  padding: var(--as-bosluk-1) var(--as-bosluk-4);
+  border: 1px solid var(--as-kenar);
+  border-bottom-width: var(--as-hat-secili);
+  border-radius: var(--as-kose-md);
+  background: var(--as-kagit);
+  color: var(--as-metin);
+  font-family: var(--as-yazi-arac);
+  font-size: var(--as-boy-3);
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+/* Seçili olmayanın alt kenarı da 1 px görünür (3 px’lik yerin kalanı zemin): seçim kalınlıktan okunur. */
+.as-serit__dugme:not([aria-current="true"]) {
+  border-bottom-width: 1px;
+  margin-block-end: calc(var(--as-hat-secili) - 1px);
+}
+
+.as-serit__dugme:hover {
+  background: var(--as-vurgu-zemin);
+}
+
+.as-serit__dugme:active {
+  background: var(--as-cizgi-ince);
+}
+
+.as-serit__dugme[aria-current="true"] {
+  border-color: var(--as-vurgu);
+  background: var(--as-vurgu-zemin);
+}
+
+/* Durduktan sonra yerinde kalır ve durduğunu söyler. */
+.as-serit__durdur[aria-disabled="true"] {
+  color: var(--as-soluk);
+  cursor: default;
+}
+
+.as-serit__yol {
+  position: relative; /* slaytların offsetLeft’i buradan ölçülür */
+  display: flex;
+  gap: var(--as-serit-ara);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+}
+
+.as-serit__yol:focus-visible {
+  border-radius: var(--as-kose-lg);
+}
+
+/* Betiksizken kaydırma çubuğu kalır (şeridin yana kaydığını o söyler); betikle adlı düğmeler vardır. */
+.as-serit[data-hazir] .as-serit__yol {
+  scrollbar-width: none;
+}
+
+.as-serit__slayt {
+  flex: 0 0 calc(100% - var(--as-serit-gorunen) - var(--as-serit-ara));
+  min-width: 0;
+  padding: var(--as-serit-ic) max(var(--as-serit-ic), var(--as-serit-gorunen));
+  overflow: clip;
+  border: 1px solid var(--as-cizgi);
+  border-radius: var(--as-kose-lg);
+  background: var(--as-kart-zemin, var(--as-kagit));
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* Son slayt sona yaslanır: bu kez öncekinin kenarı solda görünür. */
+.as-serit__slayt:last-child {
+  scroll-snap-align: end;
+}
+
+.as-serit__slayt:only-child {
+  flex-basis: 100%;
+}
+
+/* İçerideki kaydırma kutusu ucuna gelince şeridi sürüklemez. */
+.as-serit__slayt * {
+  overscroll-behavior-x: contain;
+}
+
+/* Canlı örnek: buradan başlayan parmak sayfayı dikey kaydırır ve yakınlaştırır, şeridi oynatmaz. İçindeki kendi
+   yana kayan kutular yine kayar. */
+.as-serit__slayt :is([data-serit-tutma], [role="grid"], [role="slider"], [draggable="true"]) {
+  touch-action: pan-y pinch-zoom;
 }
 
 /* ------------------------------------------------------------------ alt bilgi */
@@ -2095,6 +2399,16 @@ select.as-girdi {
     border: 1px solid CanvasText;
   }
 
+  .as-tema-simge::before,
+  .as-serit__dugme,
+  .as-serit__slayt {
+    border-color: ButtonText;
+  }
+
+  .as-serit__dugme[aria-current="true"] {
+    border-color: Highlight;
+  }
+
   /* Seçili tema seçeneği dolu kalır (birincil düğmedeki gibi). */
   .as-tema::before {
     border-color: ButtonText;
@@ -2151,9 +2465,21 @@ select.as-girdi {
   .as-dugme,
   .as-dugmeler,
   .as-tema,
+  .as-tema-simge,
   .as-altbilgi__tema,
+  .as-serit__secici,
   .as-buyut__soz {
     display: none;
+  }
+
+  /* Şeridin bütün slaytları alt alta basılır. */
+  .as-serit__yol {
+    display: block;
+    overflow: visible;
+  }
+
+  .as-serit__slayt + .as-serit__slayt {
+    margin-top: var(--as-bosluk-4);
   }
 
   /* Görsel, kart ve tablo satırı iki sayfaya bölünmez; başlık metninden kopmaz. */

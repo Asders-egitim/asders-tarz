@@ -33,12 +33,14 @@ interface Props {
   gercekBoy?: string;
   /** Dokunmatik cihazda düğmelerin yanında yazar. */
   kaydirSozu?: string;
+  /** Sözlerin dili (BCP 47): erişilebilir adda eylem sözü bu dilin kuralıyla küçültülür. Öntanım "tr". */
+  yerel?: string;
 }
 
 const { href, ad, alt, width, height, etiket, buyut = "Büyüt", kapat = "Kapat" } = Astro.props;
 const { sigdir = "Sığdır", gercekBoy = "Gerçek boy", kaydirSozu = "Parmağınızla kaydırın" } = Astro.props;
-const { tamaminiGor = "Tamamını gör" } = Astro.props;
-const adlandir = (soz: string): string => `${ad}: ${soz.toLocaleLowerCase("tr")}`;
+const { tamaminiGor = "Tamamını gör", yerel = "tr" } = Astro.props;
+const adlandir = (soz: string): string => `${ad}: ${soz.toLocaleLowerCase(yerel)}`;
 const baglantiAdi = etiket ?? adlandir(buyut);
 // Erişilebilir ad görünen sözü taşır: dar ekranda betik bunu yazar. Site kendi adını verdiyse dokunulmaz.
 const darAd = etiket === undefined ? adlandir(tamaminiGor) : undefined;

@@ -1,0 +1,30 @@
+---
+// Dil bağlantıları (stil css/parca.css `.as-diller`). Düz bağlantılardır: bayrak, açılır liste ve betik yok.
+// Üst bilgide kısa ad görünür, tam ad ekran okuyucuda okunur ("TR, Türkçe"); `uzun` (alt bilgi) tam adı yazar.
+// Her bağlantı kendi dilini söyler (`lang`, `hreflang`); açık olan dil `aria-current="true"` ve alt çizgi taşır.
+// UstBilgi ve AltBilgi `diller` özelliğiyle çizilir; liste boşsa hiç çağrılmaz.
+import type { Dil } from "./diller.ts";
+
+interface Props {
+  liste: readonly Dil[];
+  /** Gezintinin ekran okuyucudaki adı. */
+  ad?: string;
+  uzun?: boolean;
+  class?: string;
+}
+
+const { liste, ad = "Dil", uzun = false, class: sinif } = Astro.props;
+---
+
+<nav class:list={["as-diller", { "as-diller--uzun": uzun }, sinif]} aria-label={ad}>
+  <ul>
+    {liste.map((d) => (
+      <li>
+        <a href={d.href} hreflang={d.hreflang} lang={d.hreflang} aria-current={d.acik ? "true" : undefined}>
+          {uzun ? d.ad : d.kisa}
+          {!uzun && <span class="as-gorunmez">, {d.ad}</span>}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

@@ -34,8 +34,11 @@ export const spreadAttributes = (ozellikler) => new Html(Object.entries(ozellikl
 export const createComponent = (ciz) => ciz;
 export const createAstro = () => ({});
 export const createMetadata = () => ({});
-export const renderSlot = (_, yuva) => new Html(yuva ?? '');
-export const renderComponent = (_, __, ___, ____, yuvalar) => yuvalar?.default?.() ?? new Html('');
+// Yuva: testte verilen metin, ya da çağıran bileşenin derlenmiş yuvası (işlev).
+export const renderSlot = (_, yuva) => (typeof yuva === 'function' ? yuva() : new Html(yuva ?? ''));
+// Alt bileşen gerçekten çizilir (astro-ciz.mjs onu da derler); `Fragment` yalnız yuvasını verir.
+export const renderComponent = (sonuc, _, Bilesen, ozellikler, yuvalar) =>
+  typeof Bilesen === 'function' ? Bilesen(sonuc, ozellikler, yuvalar ?? {}) : (yuvalar?.default?.() ?? new Html(''));
 const bos = () => new Html('');
 export {
   bos as createTransitionScope, bos as defineScriptVars, bos as defineStyleVars, bos as maybeRenderHead,

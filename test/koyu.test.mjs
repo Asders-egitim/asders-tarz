@@ -138,8 +138,10 @@ test('düğme: iki gerçek düğme; her birinde simge, tam ad ve ekran okuyucuda
   assert.match(html, /<span class="as-tema__uzun">Koyu renk<\/span><span class="as-tema__kisa" aria-hidden="true">Koyu<\/span><\/span><\/button><\/div>$/);
   // Güneş ve ay paketin çizimleridir.
   assert.deepEqual([...html.matchAll(/<path d="([^"]+)"/g)].map((e) => e[1]), [...SIMGELER.gunes, ...SIMGELER.ay]);
-  // Örnek sayfalar bileşenin çıktısını birebir taşır: üstte (ürün sayfasında iki satırda) ve altta aynı parça.
-  for (const [sayfa, kez] of [['ornek/index.html', 3], ['ornek/asders.html', 2]]) assert.equal(oku(sayfa).split(html).length - 1, kez, sayfa);
+  // Örnek sayfalar bileşenin çıktısını birebir taşır: ürün sayfasında üstte (iki satırda) ve altta aynı parça;
+  // ASDers sayfasında üstte simge biçimi, altta yazılı ikili.
+  for (const [sayfa, kez] of [['ornek/index.html', 3], ['ornek/asders.html', 1]]) assert.equal(oku(sayfa).split(html).length - 1, kez, sayfa);
+  assert.equal(oku('ornek/asders.html').split(ciz({ bicim: 'simge' })).length - 1, 1);
 });
 
 test('düğme: sözler başka dilde verilebilir; kısa söz verilmezse tam ad yazar', () => {
@@ -166,7 +168,7 @@ test('alt bilgi: `tema` yuvası verilince sarmal çizilir, verilmeyince çıktı
 let yukleme = 0;
 
 /** Sahte sayfayla js/tema.js'i baştan yükler. `gruplar`: üst ve alt bilgideki iki düğme grubu. */
-async function sayfa({ kayit, oznitelik, yazilamaz, okunamaz, meta } = {}) {
+async function sayfa({ kayit, oznitelik, yazilamaz, okunamaz, meta, simge = 0 } = {}) {
   const depo = new Map(kayit ? [['asders-tema', kayit]] : []);
   const html = new Oge();
   if (oznitelik) html.setAttribute('data-tema', oznitelik);
@@ -174,8 +176,13 @@ async function sayfa({ kayit, oznitelik, yazilamaz, okunamaz, meta } = {}) {
     const dugmeler = ['acik', 'koyu'].map((tema) => new Oge({ dataset: { temaSec: tema } }));
     return new Oge({ hidden: true, dugmeler, querySelectorAll: () => dugmeler });
   });
+  const cevirenler = Array.from({ length: simge }, () => new Oge({ hidden: true }));
   const pencere = new EventTarget();
-  globalThis.document = { documentElement: html, querySelectorAll: () => gruplar, querySelector: () => meta ?? null };
+  globalThis.document = {
+    documentElement: html,
+    querySelectorAll: (secici) => (secici === '[data-tema-cevir]' ? cevirenler : gruplar),
+    querySelector: () => meta ?? null,
+  };
   globalThis.localStorage = {
     getItem: (a) => {
       if (okunamaz) throw new Error('SecurityError');
@@ -191,7 +198,7 @@ async function sayfa({ kayit, oznitelik, yazilamaz, okunamaz, meta } = {}) {
   await import(`../js/tema.js?yukleme=${++yukleme}`);
   const basili = () => gruplar.map((g) => g.dugmeler.filter((d) => d.getAttribute('aria-pressed') === 'true').map((d) => d.dataset.temaSec));
   const bas = (tema) => yay(gruplar[0].dugmeler.find((d) => d.dataset.temaSec === tema), 'click');
-  return { html, gruplar, depo, pencere, basili, bas };
+  return { html, gruplar, cevirenler, depo, pencere, basili, bas };
 }
 
 test('betik: kayıt yoksa açık; düğmeler görünür olur', async () => {
@@ -243,6 +250,65 @@ test('betik: theme-color metası varsa araç zeminini izler', async () => {
   assert.equal(meta.getAttribute('content'), 'ACIK-ARAC');
   s.bas('koyu');
   assert.equal(meta.getAttribute('content'), 'KOYU-ARAC');
+});
+
+test('betik: simge düğmesi yazılı ikiliyle birlikte çalışır ve eşzamanlı kalır', async () => {
+  const s = await sayfa({ simge: 2 });
+  const simge = () => s.cevirenler.map((d) => d.getAttribute('aria-pressed'));
+  assert.deepEqual(s.cevirenler.map((d) => d.hidden), [false, false]);
+  assert.deepEqual(simge(), ['false', 'false']);
+  yay(s.cevirenler[0], 'click');
+  assert.deepEqual([s.html.getAttribute('data-tema'), s.depo.get('asders-tema'), s.basili(), simge()], ['koyu', 'koyu', [['koyu'], ['koyu']], ['true', 'true']]);
+  // Yazılı ikiliden açığa dönülünce simge de bilir; yeniden basış yine koyu yapar.
+  s.bas('acik');
+  assert.deepEqual([s.html.getAttribute('data-tema'), simge()], [null, ['false', 'false']]);
+  yay(s.cevirenler[1], 'click');
+  assert.deepEqual([s.html.getAttribute('data-tema'), s.basili()], ['koyu', [['koyu'], ['koyu']]]);
+  yay(s.cevirenler[1], 'click');
+  assert.deepEqual([s.html.getAttribute('data-tema'), s.depo.get('asders-tema'), simge()], [null, 'acik', ['false', 'false']]);
+  // Başka sekmedeki seçim de yansır.
+  yay(s.pencere, 'storage', s.pencere, { key: 'asders-tema', newValue: 'koyu' });
+  assert.deepEqual(simge(), ['true', 'true']);
+});
+
+test('betik: kayıtlı koyu seçimle simge düğmesi basılı açılır; depo yazılamazsa yine çevirir', async () => {
+  const s = await sayfa({ kayit: 'koyu', simge: 1, yazilamaz: true });
+  assert.equal(s.cevirenler[0].getAttribute('aria-pressed'), 'true');
+  yay(s.cevirenler[0], 'click');
+  assert.equal(s.html.getAttribute('data-tema'), null);
+});
+
+test('simge biçimi: tek düğme, sabit ad ve `title`, `aria-pressed`, betiğe kadar gizli, kimliksiz çizim', () => {
+  const html = ciz({ bicim: 'simge' });
+  assert.match(html, /^<button type="button" class="as-tema-simge" aria-pressed="false" aria-label="Koyu renk" title="Koyu renk" data-tema-cevir hidden><span class="as-tema-simge__cizim" aria-hidden="true"><svg class="as-tema-simge__gunes"/);
+  assert.equal(html.match(/<button/g).length, 1);
+  // Görünen söz yok; iki çizim: güneş (hilale dönen daire) ve ışınlar.
+  assert.equal(html.replace(/<[^>]+>/g, '').trim(), '');
+  assert.match(html, /<circle cx="12" cy="12" r="6" fill="currentColor"/);
+  assert.match(html, /class="as-tema-simge__isinlar"/);
+  // Üst bilgi yuvayı iki kez çizebilir: `id` ve `url(#…)` olmaz; satır içi stil ve betik yok.
+  assert.doesNotMatch(html, /\sid=|url\(#|<mask|<style|\sstyle=|<script|\son\w+=/);
+  // Ad dışarıdan verilir; sınıf eklenebilir.
+  const en = ciz({ bicim: 'simge', koyu: 'Dark mode', class: 'ek' });
+  assert.match(en, /class="as-tema-simge ek" aria-pressed="false" aria-label="Dark mode" title="Dark mode"/);
+  assert.throws(() => ciz({ bicim: 'yuvarlak' }), /yuvarlak/);
+  // Öntanım değişmedi: `bicim` verilmeyen ve "yazili" verilen çağrı aynı yazılı ikiliyi basar.
+  assert.equal(ciz({ bicim: 'yazili' }), ciz());
+  assert.doesNotMatch(ciz(), /data-tema-cevir|as-tema-simge/);
+});
+
+test('sözleşme, simge biçimi: 44 px, gizliyken görünmez, geçiş yalnız hareket azaltılmamışsa, lisans notu yanında', () => {
+  const css = oku('css/parca.css');
+  assert.match(css, /\.as-tema-simge \{[^}]*width: 2\.75rem;\s*height: 2\.75rem;/);
+  assert.match(css, /\.as-tema-simge\[hidden\] \{\s*display: none;/);
+  // Güneş-ay geçişi yalnız "no-preference" içinde tanımlıdır.
+  const disarida = css.replace(/@media \(prefers-reduced-motion: no-preference\) \{[\s\S]*?\n\}/g, '');
+  assert.doesNotMatch(disarida, /\.as-tema-simge__(gunes|isinlar) \{[^}]*transition/);
+  const lisans = oku('THIRD-PARTY.md');
+  assert.match(lisans, /https:\/\/github\.com\/argyleink\/gui-challenges\/tree\/main\/theme-switch/);
+  assert.match(lisans, /Apache License\s+Version 2\.0, January 2004/);
+  assert.match(lisans, /TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION[\s\S]*9\. Accepting Warranty or Additional Liability/);
+  assert.ok(JSON.parse(oku('package.json')).files.includes('THIRD-PARTY.md'));
 });
 
 /* ---------------------------------------------------------------- belgeler */

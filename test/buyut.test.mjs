@@ -1,5 +1,6 @@
 // Büyütme penceresi: açılır, kapanınca sayfa açıldığı yerde durur ve odak bağlantıya döner; arka sayfa kaymaz.
 import assert from 'node:assert/strict';
+import { readdirSync } from 'node:fs';
 import { beforeEach, test } from 'node:test';
 import { buyutleriKur, DAR_EKRAN } from '../astro/buyut-istemci.ts';
 import { oku } from './renk.mjs';
@@ -154,8 +155,18 @@ test('sözleşme: dar ekran koşulu betikte ve CSS\'te aynı; "Tamamını gör" 
 });
 
 test('sözleşme: iki parmakla yakınlaştırma hiçbir stilde ya da görünüm etiketinde kapatılmaz', () => {
-  for (const dosya of ['css/temel.css', 'css/parca.css']) assert.doesNotMatch(oku(dosya), /touch-action\s*:/, dosya);
-  assert.doesNotMatch(oku('ornek/index.html'), /user-scalable|maximum-scale|touch-action\s*:/);
+  // `touch-action` yazılan her yerde `pinch-zoom` da yazılır (şerit: `pan-y pinch-zoom`); büyütme penceresine
+  // hiçbiri uygulanmaz. Bütün stil dosyaları ve örnek sayfalar taranır.
+  const stiller = readdirSync(new URL('../css/', import.meta.url), { recursive: true })
+    .map((d) => `css/${d.replaceAll('\\', '/')}`)
+    .filter((d) => d.endsWith('.css'));
+  assert.ok(stiller.length > 6);
+  for (const dosya of [...stiller, 'ornek/index.html', 'ornek/asders.html']) {
+    const metin = oku(dosya).replace(/\/\*[\s\S]*?\*\//g, '');
+    for (const [, deger] of metin.matchAll(/touch-action\s*:\s*([^;}]*)/g)) assert.match(deger.trim(), /(^|\s)pinch-zoom(\s|$)/, `${dosya}: ${deger}`);
+    assert.doesNotMatch(metin, /user-scalable|maximum-scale/, dosya);
+  }
+  assert.doesNotMatch(css, /\.as-(pencere|buyut)[^{}]*\{[^}]*touch-action/);
 });
 
 test('sözleşme (CSS): pencere açıkken arka sayfa kaymaz, içerideki kaydırma dışarı taşmaz', () => {

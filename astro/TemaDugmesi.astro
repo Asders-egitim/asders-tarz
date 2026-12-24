@@ -1,44 +1,68 @@
 ---
-// "Açık renk" / "Koyu renk" seçimi (stil css/parca.css `.as-tema`, betik js/tema.js). İki düğme yan yana durur ve
-// geçerli olan `aria-pressed="true"`dur: tek bir aç-kapa düğmesinde "Koyu renk" yazısı şimdiki hâl mi yapılacak iş
-// mi belli olmaz. Üst bilgide ve alt bilgide aynı parçadır; üst bilgide yer daralınca (64rem altı, büyütme) CSS kısa
-// biçime geçer: güneş / ay ve "Açık" / "Koyu"; ekran okuyucudaki ad tam kalır. Betik yoksa grup `hidden` kalır.
+// Tema düğmesi (betik js/tema.js; stil css/parca.css). İki biçimi vardır:
+// - `bicim="yazili"` (öntanım): "Açık renk" / "Koyu renk" yan yana iki düğme (`.as-tema`), geçerli olan
+//   `aria-pressed="true"`. Üst bilgide yer daralınca (64rem altı, büyütme) CSS kısa biçime geçer: güneş / ay ve
+//   "Açık" / "Koyu"; ekran okuyucudaki ad tam kalır.
+// - `bicim="simge"`: tek düğme, yalnız güneş / ay (`.as-tema-simge`, 44×44). Adı sabittir (`koyu`), durumu
+//   `aria-pressed` söyler; `title` aynı sözü gösterir. Tasarım dilinde sözsüz simgenin tek istisnasıdır ve yalnız
+//   üst bilgide kullanılır; alt bilgide yazılı ikili kalır. Güneş-ay çizimi web.dev "theme switch"ten uyarlandı
+//   (Apache-2.0, THIRD-PARTY.md). Kimlik (`id`) taşımaz: üst bilgi yuvayı iki kez çizebilir.
+// İki biçim aynı sayfada birlikte çalışır ve eşzamanlı kalır. Betik yoksa düğme `hidden` kalır.
 // Erken yükleme (parlama olmasın) için <head>'e js/tema-erken.js eklenir (README). CSP: satır içi betik yok;
 // kullanan site vite.build.assetsInlineLimit = 0 ile derlemeli.
 import { SIMGELER } from "./simgeler.ts";
 
 interface Props {
+  /** "yazili" (öntanım): iki yazılı düğme. "simge": tek güneş / ay düğmesi. */
+  bicim?: "yazili" | "simge";
   acik?: string;
+  /** Yazılı biçimde koyu seçeneğin sözü; simge biçiminde düğmenin sabit adı ve `title`ı. */
   koyu?: string;
   /** Üst bilginin kısa biçimindeki sözler; tam adın başındaki sözcük olmalıdır. Başka dilde verilmezse tam ad yazar. */
   acikKisa?: string;
   koyuKisa?: string;
-  /** Grubun ekran okuyucudaki adı. */
+  /** Grubun ekran okuyucudaki adı (yazılı biçim). */
   ad?: string;
   class?: string;
 }
 
-const { acik = "Açık renk", koyu = "Koyu renk", ad = "Sayfanın rengi", class: sinif } = Astro.props;
+const { bicim = "yazili", acik = "Açık renk", koyu = "Koyu renk", ad = "Sayfanın rengi", class: sinif } = Astro.props;
 const { acikKisa = acik === "Açık renk" ? "Açık" : acik, koyuKisa = koyu === "Koyu renk" ? "Koyu" : koyu } = Astro.props;
+if (bicim !== "yazili" && bicim !== "simge") throw new Error(`TemaDugmesi: bicim "yazili" ya da "simge" olmalı, gelen: ${bicim}`);
 const secenekler = [
   { tema: "acik", uzun: acik, kisa: acikKisa, simge: SIMGELER.gunes },
   { tema: "koyu", uzun: koyu, kisa: koyuKisa, simge: SIMGELER.ay },
 ] as const;
 ---
 
-<div class:list={["as-tema", sinif]} role="group" aria-label={ad} data-tema-dugmesi hidden>
-  {secenekler.map((s) => (
-    <button type="button" class="as-tema__secenek" data-tema-sec={s.tema} aria-pressed={s.tema === "acik" ? "true" : "false"}>
-      <span class="as-tema__yuz">
-        <svg class="as-simge as-tema__simge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-          {s.simge.map((d) => <path d={d} />)}
+{
+  bicim === "simge" ? (
+    <button type="button" class:list={["as-tema-simge", sinif]} aria-pressed="false" aria-label={koyu} title={koyu} data-tema-cevir hidden>
+      <span class="as-tema-simge__cizim" aria-hidden="true">
+        <svg class="as-tema-simge__gunes" viewBox="0 0 24 24" width="24" height="24" focusable="false">
+          <circle cx="12" cy="12" r="6" fill="currentColor" />
         </svg>
-        <span class="as-tema__uzun">{s.uzun}</span>
-        <span class="as-tema__kisa" aria-hidden="true">{s.kisa}</span>
+        <svg class="as-tema-simge__isinlar" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" focusable="false">
+          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+        </svg>
       </span>
     </button>
-  ))}
-</div>
+  ) : (
+    <div class:list={["as-tema", sinif]} role="group" aria-label={ad} data-tema-dugmesi hidden>
+      {secenekler.map((s) => (
+        <button type="button" class="as-tema__secenek" data-tema-sec={s.tema} aria-pressed={s.tema === "acik" ? "true" : "false"}>
+          <span class="as-tema__yuz">
+            <svg class="as-simge as-tema__simge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              {s.simge.map((d) => <path d={d} />)}
+            </svg>
+            <span class="as-tema__uzun">{s.uzun}</span>
+            <span class="as-tema__kisa" aria-hidden="true">{s.kisa}</span>
+          </span>
+        </button>
+      ))}
+    </div>
+  )
+}
 
 <script>
   import "../js/tema.js";

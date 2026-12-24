@@ -1,6 +1,6 @@
 {
   "name": "@asders/tarz",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "ASDers ortak tarzı (Masa ve Kâğıt): belirteçler, temel ve parça stilleri, yazı yüzleri, sitelerin üst ve alt bilgisi",
   "type": "module",
   "private": true,
@@ -25,7 +25,8 @@
     "kimlik.json",
     "tarz.json",
     "docs",
-    "ornek"
+    "ornek",
+    "THIRD-PARTY.md"
   ],
   "scripts": {
     "test": "node --test \"test/*.test.mjs\""

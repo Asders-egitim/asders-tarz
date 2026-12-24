@@ -37,29 +37,17 @@
       .dar-kap { display: grid; gap: var(--as-bosluk-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); align-items: start; }
       @media (min-width: 60rem) { .dar-kap { grid-template-columns: 17rem minmax(0, 1fr); } }
       .formlar { align-items: start; }
+      /* Şerit örneğinin içeriği. */
+      .hafta { display: grid; gap: var(--as-bosluk-1); grid-template-columns: max-content repeat(3, minmax(0, 1fr)); align-items: center; }
+      .hafta .as-kutu { min-height: 3.5rem; overflow: hidden; }
+      .sirada { display: grid; gap: var(--as-bosluk-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+      .sirada .as-kutu { min-height: 10rem; padding: var(--as-bosluk-5); font-size: var(--as-boy-5); }
     </style>
   </head>
   <body>
     <a class="as-atla" href="#icerik">İçeriğe atla</a>
-    <header>
-      <!-- UstBilgi `genel` çağrısının çıktısı (ürün satırı yok): tek satır. -->
-      <div class="as-ustbilgi as-ustbilgi--genel">
-        <div class="as-sayfa as-ustbilgi__ic">
-          <a class="as-ad as-ad--ust" href="asders.html">ASDers</a>
-          <nav aria-label="Site">
-            <ul class="as-menu">
-              <li><a href="index.html">Ürünler</a></li>
-              <li><a href="#biz">Biz kimiz</a></li>
-              <li><a href="#form">İletişim</a></li>
-            </ul>
-          </nav>
-          <!-- TemaDugmesi.astro çıktısı (ust-sag yuvası): her genişlikte görünür; 64rem altında kısa biçim. -->
-          <div class="as-ustbilgi__sag">
-            <div class="as-tema" role="group" aria-label="Sayfanın rengi" data-tema-dugmesi hidden><button type="button" class="as-tema__secenek" data-tema-sec="acik" aria-pressed="true"><span class="as-tema__yuz"><svg class="as-simge as-tema__simge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0"></path><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg><span class="as-tema__uzun">Açık renk</span><span class="as-tema__kisa" aria-hidden="true">Açık</span></span></button><button type="button" class="as-tema__secenek" data-tema-sec="koyu" aria-pressed="false"><span class="as-tema__yuz"><svg class="as-simge as-tema__simge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><span class="as-tema__uzun">Koyu renk</span><span class="as-tema__kisa" aria-hidden="true">Koyu</span></span></button></div>
-          </div>
-        </div>
-      </div>
-    </header>
+    <!-- UstBilgi `genel` + `diller` çağrısının çıktısı; `ust-sag` yuvasında TemaDugmesi `bicim="simge"`. -->
+    <header><div class="as-ustbilgi as-ustbilgi--genel"><div class="as-sayfa as-ustbilgi__ic"><a class="as-ad as-ad--ust" href="asders.html">ASDers</a><nav aria-label="Site"><ul class="as-menu"><li><a href="index.html">Ürünler</a></li><li><a href="#biz">Biz kimiz</a></li><li><a href="#form">İletişim</a></li></ul></nav><div class="as-ustbilgi__sag"><nav class="as-diller" aria-label="Dil"><ul><li><a href="asders.html" hreflang="tr" lang="tr" aria-current="true">TR<span class="as-gorunmez">, Türkçe</span></a></li><li><a href="asders.html#en" hreflang="en" lang="en">EN<span class="as-gorunmez">, English</span></a></li><li><a href="asders.html#de" hreflang="de" lang="de">DE<span class="as-gorunmez">, Deutsch</span></a></li></ul></nav><button type="button" class="as-tema-simge" aria-pressed="false" aria-label="Koyu renk" title="Koyu renk" data-tema-cevir hidden><span class="as-tema-simge__cizim" aria-hidden="true"><svg class="as-tema-simge__gunes" viewBox="0 0 24 24" width="24" height="24" focusable="false"><circle cx="12" cy="12" r="6" fill="currentColor"></circle></svg><svg class="as-tema-simge__isinlar" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" focusable="false"><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg></span></button></div></div></div></header>
 
     <main id="icerik">
       <section class="as-bolum as-bolum--masa" id="duzlemler">
@@ -73,6 +61,13 @@
           <div class="as-kagit as-kagit--yuksek as-yigin">
             <p><strong>Burası kâğıt.</strong> Okunan her şey burada durur.</p>
           </div>
+        </div>
+      </section>
+
+      <!-- Serit.astro çıktısı (betik: js/serit.js). Izgaralı bölüm data-serit-tutma taşır. -->
+      <section class="as-bolum as-bolum--siki as-bolum--arac" id="serit-ornegi">
+        <div class="as-sayfa">
+          <section id="urunler" class="as-serit" aria-roledescription="kayan şerit" aria-label="Ürünler" data-serit><div class="as-serit__secici" role="group" aria-label="Slayt seçin" data-serit-secici hidden><button type="button" class="as-serit__dugme" data-serit-git="0" aria-controls="urunler-1" aria-current="true">ASDers Çizelge</button><button type="button" class="as-serit__dugme" data-serit-git="1" aria-controls="urunler-2" aria-current="false">Sırada</button></div><div class="as-serit__yol" id="urunler-yol" tabindex="0" role="group" aria-label="Yana kaydırılan slaytlar"><div class="as-serit__slayt" id="urunler-1" role="group" aria-roledescription="slayt" aria-label="1 / 2: ASDers Çizelge"><div class="as-yigin"><h2 class="as-serit-baslik">ASDers Çizelge</h2><p>Haftalık ders programı.</p><div class="hafta" data-serit-tutma role="group" aria-label="Örnek hafta"><b>12-A</b><div class="as-kutu" data-renk="1">Fizik<small>Murat</small></div><div class="as-kutu" data-renk="4">Kimya<small>Yeliz</small></div><div class="as-kutu" data-renk="7">Tarih<small>Ayşe</small></div><b>12-B</b><div class="as-kutu" data-renk="4">Kimya<small>Yeliz</small></div><div class="as-kutu" data-renk="7">Tarih<small>Ayşe</small></div><div class="as-kutu" data-renk="1">Fizik<small>Murat</small></div><b>12-C</b><div class="as-kutu" data-renk="7">Tarih<small>Ayşe</small></div><div class="as-kutu" data-renk="1">Fizik<small>Murat</small></div><div class="as-kutu" data-renk="4">Kimya<small>Yeliz</small></div></div><div class="as-dugmeler"><button type="button" class="as-dugme">Dersleri yerleştir</button><a class="as-baglanti--tek" href="#form">Açılınca haber verin</a></div></div></div><div class="as-serit__slayt" id="urunler-2" role="group" aria-roledescription="slayt" aria-label="2 / 2: Sırada"><div class="as-yigin"><h2 class="as-serit-baslik">Sırada</h2><div class="sirada"><div class="as-kutu" data-renk="8">Akıllı tahta uygulaması<small>Hazırlanıyor</small></div><div class="as-kutu" data-renk="7">Soru üretim atölyesi<small>Hazırlanıyor</small></div></div><p><a class="as-baglanti--tek" href="#form">Bize yazın</a></p></div></div></div></section>
         </div>
       </section>
 
@@ -420,6 +415,8 @@
           <div><p class="as-altbilgi__baslik" id="alt-1">Yardım</p><ul aria-labelledby="alt-1"><li><a href="#internet">Sık sorulanlar</a></li><li><a href="#form">Bize yazın</a></li></ul></div>
           <div><p class="as-altbilgi__baslik" id="alt-2">Kurum</p><ul aria-labelledby="alt-2"><li><a href="#">Hakkımızda</a></li><li><a href="#">Gizlilik</a></li></ul></div>
         </nav>
+        <!-- AltBilgi `diller` çıktısı. -->
+        <nav class="as-diller as-diller--uzun as-altbilgi__diller" aria-label="Dil seçimi"><ul><li><a href="asders.html" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li><li><a href="asders.html#en" hreflang="en" lang="en">English</a></li><li><a href="asders.html#de" hreflang="de" lang="de">Deutsch</a></li></ul></nav>
         <div class="as-altbilgi__tema">
           <div class="as-tema" role="group" aria-label="Sayfanın rengi" data-tema-dugmesi hidden><button type="button" class="as-tema__secenek" data-tema-sec="acik" aria-pressed="true"><span class="as-tema__yuz"><svg class="as-simge as-tema__simge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0"></path><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg><span class="as-tema__uzun">Açık renk</span><span class="as-tema__kisa" aria-hidden="true">Açık</span></span></button><button type="button" class="as-tema__secenek" data-tema-sec="koyu" aria-pressed="false"><span class="as-tema__yuz"><svg class="as-simge as-tema__simge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><span class="as-tema__uzun">Koyu renk</span><span class="as-tema__kisa" aria-hidden="true">Koyu</span></span></button></div>
         </div>
@@ -432,6 +429,7 @@
     <!-- AltBilgi `baski` çıktısı: yalnız kâğıtta. -->
     <p class="as-baski-kunye"><span>ornek.example</span><span>ad@example.com</span></p>
     <script src="../js/tema.js"></script>
+    <script src="../js/serit.js"></script>
     <script src="../js/icindekiler.js"></script>
     <script src="../js/yazdir.js"></script>
     <script>

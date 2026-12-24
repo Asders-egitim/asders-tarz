@@ -1,0 +1,66 @@
+---
+// Ziyaretçinin kaydırdığı şerit (stil css/parca.css `.as-serit`, betik js/serit.js). Kaydırmayı tarayıcı yapar
+// (CSS scroll-snap); yapı W3C APG karusel kalıbıdır (bölüm, slayt grupları, adlı düğmeler), kütüphane yoktur.
+// Üstte slayt başına bir adlı düğme (görünen işaretli), altında yana kayan slaytlar; sıradakinin yalnız kenarı
+// görünür. Betik yoksa düğmeler gizlidir, bütün slaytlar yana kaydırılarak okunur.
+// Slaytın içeriği `slayt-1` … `slayt-4` yuvalarından gelir; adları sırayla `slaytlar` verir.
+// İçinde canlı bir örnek (ör. ders ızgarası) olan yere `data-serit-tutma` yazılır: oradan başlayan parmak
+// şeridi oynatmaz. İçeriden gelen ok tuşu ve fare sürüklemesi hiçbir yerde oynatmaz.
+// `kendiliginden` öntanım kapalıdır. CSP: satır içi betik ve stil yok; vite.build.assetsInlineLimit = 0.
+interface Props {
+  /** Bölümün ekran okuyucudaki adı ("Ürünler"). */
+  ad: string;
+  /** Slaytların adları (1-4): düğmelerin sözü ve slaytların adı. */
+  slaytlar: string[];
+  /** Kimliklerin başı; bölümün kimliği de budur (`#urunler` çapası). Sayfada iki şerit varsa ayrı verilir. */
+  kimlik?: string;
+  /** 8 saniyede bir kendiliğinden kayar; fare, odak ve dokunuşta kalıcı durur; hareketi azaltta başlamaz. */
+  kendiliginden?: boolean;
+  sozler?: Partial<Record<"karusel" | "slayt" | "secici" | "yol" | "durdur" | "durdu", string>>;
+  class?: string;
+}
+
+const { ad, slaytlar, kimlik = "as-serit", kendiliginden = false, sozler = {}, class: sinif } = Astro.props;
+const {
+  karusel = "kayan şerit",
+  slayt = "slayt",
+  secici = "Slayt seçin",
+  yol = "Yana kaydırılan slaytlar",
+  durdur = "Durdur",
+  durdu = "Durduruldu",
+} = sozler;
+if (slaytlar.length < 1 || slaytlar.length > 4) throw new Error(`Serit: 1-4 slayt olur, gelen: ${slaytlar.length}`);
+slaytlar.forEach((_, i) => {
+  if (!Astro.slots.has(`slayt-${i + 1}`)) throw new Error(`Serit: "slayt-${i + 1}" yuvası boş.`);
+});
+---
+
+<section id={kimlik} class:list={["as-serit", sinif]} aria-roledescription={karusel} aria-label={ad} data-serit data-serit-kendiliginden={kendiliginden ? "" : undefined}>
+  {
+    slaytlar.length > 1 && (
+      <div class="as-serit__secici" role="group" aria-label={secici} data-serit-secici hidden>
+        {kendiliginden && (
+          <button type="button" class="as-serit__dugme as-serit__durdur" data-serit-durdur data-durdu={durdu} hidden>
+            {durdur}
+          </button>
+        )}
+        {slaytlar.map((s, i) => (
+          <button type="button" class="as-serit__dugme" data-serit-git={String(i)} aria-controls={`${kimlik}-${i + 1}`} aria-current={i === 0 ? "true" : "false"}>
+            {s}
+          </button>
+        ))}
+      </div>
+    )
+  }
+  <div class="as-serit__yol" id={`${kimlik}-yol`} tabindex="0" role="group" aria-label={yol}>
+    {slaytlar.map((s, i) => (
+      <div class="as-serit__slayt" id={`${kimlik}-${i + 1}`} role="group" aria-roledescription={slayt} aria-label={`${i + 1} / ${slaytlar.length}: ${s}`}>
+        {i === 0 ? <slot name="slayt-1" /> : i === 1 ? <slot name="slayt-2" /> : i === 2 ? <slot name="slayt-3" /> : <slot name="slayt-4" />}
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  import "../js/serit.js";
+</script>
