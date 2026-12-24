@@ -7,7 +7,7 @@ import { readFile } from 'node:fs/promises';
 import { after, test } from 'node:test';
 import { chromium } from 'playwright-core';
 import { bilesen } from './astro-ciz.mjs';
-import { oku } from './renk.mjs';
+import { oku, temalar } from './renk.mjs';
 
 let tarayici;
 for (const secenek of [{}, { channel: 'chrome' }]) {
@@ -147,4 +147,103 @@ test('%200 ve %300 yakınlaştırma (683, 455 px): ürünün eylemi görünür; 
     assert.deepEqual([o.disarida, o.tasma], [[], 0], `${genislik}`);
   }
   for (const genislik of [390, 430]) assert.equal((await olc('iki', genislik, { dokunma: true })).eylem, false, `${genislik}`);
+});
+
+/* ------------------------------------------------------------------ tek tarz: parçaların tarayıcıdaki hâli */
+
+/** Verilen gövdeyi paketin stilleriyle açar; `islem(sayfa)` sonucunu döndürür. */
+async function ac(govde, islem, { genislik = 1366, yukseklik = 700, koyu = false, urun = 'cizelge', betik = [], ek = {} } = {}) {
+  const baglam = await tarayici.newContext({ viewport: { width: genislik, height: yukseklik }, ...ek });
+  await baglam.route('**/*', async (yol) => {
+    const { pathname } = new URL(yol.request().url());
+    if (pathname === '/') {
+      return yol.fulfill({
+        contentType: 'text/html; charset=utf-8',
+        body:
+          `<!doctype html><html lang="tr"${koyu ? ' data-tema="koyu"' : ''}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">` +
+          `<link rel="stylesheet" href="/css/hepsi.css"><link rel="stylesheet" href="/css/urun/${urun}.css"></head>` +
+          `<body>${govde}${betik.map((b) => `<script src="/js/${b}"></script>`).join('')}</body></html>`,
+      });
+    }
+    try {
+      await yol.fulfill({ contentType: TUR[pathname.split('.').pop()], body: await readFile(new URL(`..${pathname}`, import.meta.url)) });
+    } catch {
+      await yol.fulfill({ status: 404, body: '' });
+    }
+  });
+  const s = await baglam.newPage();
+  await s.goto('http://tarz.test/');
+  await s.evaluate(() => document.fonts.ready);
+  try {
+    return await islem(s);
+  } finally {
+    await baglam.close();
+  }
+}
+
+/** Seçilen ögelerin hesaplanmış stilleri. */
+const stil = (s, secici, ozellikler) =>
+  s.$$eval(secici, (ogeler, adlar) => ogeler.map((o) => Object.fromEntries(adlar.map((a) => [a, getComputedStyle(o)[a]]))), ozellikler);
+
+/** `rgb(…)` → `#rrggbb`; koyu.test’teki belirteç değerleriyle karşılaştırmak için. */
+const hex = (rgb) => `#${rgb.match(/\d+/g).slice(0, 3).map((n) => Number(n).toString(16).padStart(2, '0')).join('')}`;
+
+const tonlar = (tema) => temalar({ acik: {}, koyu: {} })[tema];
+
+test('kart: zemin belirler (beyaz bantta araç zeminli ve gölgesiz, masa ve araçta beyaz); --duz ve --yuksek ezer', { skip: atla }, async () => {
+  const kart = (bant, ek = '') => `<section class="as-bolum ${bant}"><div class="as-kagit ${ek}"><p>x <a href="#y">y</a></p></div></section>`;
+  const govde =
+    kart('') + kart('as-bolum--masa') + kart('as-bolum--arac') + kart('', 'as-kagit--yuksek') + kart('as-bolum--masa', 'as-kagit--duz') +
+    '<div class="as-akis"><div class="as-kagit"><p>x</p></div></div><div class="as-kagit"><p>bandın dışında</p></div>';
+  for (const tema of ['acik', 'koyu']) {
+    const d = tonlar(tema);
+    const k = await ac(govde, (s) => stil(s, '.as-kagit', ['backgroundColor', 'boxShadow', 'borderTopColor', 'borderTopWidth', 'paddingTop']), { koyu: tema === 'koyu' });
+    const ozet = k.map((o) => [hex(o.backgroundColor), o.boxShadow === 'none' ? 'düz' : 'gölgeli']);
+    assert.deepEqual(ozet, [
+      [d['--as-arac'], 'düz'],
+      [d['--as-kagit'], 'gölgeli'],
+      [d['--as-kagit'], 'gölgeli'],
+      [d['--as-kagit'], 'gölgeli'],
+      [d['--as-arac'], 'düz'],
+      [d['--as-arac'], 'düz'],
+      [d['--as-kagit'], 'gölgeli'],
+    ], tema);
+    // Tek imza: 1 px --as-cizgi kenar ve 24 px iç boşluk.
+    for (const o of k) assert.deepEqual([hex(o.borderTopColor), o.borderTopWidth, o.paddingTop], [d['--as-cizgi'], '1px', '24px'], tema);
+  }
+});
+
+test('kart: ürün ve form kartı geniş ekranda 32 px, dar ekranda 24 px; 48 px yok', { skip: atla }, async () => {
+  const govde = '<div class="as-kagit as-kagit--genis-ic">a</div><div class="as-kagit as-kagit--genis">b</div>';
+  for (const [genislik, bosluk] of [[1366, '32px'], [390, '24px']]) {
+    const k = await ac(govde, (s) => stil(s, '.as-kagit', ['paddingTop']), { genislik });
+    assert.deepEqual(k.map((o) => o.paddingTop), [bosluk, bosluk], `${genislik}`);
+  }
+});
+
+test('başlığın altı tek ölçü: h2 24 px (okuma akışında 16), h3 8 px', { skip: atla }, async () => {
+  const bolum = (sinif, ic) => `<div class="${sinif}"${sinif ? ` data-ornek="${sinif}"` : ' data-ornek="düz"'}>${ic}</div>`;
+  const icerik = '<h2>Başlık</h2><p>Metin</p><h3>Alt başlık</h3><p>Metin</p>';
+  const govde =
+    ['', 'as-yigin', 'as-yigin as-yigin--genis', 'as-yigin as-yigin--dar', 'as-yigin as-ortali', 'as-kagit'].map((s) => bolum(s, icerik)).join('') +
+    '<div class="as-akis"><section data-ornek="akış">' + icerik + '</section><section class="as-yigin" data-ornek="akış yığın">' + icerik + '</section></div>';
+  const olcum = await ac(govde, (s) =>
+    s.$$eval('[data-ornek]', (kaplar) =>
+      kaplar.map((k) => {
+        const bosluk = (b) => Math.round(b.nextElementSibling.getBoundingClientRect().top - b.getBoundingClientRect().bottom);
+        return [k.dataset.ornek, bosluk(k.querySelector('h2')), bosluk(k.querySelector('h3'))];
+      }),
+    ),
+  );
+  for (const [ornek, h2, h3] of olcum) assert.deepEqual([h2, h3], [ornek.startsWith('akış') ? 16 : 24, 8], ornek);
+});
+
+test('madde imi tek ve dolu; iç içe listede de', { skip: atla }, async () => {
+  const govde = '<ul><li>a<ul><li>b</li></ul></li></ul><ol><li><ul><li>c</li></ul></li></ol><ul class="as-liste-sik"><li>d</li><li>e</li></ul>';
+  const [tur, sik] = await ac(govde, async (s) => [
+    await stil(s, 'ul', ['listStyleType']),
+    await stil(s, '.as-liste-sik > li + li', ['marginTop', 'lineHeight']),
+  ]);
+  assert.deepEqual(tur.map((t) => t.listStyleType), ['disc', 'disc', 'disc', 'disc']);
+  assert.deepEqual(sik, [{ marginTop: '4px', lineHeight: '23.4px' }]);
 });

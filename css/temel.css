@@ -178,6 +178,16 @@ h2 {
   hyphens: manual;
 }
 
+/* Başlık kendi metnine yakın durur; ölçüsü tektir: h2'nin altı 24 px, h3'ün altı 8 px. (Okuma akışında h2 16 px;
+   `.as-yigin` içinde yığın boşluğu bunun içinden sayılır: parca.css.) */
+h2:where(:not(:last-child)) {
+  margin-block-end: var(--as-bosluk-5);
+}
+
+h3:where(:not(:last-child)) {
+  margin-block-end: var(--as-bosluk-2);
+}
+
 h1 {
   font-size: var(--as-boy-7);
 }
@@ -220,6 +230,15 @@ li {
 ul,
 ol {
   padding-inline-start: 1.25em;
+}
+
+/* Madde imi tektir ve doludur: iç içe listede de (tarayıcı orada içi boş daire çizer). */
+ul {
+  list-style-type: disc;
+}
+
+li > :is(ul, ol) {
+  margin-top: var(--as-bosluk-2);
 }
 
 li + li {

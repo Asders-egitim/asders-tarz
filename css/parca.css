@@ -34,7 +34,7 @@
   text-align: start;
 }
 
-/* Bantsız tek kâğıt akışı: alternatif zemin yok, bölümleri ince çizgi ayırır (çizginin üstü 48, altı 32 px).
+/* Bantsız tek kâğıt akışı: alternatif zemin yok, bölümleri 1 px çizgi ayırır (çizginin üstü 48, altı 32 px).
    <div class="as-akis"><div class="as-sayfa as-sayfa--dar"><section>…</section><section>…</section></div></div> */
 .as-akis {
   padding-block: var(--as-bosluk-7);
@@ -44,7 +44,7 @@
 .as-akis section + section {
   margin-top: var(--as-bosluk-7);
   padding-top: var(--as-bosluk-6);
-  border-top: 1px solid var(--as-cizgi-ince);
+  border-top: var(--as-hat-ayirir) solid var(--as-cizgi);
 }
 
 /* Bölüm: sayfanın bir yatay dilimi. Zemin düzlemini söyler; öntanım kâğıt. */
@@ -97,9 +97,13 @@
   --as-yigin-boslugu: var(--as-bosluk-2);
 }
 
-/* Geniş düzende bölüm başlığının altı 48 px (yığın boşluğu bunun içinden sayılır). */
-.as-yigin > h2:first-child:not(:last-child) {
-  margin-bottom: calc(var(--as-bosluk-7) - var(--as-yigin-boslugu));
+/* Yığında da başlığın altı aynıdır: h2 24 px, h3 8 px; yığın boşluğu bunun içinden sayılır. */
+.as-yigin > h2:not(:last-child) {
+  margin-bottom: calc(var(--as-bosluk-5) - var(--as-yigin-boslugu));
+}
+
+.as-yigin > h3:not(:last-child) {
+  margin-bottom: calc(var(--as-bosluk-2) - var(--as-yigin-boslugu));
 }
 
 /* Okuma akışında (iç sayfalar) başlık kendi metnine yakın durur: altı 16 px, üstü en az üç katı.
@@ -257,9 +261,11 @@
   min-height: 2.75rem;
 }
 
-/* Araç zemininde bağlantı 7:1 ister; masada vurgu bunu tutmaz, mürekkep yazılır. */
+/* Araç zemininde bağlantı 7:1 ister; masada vurgu bunu tutmaz, mürekkep yazılır. Beyaz banttaki kart da araç
+   zeminlidir (aşağıda, "kâğıt"). */
 .as-bolum--arac a:not(.as-dugme),
-.as-kagit--duz a:not(.as-dugme) {
+.as-kagit--duz a:not(.as-dugme),
+:where(.as-bolum:not(.as-bolum--arac, .as-bolum--masa), .as-sayfa-basi, .as-akis) .as-kagit:where(:not(.as-kagit--yuksek)) a:not(.as-dugme) {
   color: var(--as-vurgu-koyu);
 }
 
@@ -279,30 +285,47 @@
 
 /* ------------------------------------------------------------------ kâğıt */
 
+/* Zemin kartı belirler. Beyaz (kâğıt) bandında kart araç zeminli ve gölgesizdir; masa ve araç bandında beyaz ve
+   gölgelidir. Bant değeri söyler, kart okur: en yakın zemin geçerlidir, sitenin ayrı sınıf yazması gerekmez. Bandın
+   dışında (masa olan gövdede) kart beyazdır. Elle ezmek için --duz ve --yuksek. */
+.as-bolum,
+.as-sayfa-basi,
+.as-akis,
+.as-aygit__ic,
+.as-pencere {
+  --as-kart-zemin: var(--as-arac);
+  --as-kart-golge: none;
+}
+
+.as-bolum--arac,
+.as-bolum--masa {
+  --as-kart-zemin: var(--as-kagit);
+  --as-kart-golge: var(--as-kot-1);
+}
+
 .as-kagit {
-  padding: var(--as-bosluk-5);
-  border: 1px solid var(--as-cizgi-ince);
+  padding: var(--as-bosluk-kart);
+  border: var(--as-hat-ayirir) solid var(--as-cizgi);
   border-radius: var(--as-kose-lg);
-  background: var(--as-kagit);
-  box-shadow: var(--as-kot-1);
+  background: var(--as-kart-zemin, var(--as-kagit));
+  box-shadow: var(--as-kart-golge, var(--as-kot-1));
 }
 
-.as-kagit--yuksek {
-  border-color: transparent;
-  box-shadow: var(--as-kot-3);
-}
-
-.as-kagit--genis {
-  padding: var(--as-bosluk-6);
-}
-
+/* Ürün ve form kartı: geniş ekranda iç boşluk 32 px. --genis eski addır, aynı işi görür (1.0.0'da silinir). */
 @media (min-width: 60rem) {
+  .as-kagit--genis-ic,
   .as-kagit--genis {
-    padding: var(--as-bosluk-7);
+    padding: var(--as-bosluk-kart-genis);
   }
 }
 
-/* Kâğıt zeminli bölümde kutu: gölge yerine çizgi ve gömük zemin. */
+/* İlk ekrandaki imza nesnesi: her zeminde beyaz ve yükselmiş. */
+.as-kagit--yuksek {
+  background: var(--as-kagit);
+  box-shadow: var(--as-kot-3);
+}
+
+/* Elle gömük kutu: araç zemini, gölgesiz. */
 .as-kagit--duz {
   background: var(--as-arac);
   box-shadow: none;
@@ -820,7 +843,7 @@
 }
 
 .as-ustbilgi--urun {
-  border-top: 2px solid var(--as-vurgu);
+  border-top: var(--as-hat-secili) solid var(--as-vurgu);
   background: var(--as-kagit);
 }
 
@@ -1470,14 +1493,14 @@
 /* Çapa bağlantısıyla gelinen soru (<details id="...">). */
 .as-sss > details:target > summary {
   background: var(--as-vurgu-zemin);
-  box-shadow: inset 4px 0 0 var(--as-vurgu);
+  box-shadow: inset var(--as-hat-secili) 0 0 var(--as-vurgu);
 }
 
 /* Çapa yanıtın içindeki bir ögeyi gösteriyorsa da (tarayıcı kutuyu betiksiz kendisi açar). Ayrı kural:
    `:has` tanımayan tarayıcı üstteki kuralı da atmasın. */
 .as-sss > details:has(:target) > summary {
   background: var(--as-vurgu-zemin);
-  box-shadow: inset 4px 0 0 var(--as-vurgu);
+  box-shadow: inset var(--as-hat-secili) 0 0 var(--as-vurgu);
 }
 
 /* Açılıp kapanma 180 ms; azaltılmış harekette --as-sure sıfırdır. Desteklemeyen tarayıcıda anında açılır. */
@@ -1686,6 +1709,30 @@ textarea.as-girdi {
 
 .as-tablo tbody tr:nth-child(even) {
   background: var(--as-arac-2);
+}
+
+/* ------------------------------------------------------------------ çizgi ve liste yardımcıları */
+
+/* Üst çizgi iki türlüdür: 1 px ayırır; 3 px vurgu seçileni gösterir. Kartta boşluk kartındır. */
+.as-hat {
+  border-block-start: var(--as-hat-ayirir) solid var(--as-cizgi);
+}
+
+.as-hat--secili {
+  border-block-start: var(--as-hat-secili) solid var(--as-vurgu);
+}
+
+.as-hat:where(:not(.as-kagit)) {
+  padding-block-start: var(--as-bosluk-4);
+}
+
+/* Uzun, kısa maddeli liste: tek sık biçim. */
+.as-liste-sik {
+  line-height: var(--as-satir-siki);
+}
+
+.as-liste-sik > li + li {
+  margin-top: var(--as-bosluk-1);
 }
 
 /* ------------------------------------------------------------------ karşıtlık temaları */
