@@ -106,6 +106,28 @@ async function olc(ad, genislik, { dokunma = false, aralik = false } = {}) {
       kayan: [...document.querySelectorAll('header .as-menu')].filter((e) => getComputedStyle(e).overflowX !== 'visible').length,
       eylem: eylem ? eylem.getClientRects().length > 0 : null,
       genelSatirda: new Set([...document.querySelectorAll('.as-ustbilgi:first-child :is(.as-ad, .as-menu a)')].map((e) => Math.round(kutu(e).top))).size,
+      tema: [...document.querySelectorAll('header .as-tema')]
+        .filter((e) => e.getClientRects().length > 0)
+        .map((e) => {
+          const dugmeler = [...e.querySelectorAll('button')];
+          return {
+            sol: kutu(e).left,
+            sag: kutu(e).right,
+            boylar: dugmeler.map((d) => [kutu(d).width, kutu(d).height]),
+            // Görünen söz: 1 px’e kırpılmış uzun ad sayılmaz.
+            sozler: dugmeler.map((d) => [...d.querySelectorAll('.as-tema__uzun, .as-tema__kisa')].filter((x) => kutu(x).width > 2).map((x) => x.textContent).join('+')),
+            adlar: dugmeler.map((d) => d.querySelector('.as-tema__uzun').textContent),
+          };
+        }),
+      marka: (() => {
+        const ad = document.querySelector('header .as-ad--ust');
+        const im = document.createElement('span');
+        im.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+        ad.append(im);
+        const taban = im.getBoundingClientRect().bottom;
+        im.remove();
+        return { boy: getComputedStyle(ad).fontSize, sol: kutu(ad).left, taban: Math.round(taban * 10) / 10 };
+      })(),
     };
   });
   await baglam.close();
@@ -113,21 +135,51 @@ async function olc(ad, genislik, { dokunma = false, aralik = false } = {}) {
 }
 
 test('iki satır: yükseklik sınırları; genel satır alçak; bağlantılar 44 px; yana taşma yok', { skip: atla }, async () => {
-  for (const [genislik, sinir] of [[1366, 112], [820, 112], [390, 120], [360, 124], [320, 168]]) {
+  // 0.5.0 sınırları (112, 112, 120, 124, 168) artı en çok 8 px: tema düğmesi her genişlikte üstte.
+  for (const [genislik, sinir] of [[1366, 120], [820, 120], [390, 128], [360, 132], [320, 176]]) {
     const o = await olc('iki', genislik, { dokunma: genislik < 500 });
     assert.ok(o.yukseklik <= sinir, `${genislik}: ${o.yukseklik} px > ${sinir}`);
     assert.deepEqual([o.disarida, o.kucuk, o.tasma, o.kayan], [[], [], 0, 0], `${genislik}`);
     if (genislik >= 360) {
-      assert.equal(o.satirlar[0], 44, `${genislik}: genel satır`);
+      // Geniş ekranda genel satırın üstünde tek satırlı üst bilgininkiyle aynı 8 px vardır.
+      assert.equal(o.satirlar[0], genislik >= 704 ? 52 : 44, `${genislik}: genel satır`);
       assert.equal(o.genelSatirda, 1, `${genislik}: ad ve üç bağlantı tek satır`);
     }
   }
 });
 
-test('tek satır: genel satır bugünkü boyunda', { skip: atla }, async () => {
-  for (const [genislik, boy] of [[1366, 63], [820, 61], [390, 45]]) {
+test('tek satır: genel satır alçak; telefonda ad ve tema düğmesi üstte, menü altında', { skip: atla }, async () => {
+  for (const [genislik, boy] of [[1366, 61], [820, 61], [683, 45], [390, 89], [320, 89]]) {
     const o = await olc('tek', genislik, { dokunma: genislik < 500 });
     assert.ok(Math.abs(o.yukseklik - boy) <= 1, `${genislik}: ${o.yukseklik} px`);
+    assert.deepEqual([o.disarida, o.kucuk, o.tasma, o.kayan], [[], [], 0, 0], `${genislik}`);
+  }
+});
+
+test('tema düğmesi her genişlikte ve büyütmede üstte, tek kopya, 44 px; 64rem altında kısa sözle', { skip: atla }, async () => {
+  for (const ad of ['iki', 'tek']) {
+    // 1097 ve 780: 1920 ve 1366’da %175; 683 ve 455: %200 ve %300.
+    for (const genislik of [1440, 1366, 1097, 1024, 1023, 820, 780, 683, 576, 575, 455, 390, 360, 356, 355, 320]) {
+      for (const aralik of [false, true]) {
+        const o = await olc(ad, genislik, { dokunma: genislik < 500, aralik });
+        const yer = `${ad} ${genislik}${aralik ? ' metin aralığı' : ''}`;
+        assert.equal(o.tema.length, 1, yer);
+        assert.deepEqual(o.tema[0].sozler, genislik >= 1024 ? ['Açık renk', 'Koyu renk'] : ['Açık', 'Koyu'], yer);
+        // Ekran okuyucudaki ad her zaman tamdır.
+        assert.deepEqual(o.tema[0].adlar, ['Açık renk', 'Koyu renk'], yer);
+        assert.ok(o.tema[0].boylar.every(([g, y]) => g >= 43.5 && y >= 43.5), `${yer}: ${o.tema[0].boylar}`);
+        assert.ok(o.tema[0].sol >= 0 && o.tema[0].sag <= genislik + 0.5, yer);
+        assert.deepEqual([o.disarida, o.tasma], [[], 0], yer);
+      }
+    }
+  }
+});
+
+test('"ASDers" tek satırlı ve iki satırlı üst bilgide aynı boyda, aynı yerde ve aynı taban çizgisinde', { skip: atla }, async () => {
+  for (const genislik of [1440, 1366, 820, 780, 683, 390, 360, 320]) {
+    const [iki, tek] = [await olc('iki', genislik), await olc('tek', genislik)];
+    assert.equal(iki.marka.boy, '21px', `${genislik}`);
+    assert.deepEqual(iki.marka, tek.marka, `${genislik}`);
   }
 });
 
@@ -249,11 +301,13 @@ test('madde imi tek ve dolu; iç içe listede de', { skip: atla }, async () => {
 });
 
 const KONTROLLER =
-  '<a id="bag" href="#x">bağlantı</a><div class="as-ustbilgi"><ul class="as-menu"><li><a href="#m">Menü</a></li></ul>' +
-  '<div class="as-tema"><button class="as-tema__secenek" aria-pressed="true">Açık renk</button><button class="as-tema__secenek" aria-pressed="false">Koyu renk</button></div></div>' +
-  '<div class="as-altbilgi__tema"><div class="as-tema" id="alt-tema"><button class="as-tema__secenek" aria-pressed="true">Açık renk</button><button class="as-tema__secenek" aria-pressed="false">Koyu renk</button></div></div>' +
-  '<div class="as-sss"><details><summary>Soru</summary><p>Yanıt</p></details></div><input class="as-girdi" aria-label="g"><button class="as-dugme">Düğme</button>';
-const KONTROL = ['#bag', '.as-menu a', '.as-tema__secenek', '.as-sss summary', '.as-girdi', '.as-dugme'];
+  '<a id="bag" href="#x">bağlantı</a><div class="as-ustbilgi"><ul class="as-menu"><li><a href="#m">Menü</a></li></ul>' + tema() + '</div>' +
+  `<div class="as-altbilgi__tema">${tema({ class: 'alt-tema' })}</div>` +
+  '<div class="as-sss"><details><summary>Soru</summary><p>Yanıt</p></details></div><div class="as-acilir"><button type="button" class="as-acilir__dugme">Bölüm</button></div>' +
+  '<input class="as-girdi" aria-label="g"><button class="as-dugme">Düğme</button>';
+const KONTROL = ['#bag', '.as-menu a', '.as-tema__yuz', '.as-sss summary', '.as-acilir__dugme', '.as-girdi', '.as-dugme'];
+// Tema düğmesi betik bağlanana kadar gizlidir: betikle açılır.
+const KONTROL_BETIGI = { betik: ['tema.js'] };
 
 test('her kontrolün geçişi 150 ms; hareketi azaltta 0', { skip: atla }, async () => {
   for (const [hareket, beklenen] of [['no-preference', '0.15s'], ['reduce', '0s']]) {
@@ -265,14 +319,14 @@ test('her kontrolün geçişi 150 ms; hareketi azaltta 0', { skip: atla }, async
         hepsi.push(...new Set(o.transitionDuration.split(', ')));
       }
       return hepsi;
-    }, { ek: { reducedMotion: hareket } });
+    }, { ...KONTROL_BETIGI, ek: { reducedMotion: hareket } });
     assert.deepEqual(sureler, KONTROL.map(() => beklenen), hareket);
   }
 });
 
 test('basılı hâl: bağlantı, menü, soru satırı ve tema seçeneği cevap verir; yalnız düğme iner', { skip: atla }, async () => {
   await ac(KONTROLLER, async (s) => {
-    for (const secici of ['#bag', '.as-menu a', '.as-sss summary', '.as-ustbilgi .as-tema__secenek >> nth=1', '#alt-tema .as-tema__secenek >> nth=1', '.as-dugme']) {
+    for (const secici of ['#bag', '.as-menu a', '.as-sss summary', '.as-acilir__dugme', '.as-ustbilgi .as-tema__secenek:nth-of-type(2) > .as-tema__yuz', '.alt-tema .as-tema__secenek:nth-of-type(2) > .as-tema__yuz', '.as-dugme']) {
       const oge = s.locator(secici).first();
       const hal = () => oge.evaluate((o) => [getComputedStyle(o).backgroundColor, getComputedStyle(o).transform]);
       const once = await hal();
@@ -286,23 +340,32 @@ test('basılı hâl: bağlantı, menü, soru satırı ve tema seçeneği cevap v
       assert.notEqual(basili[0], once[0], `${secici}: zemin`);
       assert.equal(basili[1] !== 'none', secici === '.as-dugme', `${secici}: iniş`);
     }
-  }, { ek: { reducedMotion: 'no-preference' } });
+  }, { ...KONTROL_BETIGI, ek: { reducedMotion: 'no-preference' } });
 });
 
-test('tema düğmesi: üstte çerçevesiz, altta çerçeveli; geçerli seçenek mürekkeptir ve ✓ taşır', { skip: atla }, async () => {
+test('tema düğmesi: üstte ve altta aynı bölmeli parça; geçerli seçenek mürekkeple dolu ve ✓ taşır', { skip: atla }, async () => {
   for (const tema of ['acik', 'koyu']) {
     const d = tonlar(tema);
-    const [ust, alt, secili, isaret] = await ac(KONTROLLER, async (s) => [
-      (await stil(s, '.as-ustbilgi .as-tema', ['borderTopColor', 'backgroundColor']))[0],
-      (await stil(s, '#alt-tema', ['borderTopColor']))[0],
-      await stil(s, '.as-tema__secenek[aria-pressed="true"]', ['backgroundColor', 'color']),
-      await s.$$eval('.as-tema__secenek[aria-pressed="true"]', (o) => o.map((e) => getComputedStyle(e, '::before').visibility)),
-    ], { koyu: tema === 'koyu' });
-    assert.deepEqual(ust, { borderTopColor: 'rgba(0, 0, 0, 0)', backgroundColor: 'rgba(0, 0, 0, 0)' }, tema);
-    assert.equal(hex(alt.borderTopColor), d['--as-kenar'], tema);
-    assert.deepEqual([secili[0].backgroundColor, hex(secili[0].color)], ['rgba(0, 0, 0, 0)', d['--as-metin']], tema);
-    assert.deepEqual([hex(secili[1].backgroundColor), hex(secili[1].color)], [d['--as-metin'], d['--as-kagit']], tema);
-    assert.deepEqual(isaret, ['visible', 'visible']);
+    const [kutular, yuzler, isaret] = await ac(KONTROLLER, async (s) => {
+      await s.waitForTimeout(250); // geçiş 150 ms
+      return [
+        await s.$$eval('.as-tema', (o) =>
+          o.map((e) => {
+            const c = getComputedStyle(e, '::before');
+            return [c.borderTopColor, c.borderTopWidth, c.borderTopLeftRadius, c.backgroundColor, e.getBoundingClientRect().height, e.getBoundingClientRect().width];
+          }),
+        ),
+        await stil(s, '.as-tema__yuz', ['backgroundColor', 'color', 'borderTopLeftRadius']),
+        await s.$$eval('.as-tema__yuz', (o) => o.map((e) => getComputedStyle(e, '::before').visibility)),
+      ];
+    }, { ...KONTROL_BETIGI, koyu: tema === 'koyu' });
+    assert.deepEqual(kutular[0], kutular[1], `${tema}: üst ve alt aynı`);
+    assert.deepEqual([hex(kutular[0][0]), kutular[0][1], kutular[0][2], hex(kutular[0][3])], [d['--as-kenar'], '1px', '8px', d['--as-kagit']], tema);
+    const secili = tema === 'koyu' ? [1, 0] : [0, 1];
+    const [dolu, bos] = secili.map((i) => yuzler[i]);
+    assert.deepEqual([hex(dolu.backgroundColor), hex(dolu.color), dolu.borderTopLeftRadius], [d['--as-metin'], d['--as-kagit'], '5px'], tema);
+    assert.deepEqual([bos.backgroundColor, hex(bos.color)], ['rgba(0, 0, 0, 0)', d['--as-metin']], tema);
+    assert.deepEqual(secili.map((i) => isaret[i]), ['visible', 'hidden'], tema);
   }
 });
 
@@ -469,4 +532,164 @@ test('yazdırma: düğme basılmaz, kart ve tablo satırı bölünmez, koyu seç
     assert.equal(await s.locator('img').evaluate((g) => g.loading), 'eager');
     assert.ok((await s.pdf()).length > 1000);
   }, { koyu: true, betik: ['yazdir.js'] });
+});
+
+/* ------------------------------------------------------------------ 0.5.1: çerçeve, açılır bölüm, yazdırma */
+
+const aygit = await bilesen(oku('astro/Aygit.astro'), 'Aygit');
+const acilir = await bilesen(oku('astro/Acilir.astro'), 'Acilir');
+const gonder = await bilesen(oku('astro/BaglantiGonder.astro'), 'BaglantiGonder');
+
+/** Sayfa noktalarının ekrandaki renkleri (`#rrggbb`): görüntü alınır, tarayıcının kendisinde okunur. */
+async function renkler(s, noktalar) {
+  const goruntu = (await s.screenshot({ fullPage: true })).toString('base64');
+  return s.evaluate(async ([veri, noktalar]) => {
+    const g = new Image();
+    g.src = `data:image/png;base64,${veri}`;
+    await g.decode();
+    const tuval = document.createElement('canvas');
+    Object.assign(tuval, { width: g.width, height: g.height });
+    const c = tuval.getContext('2d');
+    c.drawImage(g, 0, 0);
+    return noktalar.map(([x, y]) => `#${[...c.getImageData(x, y, 1, 1).data.slice(0, 3)].map((n) => n.toString(16).padStart(2, '0')).join('')}`);
+  }, [goruntu, noktalar]);
+}
+
+/** Kare köşeli, kasaya dayalı içerik: köşeden taşıyorsa bu renk kasanın üstünde görünür. */
+const DOLGU = '<div style="width:20rem;max-width:100%;height:12rem;background:var(--as-engel)"></div>';
+
+test('çerçeve: kare köşeli içerik kasanın yuvarlak köşesinden taşmaz (ekran, telefon; açık ve koyu)', { skip: atla }, async () => {
+  const govde =
+    `<div style="display:flex;gap:2rem;align-items:flex-start;padding:2rem">` +
+    `<div style="width:30rem">${aygit({ tur: 'ekran' }, { default: DOLGU })}</div>${aygit({ tur: 'telefon', kaydir: false }, { default: DOLGU })}${aygit({ tur: 'telefon' }, { default: DOLGU.repeat(4) })}</div>`;
+  for (const tema of ['acik', 'koyu']) {
+    const d = tonlar(tema);
+    await ac(govde, async (s) => {
+      const olcum = await s.$$eval('.as-aygit', (o) =>
+        o.map((e) => {
+          const g = e.querySelector('.as-aygit__govde').getBoundingClientRect();
+          const ic = e.querySelector('.as-aygit__ic').getBoundingClientRect();
+          const c = getComputedStyle(e.querySelector('.as-aygit__govde'));
+          return { kose: c.borderTopLeftRadius, kasa: c.borderLeftWidth, ic: { x: Math.round(ic.left), y: Math.round(ic.top), sag: Math.round(ic.right), alt: Math.round(Math.min(ic.bottom, g.bottom - 6)) }, ayak: e.children.length };
+        }),
+      );
+      for (const o of olcum) assert.deepEqual([o.kose, o.kasa, o.ayak], ['14px', '6px', 1], tema);
+      // İçeriğin dört köşesindeki piksel: kare köşe taşsaydı içerik rengi, kesildiyse kasa rengi okunurdu.
+      const noktalar = olcum.flatMap(({ ic }) => [[ic.x, ic.y], [ic.sag - 1, ic.y], [ic.x, ic.alt - 1], [ic.sag - 1, ic.alt - 1]]);
+      const orta = olcum.map(({ ic }) => [Math.round((ic.x + ic.sag) / 2), ic.y + 40]);
+      const okunan = await renkler(s, [...noktalar, ...orta]);
+      const icerik = okunan.slice(noktalar.length);
+      assert.deepEqual(icerik, Array(3).fill(d['--as-engel']), `${tema}: içerik görünür`);
+      assert.deepEqual(okunan.slice(0, noktalar.length).filter((r) => r === d['--as-engel']), [], `${tema}: köşede içerik`);
+    }, { koyu: tema === 'koyu' });
+  }
+});
+
+test('sahne: ekranın ve telefonun kasaları aynı alt çizgide; adlardan biri olmasa da', { skip: atla }, async () => {
+  const ic = '<div style="height:20rem">x</div>';
+  for (const adlar of [{}, { ekran: true }, { telefon: true }, { ekran: true, telefon: true }]) {
+    const govde =
+      '<div class="as-sahne">' +
+      aygit({ tur: 'ekran', ad: 'Ekran', adGorunur: adlar.ekran === true }, { default: ic }) +
+      aygit({ tur: 'telefon', ad: 'Telefon', adGorunur: adlar.telefon === true }, { default: ic }) +
+      '</div>';
+    const [ekran, telefon] = await ac(govde, (s) => s.$$eval('.as-aygit__govde', (o) => o.map((e) => [e.getBoundingClientRect().bottom, e.getBoundingClientRect().left])), { genislik: 1440 });
+    assert.ok(Math.abs(ekran[0] - telefon[0]) < 0.6, `${JSON.stringify(adlar)}: ${ekran[0]} ${telefon[0]}`);
+    assert.ok(ekran[1] < telefon[1], 'yan yana');
+  }
+});
+
+const ACILIR =
+  acilir({ ac: 'Kısaltmaları göster', kapa: 'Kısaltmaları gizle', id: 'k' }, { default: '<p>Matematik</p><p id="ic">Türkçe</p>' }).replace(/<script>[\s\S]*?<\/script>/, '') +
+  '<details class="as-acilir"><summary>Satır</summary><p>Yanıt</p></details>';
+
+test('açılır bölüm: dar ekranda `hidden="until-found"`, açıkken "gizle"; çapa ve sayfa içi arama açar; genişte düğme yok', { skip: atla }, async () => {
+  const hal = (s) =>
+    s.evaluate(() => {
+      const d = document.querySelector('.as-acilir__dugme');
+      const g = document.querySelector('#k');
+      return [d.hidden, d.getAttribute('aria-expanded'), d.textContent.trim(), g.getAttribute('hidden'), getComputedStyle(g).contentVisibility === 'visible' && g.getBoundingClientRect().height > 0];
+    });
+  await ac(ACILIR, async (s) => {
+    assert.deepEqual(await hal(s), [false, 'false', 'Kısaltmaları göster', 'until-found', false]);
+    await s.click('.as-acilir__dugme');
+    assert.deepEqual(await hal(s), [false, 'true', 'Kısaltmaları gizle', null, true]);
+    await s.click('.as-acilir__dugme');
+    assert.deepEqual(await hal(s), [false, 'false', 'Kısaltmaları göster', 'until-found', false]);
+    // Tarayıcının araması gövdeye `beforematch` gönderir.
+    await s.evaluate(() => document.querySelector('#k').dispatchEvent(new Event('beforematch')));
+    assert.deepEqual(await hal(s), [false, 'true', 'Kısaltmaları gizle', null, true]);
+    await s.click('.as-acilir__dugme');
+    await s.evaluate(() => (location.hash = '#ic'));
+    await s.waitForFunction(() => document.querySelector('.as-acilir__dugme').getAttribute('aria-expanded') === 'true');
+    assert.deepEqual(await hal(s), [false, 'true', 'Kısaltmaları gizle', null, true]);
+    // Aynı biçim: düğme satırı ile <summary> aynı ölçü ve yazıda; hedef 44 px’ten büyük.
+    const [dugme, ozet] = await stil(s, '.as-acilir__dugme, details.as-acilir > summary', ['minHeight', 'fontSize', 'fontWeight', 'paddingLeft', 'display']);
+    assert.deepEqual(dugme, ozet);
+    assert.equal(dugme.minHeight, '60px');
+    // Genişleyen ekranda düğme kalkar, içerik açık kalır.
+    await s.setViewportSize({ width: 1366, height: 700 });
+    await s.waitForFunction(() => document.querySelector('.as-acilir__dugme').hidden);
+    assert.equal(await s.locator('#k').getAttribute('hidden'), null);
+    assert.equal(await s.locator('.as-acilir__dugme').isVisible(), false);
+  }, { genislik: 390, betik: ['acilir.js'] });
+  // Betik yoksa her şey açıktır, düğme yoktur.
+  const betiksiz = await ac(ACILIR, hal, { genislik: 390 });
+  assert.deepEqual([betiksiz[0], betiksiz[3], betiksiz[4]], [true, null, true]);
+});
+
+test('yazdırma: kapalı yanıtlar ve bölümler basılır, sonra kapanır; künye yalnız kâğıtta', { skip: atla }, async () => {
+  const govde =
+    '<div class="as-sss"><details name="g"><summary>Bir</summary><p class="y">Yanıt bir</p></details><details name="g"><summary>İki</summary><p class="y">Yanıt iki</p></details></div>' +
+    ACILIR + '<p class="as-baski-kunye"><span>ornek.example</span><span>ad@example.com</span></p>';
+  await ac(govde, async (s) => {
+    const olc = () =>
+      s.evaluate(() => ({
+        acik: [...document.querySelectorAll('details')].map((d) => d.open),
+        yanit: [...document.querySelectorAll('.y, #k, details.as-acilir p')].map((e) => e.checkVisibility() && e.getBoundingClientRect().height > 0),
+        kunye: document.querySelector('.as-baski-kunye').getClientRects().length,
+        bolum: document.querySelector('#k').getAttribute('hidden'),
+      }));
+    const once = await olc();
+    assert.deepEqual([once.acik, once.yanit, once.kunye, once.bolum], [[false, false, false], [false, false, false, false], 0, 'until-found']);
+    // Tarayıcı yazdırırken bu olayları kendisi gönderir.
+    await s.evaluate(() => {
+      window.olaylar = [];
+      for (const tur of ['beforeprint', 'afterprint']) addEventListener(tur, () => window.olaylar.push(tur));
+    });
+    await s.pdf();
+    assert.deepEqual(await s.evaluate(() => window.olaylar), ['beforeprint', 'afterprint']);
+    await s.evaluate(() => dispatchEvent(new Event('beforeprint')));
+    await s.emulateMedia({ media: 'print' });
+    const baski = await olc();
+    assert.deepEqual([baski.acik, baski.yanit, baski.bolum], [[true, true, true], [true, true, true, true], null]);
+    assert.ok(baski.kunye > 0);
+    assert.equal(await s.locator('.as-acilir__dugme').isVisible(), false);
+    await s.emulateMedia({ media: 'screen' });
+    await s.evaluate(() => dispatchEvent(new Event('afterprint')));
+    const sonra = await olc();
+    assert.deepEqual([sonra.acik, sonra.kunye, sonra.bolum], [once.acik, 0, 'until-found']);
+    assert.deepEqual(await s.$$eval('details[name]', (d) => d.map((x) => x.getAttribute('name'))), ['g', 'g']);
+  }, { genislik: 390, betik: ['acilir.js', 'yazdir.js'] });
+});
+
+test('bağlantıyı gönder: düğme ve yollar arası boşluk eşit; kısa adres sola yaslı, ortalı sütunda ortalı', { skip: atla }, async () => {
+  const kutu = gonder({ adres: 'https://ornek.example/urun/' }).replace(/<script>[\s\S]*?<\/script>/, '');
+  // Site boşluğu kıssa da (dar ilk ekran) yollar aynı boşlukta kalır.
+  for (const [stilEki, bosluk] of [['', 8], ['<style>.as-gonder{gap:4px}</style>', 4]]) {
+    await ac(stilEki + kutu, async (s) => {
+      await s.click('[data-gonder-dugme]');
+      const [aralar, adres] = await s.evaluate(() => {
+        const d = [...document.querySelectorAll('.as-gonder__dugme, .as-gonder__secenekler > *')].map((e) => e.getBoundingClientRect());
+        const p = document.querySelector('.as-gonder__adres');
+        const soz = document.createRange();
+        soz.selectNodeContents(p);
+        return [d.slice(1).map((k, i) => Math.round(k.top - d[i].bottom)), Math.round(soz.getClientRects()[0].left - document.querySelector('.as-gonder').getBoundingClientRect().left)];
+      });
+      assert.deepEqual(aralar, [bosluk, bosluk, bosluk]);
+      assert.equal(adres, 0);
+    }, { genislik: 390, betik: ['gonder.js'] });
+  }
+  const orta = await ac(`<div class="as-ortali">${kutu}</div>`, (s) => stil(s, '.as-gonder__adres', ['textAlign', 'alignSelf']), { genislik: 390 });
+  assert.deepEqual(orta, [{ textAlign: 'center', alignSelf: 'center' }]);
 });

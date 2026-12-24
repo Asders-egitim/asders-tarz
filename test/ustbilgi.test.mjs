@@ -55,7 +55,7 @@ test('geriye uyum: 0.2.2 ürün sitesi çağrısı (üst şerit, `menuSigdir`, e
   );
   assert.equal(
     html,
-    '<header><div class="as-ustserit"><div class="as-sayfa as-ustserit__ic"><span>Bir<a href="https://asders.net/">ASDers</a>ürünü</span><i>dil</i></div></div><div class="as-ustbilgi"><div class="as-sayfa as-ustbilgi__ic as-ustbilgi__ic--sigdir"><a class="as-ad" href="/tr/" aria-label="Ürün, ana sayfa">Ürün</a><nav aria-label="Ana menü"><ul class="as-menu"><li><a href="/tr/0/">Özellikler</a></li><li><a href="/tr/1/">İndir</a></li><li><a href="/tr/2/">Lisans</a></li><li><a href="/tr/3/">Yardım</a></li><li><a href="/tr/4/" aria-current="page">İletişim</a></li></ul></nav><div class="as-ustbilgi__dokunmatik"><button>Bağlantıyı gönder</button></div><a class="as-dugme as-ustbilgi__eylem" href="https://ornek.com/">Tarayıcıda aç</a></div></div></header>',
+    '<header><div class="as-ustserit"><div class="as-sayfa as-ustserit__ic"><span>Bir<a href="https://asders.net/">ASDers</a>ürünü</span><div class="as-ustbilgi__sag"><i>dil</i></div></div></div><div class="as-ustbilgi"><div class="as-sayfa as-ustbilgi__ic as-ustbilgi__ic--sigdir"><a class="as-ad" href="/tr/" aria-label="Ürün, ana sayfa">Ürün</a><nav aria-label="Ana menü"><ul class="as-menu"><li><a href="/tr/0/">Özellikler</a></li><li><a href="/tr/1/">İndir</a></li><li><a href="/tr/2/">Lisans</a></li><li><a href="/tr/3/">Yardım</a></li><li><a href="/tr/4/" aria-current="page">İletişim</a></li></ul></nav><div class="as-ustbilgi__dokunmatik"><button>Bağlantıyı gönder</button></div><a class="as-dugme as-ustbilgi__eylem" href="https://ornek.com/">Tarayıcıda aç</a></div></div></header>',
   );
 });
 
@@ -120,7 +120,8 @@ test('satır başına en çok dört bağlantı: beşincisinde derleme kırılır
 const ikiSatir = parca.slice(parca.indexOf('/* İki satırlı gezinti'), parca.indexOf('/* Üst marka şeridi')).replace(/\/\*[\s\S]*?\*\//g, '');
 
 test('sözleşme, iki satır: menü gizlenmez, küçülmez, kaymaz; sığmayan sarar', () => {
-  assert.doesNotMatch(ikiSatir, /display:\s*none/);
+  // Menü ve adlar gizlenmez (yuvanın iki kopyasından biri gizlenir: tarayıcı ölçümü tarayici.test.mjs).
+  assert.doesNotMatch(ikiSatir, /\.(as-menu|as-ad)[^{}]*\{[^}]*display:\s*none/);
   // Yazı yalnız 18 ve 21 px'lik basamaklarla yazılır (--as-boy-3, --as-boy-4).
   for (const [, boy] of ikiSatir.matchAll(/font-size:\s*([^;]+);/g)) assert.match(boy, /^var\(--as-boy-[34]\)$/);
   assert.match(parca, /\n\.as-menu \{\s*display: flex;\s*flex-wrap: wrap;/);
@@ -132,7 +133,9 @@ test('`genel` satırı yalnız ürün sayfasında alçak (`--ustte`); tek satır
   assert.match(ciz({ genel: GENEL, urun: URUN }), /class="as-ustbilgi as-ustbilgi--genel as-ustbilgi--ustte"/);
   assert.match(ciz({ genel: GENEL }), /class="as-ustbilgi as-ustbilgi--genel"/);
   assert.match(ikiSatir, /\.as-ustbilgi--ustte > \.as-ustbilgi__ic \{\s*padding-block: 0;/);
-  assert.match(ikiSatir, /\.as-ustbilgi--ustte \.as-ad \{\s*font-size: var\(--as-boy-3\);/);
+  // Marka adının boyu tektir: hiçbir satır kuralı onu değiştirmez.
+  assert.match(parca, /\.as-ad--ust,[^{]*\{[^}]*font-size: var\(--as-boy-4\);/);
+  assert.doesNotMatch(parca, /\.as-ustbilgi[^{}]*(?<!:not\()\.as-ad--ust[^{}]*\{[^}]*font-size/);
   // Seçili bağlantı düz ağırlığın altında kalmasın: kalın yazan kural sonra gelir.
   assert.ok(ikiSatir.indexOf('.as-ustbilgi--ustte .as-menu a[aria-current]') > ikiSatir.indexOf('.as-ustbilgi--ustte .as-menu a {'));
   // Ürün adı alçaltılmaz.
@@ -172,4 +175,19 @@ test('örnek sayfalar: ürün sayfasında iki satır, ASDers sayfasında tek sat
   }
   assert.match(ornek, /<div id="yedek">/);
   assert.match(ornek, /href="#yedek"/);
+});
+
+test('`ust-sag` yuvası: genel satırda ve ürün satırında çizilir; boşken sarmalı da yoktur', () => {
+  const iki = ciz({ genel: GENEL, urun: URUN }, { 'ust-sag': '<i>tema</i>' });
+  assert.equal(iki.split('<div class="as-ustbilgi__sag"><i>tema</i></div>').length - 1, 2);
+  // Ürün satırında ürün adının hemen ardından, menüden önce: görünen sıra ile odak sırası aynı.
+  assert.match(iki, /ASDers Çizelge<\/a><div class="as-ustbilgi__sag">/);
+  assert.equal(ciz({ genel: GENEL }, { 'ust-sag': '<i>tema</i>' }).split('<i>tema</i>').length - 1, 1);
+  assert.doesNotMatch(ciz({ genel: GENEL, urun: URUN }), /as-ustbilgi__sag/);
+  assert.doesNotMatch(ciz({ ad: 'ASDers', adHref: '/tr/' }), /as-ustbilgi__sag/);
+});
+
+test('marka adı bölünmez: `.as-ad`, `.as-urun-adi`, `.as-bolunmez`', () => {
+  assert.match(parca, /\n\.as-urun-adi,\s*\.as-bolunmez \{\s*white-space: nowrap;/);
+  assert.match(parca, /\n\.as-ad \{[^}]*white-space: nowrap;/);
 });

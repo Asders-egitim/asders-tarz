@@ -2,8 +2,10 @@
    Bir türev yeni kural yazmaz, değişken değiştirir (ör. .as-dugme--birincil yalnız --dugme-* atar). */
 
 /* Her kontrol aynı hızda cevap verir (150 ms; hareketi azaltta 0). Bağlantılar temel.css'te, düğme aşağıda. */
-.as-tema__secenek,
+.as-tema__yuz,
 .as-sss summary,
+.as-acilir__dugme,
+details.as-acilir > summary,
 .as-girdi {
   transition:
     background-color var(--as-sure-hizli) var(--as-yay),
@@ -480,7 +482,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--as-bosluk-3);
+  gap: var(--as-bosluk-2);
   width: 100%;
 }
 
@@ -497,7 +499,8 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--as-bosluk-2);
+  /* Ana düğme ile yollar ve yolların arası hep aynı boşluktur; site `.as-gonder`in boşluğunu değiştirirse de. */
+  gap: inherit;
   width: 100%;
 }
 
@@ -521,18 +524,21 @@
   padding: 0;
 }
 
+/* Kısa adres satırı sola yaslıdır (çevresindeki yazı gibi); ortalı sütunda ortalı kalır. */
 .as-gonder__adres {
+  align-self: flex-start;
   max-width: 100%;
   overflow-wrap: break-word;
+  text-align: start;
+}
+
+.as-ortali .as-gonder__adres {
+  align-self: center;
   text-align: center;
 }
 
 /* Üst bilginin dokunmatik yuvasında: kısa adres yalnız yollar açılınca (ya da betik yokken) yazar, satır
    uzamasın; düğmenin sözü dar tablette iki satıra sığar; yollar açılınca yuva kendi satırına geçer. */
-.as-ustbilgi__dokunmatik .as-gonder {
-  gap: var(--as-bosluk-2);
-}
-
 .as-ustbilgi__dokunmatik .as-gonder[data-hazir]:not([data-acik]) .as-gonder__adres {
   display: none;
 }
@@ -711,7 +717,8 @@
 
 /* Ad yazısı: simge + ad. Simge yoksa yalnız ad; yer tutucu çizilmez.
    Yazımı tektir: "ASDers", "ASDers Çizelge" (büyük harfe çevrilmez, "AS" ayrı renklenmez).
-   Ürün adı: Sans 700, ürünün vurgusunda. Üst marka (--ust): Serif 600, mürekkep. */
+   Ürün adı: Sans 700, ürünün vurgusunda. Üst marka (--ust): Serif 600, mürekkep, her sayfada ve her genişlikte tek boy
+   (21 px): sayfadan sayfaya zıplamaz. */
 .as-ad {
   display: inline-flex;
   align-items: center;
@@ -737,8 +744,15 @@
 .as-ad--ust:visited {
   color: var(--as-metin);
   font-family: var(--as-yazi-anlati);
+  font-size: var(--as-boy-4);
   font-weight: 600;
   letter-spacing: 0;
+}
+
+/* Marka ve ürün adı satır ortasında bölünmez. Metnin içinde: <span class="as-bolunmez">ASDers Çizelge</span>. */
+.as-urun-adi,
+.as-bolunmez {
+  white-space: nowrap;
 }
 
 .as-ad > img,
@@ -948,8 +962,7 @@
     text-decoration-color: var(--as-vurgu);
   }
 
-  .as-ustbilgi--genel .as-ad,
-  .as-ustbilgi--urun .as-ad {
+  .as-ustbilgi--urun .as-ad:not(.as-ad--ust) {
     font-size: var(--as-boy-4);
   }
 
@@ -962,13 +975,6 @@
 
   .as-ustbilgi--genel .as-menu {
     column-gap: 0.625rem;
-  }
-}
-
-/* Büyük telefon (390 px): genel satırın adı menüyle aynı boya iner ve satır tek satırda kalır. */
-@media (min-width: 24rem) and (max-width: 43.99rem) {
-  .as-ustbilgi--genel .as-ad {
-    font-size: var(--as-boy-3);
   }
 }
 
@@ -1007,8 +1013,7 @@
     column-gap: var(--as-bosluk-1);
   }
 
-  .as-ustbilgi--genel .as-ad,
-  .as-ustbilgi--urun .as-ad {
+  .as-ustbilgi--urun .as-ad:not(.as-ad--ust) {
     font-size: var(--as-boy-4);
   }
 
@@ -1017,15 +1022,23 @@
   }
 }
 
-/* Ürün sayfasında genel satır: ad 18 px, satır 44 px, sözler düz ağırlıkta; seçili ve üstünde olan alttan
-   çizilir (kutunun dibindeki çizgi ürün satırının vurgu çizgisine yapışırdı). Yukarıdaki kuralları ezer: sona
-   yazılır. */
+/* Ürün sayfasında genel satır alçaktır (44 px), sözler düz ağırlıktadır; seçili ve üstünde olan alttan çizilir
+   (kutunun dibindeki çizgi ürün satırının vurgu çizgisine yapışırdı). Ad tek satırlı üst bilgidekiyle aynı boyda ve
+   aynı yerdedir: üstte aynı 8 px (aşağıda). Yukarıdaki kuralları ezer: sona yazılır. */
 .as-ustbilgi--ustte > .as-ustbilgi__ic {
   padding-block: 0;
 }
 
-.as-ustbilgi--ustte .as-ad {
-  font-size: var(--as-boy-3);
+/* Geniş ekranda genel satırın üst boşluğu tek satırlı üst bilgininkiyle aynıdır: "ASDers" sayfa değişince yerinden
+   oynamaz. Ürün satırı o kadar sıkışır. */
+@media (min-width: 44rem) {
+  .as-ustbilgi--ustte > .as-ustbilgi__ic {
+    padding-block-start: var(--as-bosluk-2);
+  }
+
+  .as-ustbilgi--urun > .as-ustbilgi__ic {
+    padding-block: 0.375rem;
+  }
 }
 
 .as-ustbilgi--ustte .as-menu a {
@@ -1079,31 +1092,44 @@
 
 /* ------------------------------------------------------------------ tema düğmesi */
 
-/* "Açık renk" / "Koyu renk" (astro/TemaDugmesi.astro, js/tema.js). İki seçenek de yazıyla görünür; geçerli olan
-   işaretlidir (✓). Üst bilgide her zaman çerçevesiz, alt bilgide çerçeveli ve geçerli olan dolu; rengi hep
-   mürekkeptir (ürün vurgusu değil). Betik yoksa `hidden` kalır: çalışmayan düğme gösterilmez. */
+/* "Açık renk" / "Koyu renk" (astro/TemaDugmesi.astro, js/tema.js): her yerde aynı bölmeli parça. Geçerli seçenek dolu
+   ve ✓ ile işaretlidir; rengi hep mürekkeptir (ürün vurgusu değil). Basma hedefi (düğme) 44 px'tir; görünen kutu
+   36 px'tir (--tema-ust, --tema-alt kadar içeride). Betik yoksa `hidden` kalır: çalışmayan düğme gösterilmez. */
 .as-tema {
+  --tema-ust: 0.25rem;
+  --tema-alt: 0.25rem;
+
+  position: relative;
   display: inline-flex;
   flex-wrap: wrap;
-  border: 1px solid var(--as-kenar);
-  border-radius: var(--as-kose-md);
-  background: var(--as-kagit);
+  padding-inline: 3px;
+  isolation: isolate;
 }
 
 .as-tema[hidden] {
   display: none;
 }
 
+.as-tema::before {
+  content: "";
+  position: absolute;
+  inset: var(--tema-ust) 0 var(--tema-alt);
+  z-index: -1;
+  border: 1px solid var(--as-kenar);
+  border-radius: var(--as-kose-md);
+  background: var(--as-kagit);
+}
+
 .as-tema__secenek {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--as-bosluk-2);
+  min-width: 2.75rem;
   min-height: 2.75rem; /* 44 px */
-  padding: 0 var(--as-bosluk-4) 0 var(--as-bosluk-3);
+  padding: var(--tema-ust) 0 var(--tema-alt);
   border: 0;
-  border-radius: calc(var(--as-kose-md) - 1px);
-  background: transparent;
+  border-radius: var(--as-kose-md);
+  background: none;
   color: var(--as-metin);
   font-family: var(--as-yazi-arac);
   font-size: var(--as-boy-3);
@@ -1113,16 +1139,26 @@
   cursor: pointer;
 }
 
-.as-tema__secenek:hover {
+.as-tema__yuz {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--as-bosluk-2);
+  min-height: 1.875rem; /* 36 px'lik kutunun 3 px içinde */
+  padding: 0 var(--as-bosluk-3) 0 var(--as-bosluk-2);
+  border-radius: var(--as-kose-sm);
+}
+
+.as-tema__secenek:hover > .as-tema__yuz {
   background: var(--as-vurgu-zemin);
 }
 
-.as-tema__secenek[aria-pressed="false"]:active {
+.as-tema__secenek[aria-pressed="false"]:active > .as-tema__yuz {
   background: var(--as-cizgi-ince);
 }
 
 /* İşaretin yeri her iki seçenekte ayrılır: seçim değişince düğme yerinden oynamaz. */
-.as-tema__secenek::before {
+.as-tema__yuz::before {
   content: "";
   width: 0.4rem;
   height: 0.75rem;
@@ -1133,50 +1169,119 @@
   visibility: hidden;
 }
 
-.as-tema__secenek[aria-pressed="true"] {
+.as-tema__secenek[aria-pressed="true"] > .as-tema__yuz {
   background: var(--as-metin);
   color: var(--as-kagit);
 }
 
-.as-tema__secenek[aria-pressed="true"]::before {
+.as-tema__secenek[aria-pressed="true"] > .as-tema__yuz::before {
   visibility: visible;
 }
 
-/* Üst bilgide yalnız geniş ekranda: dar ekranda iki satırlı üst bilginin boyu korunur, düğme alt bilgidedir. */
+/* Kısa biçim yalnız üst bilgide (aşağıda); tam biçimde simge ve kısa söz yoktur. */
+.as-tema .as-tema__simge,
+.as-tema__kisa {
+  display: none;
+}
+
+/* Üst bilgide yer daralınca düğme gizlenmez, kısalır: güneş / ay ve "Açık" / "Koyu"; seçili olan dolgudan bellidir.
+   Uzun ad ekran okuyucuda kalır. */
 @media (max-width: 63.99rem) {
-  .as-ustbilgi .as-tema,
-  .as-ustserit .as-tema {
-    display: none;
+  :is(.as-ustbilgi, .as-ustserit) .as-tema__yuz {
+    gap: var(--as-bosluk-1);
+    padding-inline: 0.375rem;
+  }
+
+  :is(.as-ustbilgi, .as-ustserit) .as-tema__yuz::before {
+    content: none;
+  }
+
+  :is(.as-ustbilgi, .as-ustserit) .as-tema .as-simge {
+    display: block;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: 0;
+  }
+
+  :is(.as-ustbilgi, .as-ustserit) .as-tema__kisa {
+    display: inline;
+  }
+
+  :is(.as-ustbilgi, .as-ustserit) .as-tema__uzun {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 
-/* Üst bilgide (ve üst şeritte) "Açık renk / Koyu renk" her sayfada çerçevesiz ve dolgusuzdur: dolu kutu satırın
-   en ağır ögesi olup adı ve menüyü bastırırdı. Geçerli seçenek ✓ ile bellidir (ve `aria-pressed`); basma hedefi
-   44 px kalır. Saydam kenar satırın boyunu korur; 44 px'lik ürün sayfası satırında kalkar. */
-:is(.as-ustbilgi, .as-ustserit) .as-tema {
-  border-color: transparent;
-  background: none;
+/* Üst bilgideki yer: genel satırın sağı. */
+.as-ustbilgi__sag {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--as-bosluk-3);
 }
 
-.as-ustbilgi--ustte .as-tema {
-  border: 0;
+.as-ustbilgi--urun .as-ustbilgi__sag {
+  display: none;
 }
 
-:is(.as-ustbilgi, .as-ustserit) .as-tema .as-tema__secenek {
-  padding-inline: var(--as-bosluk-1);
-  background: none;
-  color: var(--as-metin);
-  font-weight: 500;
-  forced-color-adjust: auto;
+.as-ustserit__ic:has(.as-ustbilgi__sag) {
+  flex-wrap: wrap;
 }
 
-:is(.as-ustbilgi, .as-ustserit) .as-tema .as-tema__secenek:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
+@media (min-width: 36rem) {
+  .as-ustbilgi--genel > .as-ustbilgi__ic > nav {
+    margin-inline-start: auto;
+  }
 }
 
-:is(.as-ustbilgi, .as-ustserit) .as-tema .as-tema__secenek:active {
-  background: var(--as-cizgi-ince);
+/* Telefon: genel satırda ad ve düğme üstte, menü altında tam genişlikte. */
+@media (max-width: 35.99rem) {
+  .as-ustbilgi--genel > .as-ustbilgi__ic > .as-ustbilgi__sag {
+    order: 1;
+    margin-inline-start: auto;
+  }
+
+  .as-ustbilgi--genel > .as-ustbilgi__ic:has(> .as-ustbilgi__sag) > nav {
+    order: 2;
+    flex-basis: 100%;
+  }
+}
+
+/* 356-575 px, ürün sayfası: genel satır tek satır kalır (ad ve menü); düğme ürün adının sağına iner. Ürün adı satırı
+   36 px'tir; görünen kutu üstteki çizgiden ayrık dursun diye aşağıda çizilir (basma hedefi 44 px). */
+@media (min-width: 22.25rem) and (max-width: 35.99rem) {
+  .as-ustbilgi--ustte > .as-ustbilgi__ic > .as-ustbilgi__sag {
+    display: none;
+  }
+
+  .as-ustbilgi--ustte > .as-ustbilgi__ic:has(> .as-ustbilgi__sag) > nav {
+    order: 0;
+    flex-basis: auto;
+  }
+
+  .as-ustbilgi--urun > .as-ustbilgi__ic > .as-ustbilgi__sag {
+    display: flex;
+    margin-block: 0 -0.5rem;
+    margin-inline-start: auto;
+  }
+
+  .as-ustbilgi--urun > .as-ustbilgi__ic > .as-ad:has(~ .as-ustbilgi__sag) {
+    margin-block: 0 -0.5rem;
+  }
+
+  .as-ustbilgi--urun > .as-ustbilgi__ic:has(> .as-ustbilgi__sag) > nav {
+    flex-basis: 100%;
+  }
+
+  .as-ustbilgi--urun .as-tema {
+    --tema-ust: 0.5rem;
+    --tema-alt: 0rem;
+  }
 }
 
 .as-altbilgi__tema {
@@ -1522,7 +1627,10 @@
   }
 }
 
-/* ------------------------------------------------------------------ sık sorulanlar */
+/* ------------------------------------------------------------------ açılır bölüm: sık sorulanlar ve dar ekranda kapanan */
+
+/* Tek biçim: oklu satır. Üç kullanımı vardır: `.as-sss` listesi; tek başına <details class="as-acilir">; dar ekranda
+   kapanan bölüm (Acilir.astro, js/acilir.js): <div class="as-acilir"><button class="as-acilir__dugme">. */
 
 .as-sss {
   border-top: 1px solid var(--as-cizgi);
@@ -1533,7 +1641,9 @@
   border-bottom: 1px solid var(--as-cizgi);
 }
 
-.as-sss summary {
+.as-sss summary,
+.as-acilir__dugme,
+details.as-acilir > summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1548,16 +1658,34 @@
   cursor: pointer;
 }
 
-.as-sss summary:hover {
+.as-acilir__dugme {
+  width: 100%;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--as-yazi-arac);
+  text-align: start;
+}
+
+.as-acilir__dugme[hidden] {
+  display: none;
+}
+
+.as-sss summary:hover,
+.as-acilir__dugme:hover,
+details.as-acilir > summary:hover {
   background: var(--as-vurgu-zemin);
 }
 
-.as-sss summary:active {
+.as-sss summary:active,
+.as-acilir__dugme:active,
+details.as-acilir > summary:active {
   background: var(--as-cizgi-ince);
 }
 
 /* Soru başlık listesine girsin: <summary><h3>Soru</h3></summary>. Başlık yazısını summary'den alır. */
-.as-sss summary > :is(h2, h3, h4) {
+.as-sss summary > :is(h2, h3, h4),
+details.as-acilir > summary > :is(h2, h3, h4) {
   margin: 0;
   font: inherit;
   text-wrap: pretty;
@@ -1589,11 +1717,14 @@
   block-size: auto;
 }
 
-.as-sss summary::-webkit-details-marker {
+.as-sss summary::-webkit-details-marker,
+details.as-acilir > summary::-webkit-details-marker {
   display: none;
 }
 
-.as-sss summary::after {
+.as-sss summary::after,
+.as-acilir__dugme::after,
+details.as-acilir > summary::after {
   content: "";
   flex: none;
   width: 0.7rem;
@@ -1605,13 +1736,36 @@
   transition: transform var(--as-sure) var(--as-yay);
 }
 
-.as-sss details[open] > summary::after {
+.as-sss details[open] > summary::after,
+.as-acilir__dugme[aria-expanded="true"]::after,
+details.as-acilir[open] > summary::after {
   transform: rotate(-135deg) translate(-2px, -2px);
 }
 
-.as-sss details > :not(summary) {
+.as-sss details > :not(summary),
+details.as-acilir > :not(summary) {
   padding-inline: var(--as-bosluk-3);
   padding-bottom: var(--as-bosluk-5);
+}
+
+/* Satırın çizgileri yalnız düğme varken (dar ekran). Kapalı gövde kutu çizmez: boşluk yalnız açıkken. */
+details.as-acilir,
+.as-acilir:has(> .as-acilir__dugme:not([hidden])) {
+  border-block: 1px solid var(--as-cizgi);
+}
+
+/* Art arda iki satır arasında tek çizgi; üstteki çizgisizse (geniş ekran) alttakinin çizgisi kalır. */
+:is(details.as-acilir, .as-acilir:has(> .as-acilir__dugme:not([hidden]))) + .as-acilir {
+  border-top: 0;
+}
+
+.as-acilir:has(> .as-acilir__dugme:not([hidden])) > .as-acilir__govde:not([hidden]) {
+  padding: var(--as-bosluk-2) var(--as-bosluk-3) var(--as-bosluk-5);
+}
+
+/* Yazdırılırken açılma geçişi olmaz (js/yazdir.js). */
+[data-yazdiriliyor] details::details-content {
+  transition: none;
 }
 
 /* ------------------------------------------------------------------ form */
@@ -1942,24 +2096,54 @@ select.as-girdi {
   }
 
   /* Seçili tema seçeneği dolu kalır (birincil düğmedeki gibi). */
-  .as-tema {
+  .as-tema::before {
     border-color: ButtonText;
   }
 
-  .as-tema__secenek,
-  .as-tema__secenek:hover {
+  .as-tema__secenek > .as-tema__yuz,
+  .as-tema__secenek:hover > .as-tema__yuz {
     background: ButtonFace;
     color: ButtonText;
   }
 
-  .as-tema__secenek[aria-pressed="true"] {
+  .as-tema__secenek[aria-pressed="true"] > .as-tema__yuz {
     background: Highlight;
     color: HighlightText;
     forced-color-adjust: none;
   }
 }
 
+/* Kâğıdın sonundaki künye (AltBilgi `baski`): ekranda yoktur. */
+.as-baski-kunye {
+  display: none;
+}
+
 @media print {
+  .as-baski-kunye {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--as-bosluk-2) var(--as-bosluk-6);
+    width: 100%;
+    max-width: none;
+    margin-top: var(--as-bosluk-6);
+    padding: var(--as-bosluk-3) var(--as-kenar-boslugu) 0;
+    border-top: 1px solid var(--as-cizgi);
+    break-inside: avoid;
+  }
+
+  .as-baski-kunye > span {
+    white-space: nowrap;
+  }
+
+  /* Kapalı gelen bölüm düğmesinin sözü ("… göster") kâğıtta işe yaramaz; içerik açık basılır. */
+  .as-acilir__dugme {
+    display: none;
+  }
+
+  [hidden="until-found"] {
+    content-visibility: visible;
+  }
+
   /* Kâğıtta basılacak düğme yoktur: silik bir kutu olarak çıkardı. */
   .as-ustbilgi,
   .as-altbilgi,

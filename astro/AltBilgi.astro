@@ -3,7 +3,9 @@
 // Şeritte 48 kare vardır; CSS ekrana göre 12, 24 ya da 48'ini tam kare olarak çizer.
 // İmza cümlesi `imza` yuvasına yazılır (içinde üst markaya bağlantı olur). `tema` yuvası: "Açık renk / Koyu renk"
 // düğmesi (TemaDugmesi.astro); yuva boşsa hiçbir şey eklenmez.
-// Alt bilgi her sayfada olduğu için yazdırma betiğini (js/yazdir.js) de o yükler.
+// Alt bilgi her sayfada olduğu için yazdırma betiğini (js/yazdir.js) de o yükler. `baski`: yazdırmada alt bilgi
+// basılmaz; sayfanın sonunda yalnız site adresi ve e-posta kalır (ekranda görünmez). Adresler çağrıdan gelir,
+// pakette yazılmaz.
 interface Baglanti {
   ad: string;
   href: string;
@@ -14,9 +16,12 @@ interface Props {
   telif: string;
   /** Alt bilgi gezintisinin ekran okuyucudaki adı. */
   ad?: string;
+  /** Kâğıdın sonuna basılacak künye: site adresi ve e-posta. Verilmezse hiçbir şey basılmaz. */
+  baski?: { adres?: string; eposta?: string } | undefined;
 }
 
-const { sutunlar, telif, ad = "Alt bilgi" } = Astro.props;
+const { sutunlar, telif, ad = "Alt bilgi", baski } = Astro.props;
+const kunye = [baski?.adres, baski?.eposta].filter((s): s is string => Boolean(s));
 ---
 
 <footer class="as-altbilgi">
@@ -53,6 +58,15 @@ const { sutunlar, telif, ad = "Alt bilgi" } = Astro.props;
     </div>
   </div>
 </footer>
+{
+  kunye.length > 0 && (
+    <p class="as-baski-kunye">
+      {kunye.map((s) => (
+        <span>{s}</span>
+      ))}
+    </p>
+  )
+}
 
 <script>
   import "../js/yazdir.js";

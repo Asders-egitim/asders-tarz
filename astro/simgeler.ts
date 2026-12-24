@@ -30,6 +30,20 @@ export const SIMGELER = {
   'dis-baglanti': ['M15 3h6v6', 'M10 14 21 3', 'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'],
   // chevron-down (açılır liste)
   ok: ['m6 9 6 6 6-6'],
+  // sun (açık renk)
+  gunes: [
+    'M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0',
+    'M12 2v2',
+    'M12 20v2',
+    'm4.93 4.93 1.41 1.41',
+    'm17.66 17.66 1.41 1.41',
+    'M2 12h2',
+    'M20 12h2',
+    'm6.34 17.66-1.41 1.41',
+    'm19.07 4.93-1.41 1.41',
+  ],
+  // moon (koyu renk)
+  ay: ['M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z'],
 } as const;
 
 export type SimgeAdi = keyof typeof SIMGELER;

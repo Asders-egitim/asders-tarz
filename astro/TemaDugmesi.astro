@@ -1,22 +1,43 @@
 ---
 // "Açık renk" / "Koyu renk" seçimi (stil css/parca.css `.as-tema`, betik js/tema.js). İki düğme yan yana durur ve
 // geçerli olan `aria-pressed="true"`dur: tek bir aç-kapa düğmesinde "Koyu renk" yazısı şimdiki hâl mi yapılacak iş
-// mi belli olmaz. Betik yoksa grup `hidden` kalır. Erken yükleme (parlama olmasın) için <head>'e js/tema-erken.js
-// eklenir (README). CSP: satır içi betik yok; kullanan site vite.build.assetsInlineLimit = 0 ile derlemeli.
+// mi belli olmaz. Üst bilgide ve alt bilgide aynı parçadır; üst bilgide yer daralınca (64rem altı, büyütme) CSS kısa
+// biçime geçer: güneş / ay ve "Açık" / "Koyu"; ekran okuyucudaki ad tam kalır. Betik yoksa grup `hidden` kalır.
+// Erken yükleme (parlama olmasın) için <head>'e js/tema-erken.js eklenir (README). CSP: satır içi betik yok;
+// kullanan site vite.build.assetsInlineLimit = 0 ile derlemeli.
+import { SIMGELER } from "./simgeler.ts";
+
 interface Props {
   acik?: string;
   koyu?: string;
+  /** Üst bilginin kısa biçimindeki sözler; tam adın başındaki sözcük olmalıdır. Başka dilde verilmezse tam ad yazar. */
+  acikKisa?: string;
+  koyuKisa?: string;
   /** Grubun ekran okuyucudaki adı. */
   ad?: string;
   class?: string;
 }
 
 const { acik = "Açık renk", koyu = "Koyu renk", ad = "Sayfanın rengi", class: sinif } = Astro.props;
+const { acikKisa = acik === "Açık renk" ? "Açık" : acik, koyuKisa = koyu === "Koyu renk" ? "Koyu" : koyu } = Astro.props;
+const secenekler = [
+  { tema: "acik", uzun: acik, kisa: acikKisa, simge: SIMGELER.gunes },
+  { tema: "koyu", uzun: koyu, kisa: koyuKisa, simge: SIMGELER.ay },
+] as const;
 ---
 
 <div class:list={["as-tema", sinif]} role="group" aria-label={ad} data-tema-dugmesi hidden>
-  <button type="button" class="as-tema__secenek" data-tema-sec="acik" aria-pressed="true">{acik}</button>
-  <button type="button" class="as-tema__secenek" data-tema-sec="koyu" aria-pressed="false">{koyu}</button>
+  {secenekler.map((s) => (
+    <button type="button" class="as-tema__secenek" data-tema-sec={s.tema} aria-pressed={s.tema === "acik" ? "true" : "false"}>
+      <span class="as-tema__yuz">
+        <svg class="as-simge as-tema__simge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          {s.simge.map((d) => <path d={d} />)}
+        </svg>
+        <span class="as-tema__uzun">{s.uzun}</span>
+        <span class="as-tema__kisa" aria-hidden="true">{s.kisa}</span>
+      </span>
+    </button>
+  ))}
 </div>
 
 <script>

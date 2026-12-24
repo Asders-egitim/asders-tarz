@@ -1,0 +1,32 @@
+---
+// Dar ekranda kapanan bölüm (stil css/parca.css `.as-acilir`, betik js/acilir.js). Tek açılır bölüm biçimi: sık
+// sorulanlarla aynı oklu satır; açıkken adı "gizle" biçimine döner. Kapalı bölüm `hidden="until-found"` taşır: sayfa
+// içi arama ve çapa bağlantısı onu açar. Geniş ekranda ve betik yoksa düğme yoktur, içerik açıktır.
+// CSP: satır içi betik yok; kullanan site vite.build.assetsInlineLimit = 0 ile derlemeli.
+interface Props {
+  /** Kapalıyken düğmenin sözü (ör. "Kısaltmaları göster"). */
+  ac: string;
+  /** Açıkken düğmenin sözü (ör. "Kısaltmaları gizle"). */
+  kapa: string;
+  /** Gövdenin kimliği; sayfada tek olmalı. */
+  id: string;
+  /** Bölümün kapandığı ekran (medya sorgusu). Öntanım: 40rem altı; her genişlikte: "all". */
+  medya?: string;
+  class?: string;
+}
+
+const { ac, kapa, id, medya = "(max-width: 39.99rem)", class: sinif } = Astro.props;
+---
+
+<div class:list={["as-acilir", sinif]} data-acilir={medya}>
+  <button type="button" class="as-acilir__dugme" aria-expanded="false" aria-controls={id} data-ac={ac} data-kapa={kapa} hidden>
+    <span class="as-acilir__soz">{ac}</span>
+  </button>
+  <div class="as-acilir__govde" id={id}>
+    <slot />
+  </div>
+</div>
+
+<script>
+  import "../js/acilir.js";
+</script>

@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import { bilesen } from './astro-ciz.mjs';
+import { SIMGELER } from '../astro/simgeler.ts';
 import { cekirdek, oku, urunler } from './renk.mjs';
 import { Oge, yay } from './sahte-dom.mjs';
 
@@ -130,24 +131,27 @@ test('erken betik küçük ve düz betik (modül değil)', () => {
 const ciz = await bilesen(oku('astro/TemaDugmesi.astro'), 'TemaDugmesi');
 const altBilgi = await bilesen(oku('astro/AltBilgi.astro'), 'AltBilgi');
 
-test('düğme: iki gerçek düğme, görünen yazıyla; betik bağlanana kadar gizli', () => {
+test('düğme: iki gerçek düğme; her birinde simge, tam ad ve ekran okuyucudan gizli kısa söz; betiğe kadar gizli', () => {
   const html = ciz();
-  assert.equal(
-    html,
-    '<div class="as-tema" role="group" aria-label="Sayfanın rengi" data-tema-dugmesi hidden><button type="button" class="as-tema__secenek" data-tema-sec="acik" aria-pressed="true">Açık renk</button><button type="button" class="as-tema__secenek" data-tema-sec="koyu" aria-pressed="false">Koyu renk</button></div>',
-  );
-  for (const sayfa of ['ornek/index.html', 'ornek/asders.html']) assert.equal(oku(sayfa).split(html).length, 3, sayfa);
+  assert.match(html, /^<div class="as-tema" role="group" aria-label="Sayfanın rengi" data-tema-dugmesi hidden><button type="button" class="as-tema__secenek" data-tema-sec="acik" aria-pressed="true"><span class="as-tema__yuz"><svg class="as-simge as-tema__simge"[^>]*aria-hidden="true"/);
+  assert.match(html, /<span class="as-tema__uzun">Açık renk<\/span><span class="as-tema__kisa" aria-hidden="true">Açık<\/span><\/span><\/button><button type="button" class="as-tema__secenek" data-tema-sec="koyu" aria-pressed="false">/);
+  assert.match(html, /<span class="as-tema__uzun">Koyu renk<\/span><span class="as-tema__kisa" aria-hidden="true">Koyu<\/span><\/span><\/button><\/div>$/);
+  // Güneş ve ay paketin çizimleridir.
+  assert.deepEqual([...html.matchAll(/<path d="([^"]+)"/g)].map((e) => e[1]), [...SIMGELER.gunes, ...SIMGELER.ay]);
+  // Örnek sayfalar bileşenin çıktısını birebir taşır: üstte (ürün sayfasında iki satırda) ve altta aynı parça.
+  for (const [sayfa, kez] of [['ornek/index.html', 3], ['ornek/asders.html', 2]]) assert.equal(oku(sayfa).split(html).length - 1, kez, sayfa);
 });
 
-test('düğme: sözler başka dilde verilebilir', () => {
+test('düğme: sözler başka dilde verilebilir; kısa söz verilmezse tam ad yazar', () => {
   const html = ciz({ acik: 'Light', koyu: 'Dark', ad: 'Page colour' });
-  assert.match(html, /aria-label="Page colour".*>Light<\/button>.*>Dark<\/button>/);
+  assert.match(html, /aria-label="Page colour".*>Light<\/span><span class="as-tema__kisa" aria-hidden="true">Light<\/span>.*>Dark<\/span><span class="as-tema__kisa" aria-hidden="true">Dark</);
 });
 
-test('sözleşme: gizli grup gerçekten gizli, hedef 44 px, betiksiz satır içi kod yok', () => {
+test('sözleşme: gizli grup gerçekten gizli, hedef 44 px, betiksiz satır içi kod yok; dar ekranda düğme gizlenmez', () => {
   const css = oku('css/parca.css');
   assert.match(css, /\.as-tema\[hidden\] \{\s*display: none;/);
   assert.match(css, /\.as-tema__secenek \{[^}]*min-height: 2\.75rem;/);
+  assert.doesNotMatch(css, /\.as-ust(bilgi|serit) \.as-tema,?\s*[^{]*\{\s*display: none;/);
   assert.doesNotMatch(ciz(), /<style|\sstyle=|<script|\son\w+=/);
 });
 

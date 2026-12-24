@@ -7,6 +7,9 @@
 //    `menuSigdir` ister.
 // Menü dar ekranda gizlenmez: gizli menü, teknolojiden anlamayan okuru kaybeder. `eylem-dokunmatik` yuvası,
 // dokunmatik tablette eylem düğmesinin yerine geçer. Bütün satırlar <header> yer iminin içindedir.
+// `ust-sag` yuvası (tema düğmesi) her genişlikte görünür: genel satırın sağında. İki satırlı düzende yuva ürün
+// satırına da çizilir ve CSS yalnız birini gösterir: dar telefonda (356-575 px) genel satırda yer yoktur, ürün adının
+// sağında durur. Yuvaya `id` taşıyan bir şey koymayın (iki kez çizilir).
 interface Baglanti {
   ad: string;
   href: string;
@@ -83,6 +86,7 @@ const { ad, adHref, adEtiketi, menu = [], eylem, ustMarka, menuAdi = "Ana menü"
 const { menuSigdir = false } = Astro.props;
 /* Dokunmatik tablette (hover yok, en az 44rem) eylem düğmesinin yerine geçen öge, ör. "Bağlantıyı gönder". */
 const dokunmatikYuvasi = Astro.slots.has("eylem-dokunmatik");
+const sagYuvasi = Astro.slots.has("ust-sag");
 const duz = (yol: string): string => yol.replace(/\/+$/, "");
 /** Tam eşleşen bağlantı "page"; ürün sayfasında genel satırdaki ürün bağlantısı "true" (içinde bulunulan bölüm). */
 const secili = (href: string, bolum?: string): "page" | "true" | undefined => {
@@ -121,7 +125,11 @@ for (const satir of [genel, urun]) {
               </ul>
             </nav>
           )}
-          <slot name="ust-sag" />
+          {sagYuvasi && (
+            <div class="as-ustbilgi__sag">
+              <slot name="ust-sag" />
+            </div>
+          )}
         </div>
       </div>
       {urun && (
@@ -130,6 +138,11 @@ for (const satir of [genel, urun]) {
             <a class="as-ad" href={urun.adHref} aria-label={urun.adEtiketi}>
               {urun.ad}
             </a>
+            {sagYuvasi && (
+              <div class="as-ustbilgi__sag">
+                <slot name="ust-sag" />
+              </div>
+            )}
             {urun.menu && urun.menu.length > 0 && (
               <nav aria-label={urun.menuAdi ?? urun.ad}>
                 <ul class="as-menu">
@@ -168,7 +181,11 @@ for (const satir of [genel, urun]) {
             <span>
               {ustMarka.once} <a href={ustMarka.href}>{ustMarka.ad}</a> {ustMarka.sonra}
             </span>
-            <slot name="ust-sag" />
+            {sagYuvasi && (
+              <div class="as-ustbilgi__sag">
+                <slot name="ust-sag" />
+              </div>
+            )}
           </div>
         </div>
       )}
@@ -204,7 +221,11 @@ for (const satir of [genel, urun]) {
               {eylem.ad}
             </a>
           )}
-          {!ustMarka && <slot name="ust-sag" />}
+          {!ustMarka && sagYuvasi && (
+            <div class="as-ustbilgi__sag">
+              <slot name="ust-sag" />
+            </div>
+          )}
         </div>
       </div>
     </header>

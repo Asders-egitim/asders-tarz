@@ -1,4 +1,4 @@
-// Simge takımı: on iki Lucide çizimi, hepsi aynı ölçü ve kalınlıkta, ekran okuyucudan gizli, rengi yazınınki.
+// Simge takımı: on dört Lucide çizimi, hepsi aynı ölçü ve kalınlıkta, ekran okuyucudan gizli, rengi yazınınki.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { SIMGELER } from '../astro/simgeler.ts';
@@ -8,8 +8,8 @@ import { oku } from './renk.mjs';
 const ciz = await bilesen(oku('astro/Simge.astro'), 'Simge');
 const css = oku('css/simge.css');
 
-test('on iki simge: yazıcı, telefon, bilgisayar, kilit, takvim, posta, indir, büyüt, onay, bilgi, dış bağlantı, ok', () => {
-  assert.deepEqual(Object.keys(SIMGELER), ['yazici', 'telefon', 'bilgisayar', 'kilit', 'takvim', 'posta', 'indir', 'buyut', 'onay', 'bilgi', 'dis-baglanti', 'ok']);
+test('on dört simge: yazıcı, telefon, bilgisayar, kilit, takvim, posta, indir, büyüt, onay, bilgi, dış bağlantı, ok, güneş, ay', () => {
+  assert.deepEqual(Object.keys(SIMGELER), ['yazici', 'telefon', 'bilgisayar', 'kilit', 'takvim', 'posta', 'indir', 'buyut', 'onay', 'bilgi', 'dis-baglanti', 'ok', 'gunes', 'ay']);
   // Yalnız yol komutları ve sayılar: dosya elle yazılır, bozuk bir karakter sessizce boş simge olurdu.
   for (const [ad, yollar] of Object.entries(SIMGELER)) {
     for (const d of yollar) assert.match(d, /^[Mm][\d\s.\-MmLlHhVvAaZz]+$/, ad);
@@ -45,6 +45,6 @@ test('örnek sayfalar paketin çizimlerini gösterir (kopya yazılır, ayrışma
     assert.ok(simgeler.length > 12, sayfa);
     const cizimler = simgeler.map(([, ic]) => [...ic.matchAll(/<path d="([^"]+)"><\/path>/g)].map((e) => e[1]).join('|'));
     assert.deepEqual(cizimler.filter((c) => !bilinen.has(c)), [], sayfa);
-    assert.equal(new Set(cizimler).size, bilinen.size, `${sayfa}: on iki simgenin hepsi`);
+    assert.equal(new Set(cizimler).size, bilinen.size, `${sayfa}: simgelerin hepsi`);
   }
 });
