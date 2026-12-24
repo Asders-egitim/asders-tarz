@@ -1,0 +1,28 @@
+---
+// Sayfa içi başlık listesi: üstünde "Bu sayfada", altında bölüm bağlantıları (stil css/parca.css `.as-icindekiler`,
+// betik js/icindekiler.js). Bulunulan bölüm solda 3 px vurgu çizgisi ve 600 ağırlıkla işaretlenir; betik yoksa düz
+// liste kalır. Yanda yapışması için `.as-yanli` sarmalı içinde kullanılır.
+// CSP: satır içi betik yok; kullanan site vite.build.assetsInlineLimit = 0 ile derlemeli.
+interface Props {
+  /** `yol`: sayfa içi çapa ("#kurulum"). */
+  baglar: readonly { yol: string; ad: string }[];
+  /** Listenin görünen başlığı ve gezintinin ekran okuyucudaki adı. */
+  baslik?: string;
+  /** Gezintinin kimliği (sayfada birden çok liste varsa her birine ayrı verilir). */
+  kimlik?: string;
+  class?: string;
+}
+
+const { baglar, baslik = "Bu sayfada", kimlik = "as-icindekiler", class: sinif } = Astro.props;
+---
+
+<nav class:list={["as-icindekiler", sinif]} id={kimlik} aria-labelledby={`${kimlik}-baslik`}>
+  <p class="as-icindekiler__baslik" id={`${kimlik}-baslik`}>{baslik}</p>
+  <ul>
+    {baglar.map((b) => (<li><a href={b.yol}>{b.ad}</a></li>))}
+  </ul>
+</nav>
+
+<script>
+  import "../js/icindekiler.js";
+</script>

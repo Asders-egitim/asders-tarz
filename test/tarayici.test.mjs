@@ -7,7 +7,7 @@ import { readFile } from 'node:fs/promises';
 import { after, test } from 'node:test';
 import { chromium } from 'playwright-core';
 import { bilesen } from './astro-ciz.mjs';
-import { oku, temalar } from './renk.mjs';
+import { oku, temalar, urunler } from './renk.mjs';
 
 let tarayici;
 for (const secenek of [{}, { channel: 'chrome' }]) {
@@ -344,4 +344,38 @@ test('simge: 24 px, sözün solunda 8 px, yazının renginde; zorlanmış renkte
       assert.ok(o.ortaFarki <= 3, `${zorlu} ${i}: ${o.ortaFarki} px`);
     }
   }
+});
+
+const icindekiler = await bilesen(oku('astro/Icindekiler.astro'), 'Icindekiler');
+
+test('içindekiler: çizgisiz bağlantılar, kaydırınca bulunulan bölüm solda 3 px vurgu ve 600', { skip: atla }, async () => {
+  const bolumler = ['a', 'b', 'c', 'd'];
+  const govde =
+    '<div class="as-sayfa as-yanli">' +
+    icindekiler({ baglar: bolumler.map((b) => ({ yol: `#${b}`, ad: `Bölüm ${b}` })) }) +
+    `<div>${bolumler.map((b, i) => `<section id="${b}" style="height:${i === 3 ? 120 : 900}px"><h2>Bölüm ${b}</h2></section>`).join('')}</div></div>`;
+  await ac(govde, async (s) => {
+    const secili = () => s.$$eval('.as-icindekiler a[aria-current="location"]', (o) => o.map((a) => a.getAttribute('href')));
+    const bekle = async (beklenen) => {
+      await s.waitForFunction((h) => document.querySelector('.as-icindekiler a[aria-current]')?.getAttribute('href') === h, beklenen, { timeout: 3000 });
+      assert.deepEqual(await secili(), [beklenen]);
+    };
+    await bekle('#a');
+    await s.evaluate(() => document.querySelector('#c').scrollIntoView({ behavior: 'instant' }));
+    await bekle('#c');
+    await s.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+    await bekle('#d');
+    await s.evaluate(() => document.querySelector('#b').scrollIntoView({ behavior: 'instant' }));
+    await bekle('#b');
+    await s.waitForTimeout(250); // renk geçişi 150 ms
+    const [sec, diger] = await stil(s, '.as-icindekiler a:is([href="#b"], [href="#c"])', ['borderLeftColor', 'borderLeftWidth', 'fontWeight', 'textDecorationLine', 'height']);
+    assert.deepEqual([hex(sec.borderLeftColor), sec.borderLeftWidth, sec.fontWeight, sec.textDecorationLine], [temalar(urunler.find((u) => u.ad === 'cizelge')).acik['--as-vurgu'], '3px', '600', 'none']);
+    assert.deepEqual([diger.borderLeftColor, diger.fontWeight, diger.textDecorationLine], ['rgba(0, 0, 0, 0)', '400', 'none']);
+    assert.ok(Number.parseFloat(sec.height) >= 44);
+  }, { betik: ['icindekiler.js'] });
+});
+
+test('içindekiler: betik yoksa düz liste, hiçbir bağlantı işaretli değil', { skip: atla }, async () => {
+  const govde = icindekiler({ baglar: [{ yol: '#a', ad: 'A' }] }) + '<section id="a"><h2>A</h2></section>';
+  assert.equal(await ac(govde, (s) => s.$$eval('[aria-current]', (o) => o.length)), 0);
 });

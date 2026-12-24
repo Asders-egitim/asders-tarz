@@ -192,8 +192,18 @@
   }
 }
 
-/* İçindekiler (isteğe bağlı): <nav class="as-icindekiler" aria-label="…"><ul><li><a href="#…">. Dar ekranda üstte, akışta;
-   80rem'den geniş ekranda yanda yapışır. Yan sütun için sarmal: <div class="as-sayfa as-yanli">nav + içerik. */
+/* İçindekiler (Icindekiler.astro, js/icindekiler.js): <nav class="as-icindekiler" aria-labelledby="…">
+   <p class="as-icindekiler__baslik">Bu sayfada</p><ul><li><a href="#…">. Dar ekranda üstte, akışta; 80rem'den geniş
+   ekranda yanda yapışır. Yan sütun için sarmal: <div class="as-sayfa as-yanli">nav + içerik.
+   Bağlantılar çizgisizdir (başlık ne olduklarını söyler), yalnız üstüne gelince çizilir; bulunulan bölüm solda
+   3 px vurgu ve 600 ağırlık alır. */
+.as-icindekiler__baslik {
+  max-width: none;
+  margin: 0 0 var(--as-bosluk-2);
+  font-size: var(--as-boy-3);
+  font-weight: 600;
+}
+
 .as-icindekiler ul {
   columns: 17rem 2;
   column-gap: var(--as-bosluk-6);
@@ -217,9 +227,20 @@
   display: flex;
   align-items: center;
   min-height: 2.75rem;
-  padding-block: var(--as-bosluk-2);
+  padding: var(--as-bosluk-2) var(--as-bosluk-2) var(--as-bosluk-2) var(--as-bosluk-3);
+  border-inline-start: var(--as-hat-secili) solid transparent;
   color: var(--as-metin);
   line-height: var(--as-satir-siki);
+  text-decoration-line: none;
+}
+
+.as-icindekiler a:hover {
+  text-decoration-line: underline;
+}
+
+.as-icindekiler a[aria-current] {
+  border-inline-start-color: var(--as-vurgu);
+  font-weight: 600;
 }
 
 @media (min-width: 80rem) {
@@ -1818,6 +1839,15 @@ textarea.as-girdi {
   }
 
   /* Saydam kenar burada görünür olur: seçili olmayan menü ögesinin çizgisi zemine boyanır. */
+  /* Saydam kenar burada görünür olur: bulunulmayan bölümün çizgisi de zemine boyanır. */
+  .as-icindekiler a {
+    border-inline-start-color: Canvas;
+  }
+
+  .as-icindekiler a[aria-current] {
+    border-inline-start-color: Highlight;
+  }
+
   .as-menu a {
     border-block-color: Canvas;
   }
