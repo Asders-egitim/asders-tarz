@@ -29,6 +29,8 @@ export function addAttribute(deger, ad) {
   return new Html(deger === true ? ` ${ad}` : ` ${ad}="${kacir(deger)}"`);
 }
 
+/** `{...ozellikler}` yayılımı (Alan.astro). */
+export const spreadAttributes = (ozellikler) => new Html(Object.entries(ozellikler).map(([ad, deger]) => addAttribute(deger, ad).metin).join(''));
 export const createComponent = (ciz) => ciz;
 export const createAstro = () => ({});
 export const createMetadata = () => ({});
@@ -37,6 +39,5 @@ export const renderComponent = (_, __, ___, ____, yuvalar) => yuvalar?.default?.
 const bos = () => new Html('');
 export {
   bos as createTransitionScope, bos as defineScriptVars, bos as defineStyleVars, bos as maybeRenderHead,
-  bos as mergeSlots, bos as renderHead, bos as renderScript, bos as renderTransition, bos as spreadAttributes,
-  bos as unescapeHTML,
+  bos as mergeSlots, bos as renderHead, bos as renderScript, bos as renderTransition, bos as unescapeHTML,
 };

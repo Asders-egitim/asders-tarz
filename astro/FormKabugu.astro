@@ -38,6 +38,8 @@ interface Props {
     denetimBekleniyor?: string;
     /** Robot denetimi açık ama süresinde tamamlanmadıysa aynı yerde gösterilen söz. */
     denetimTamamlanmadi?: string;
+    /** Robot denetimi kutusu gelene dek yerinde yazan söz. */
+    robotYeri?: string;
   };
 }
 
@@ -96,7 +98,11 @@ const bol = (cumle: string): [once: string, sonra: string] => {
       <label for={`${kimlik}-web`}>{metinler.balKovasi}</label>
       <input id={`${kimlik}-web`} name="website" type="text" tabindex="-1" autocomplete="off" />
     </div>
-    {siteAnahtari && <div class="cf-turnstile" tabindex="-1" data-sitekey={siteAnahtari} data-language={dil} />}
+    {siteAnahtari && (
+      <div class="cf-turnstile" tabindex="-1" data-sitekey={siteAnahtari} data-language={dil}>
+        <span class="as-robot-yeri">{metinler.robotYeri ?? "Robot denetimi burada açılır."}</span>
+      </div>
+    )}
     {metinler.bilgi && <p>{metinler.bilgi}</p>}
     <p>
       <button type="submit" class="as-dugme as-dugme--birincil as-dugme--buyuk">{metinler.dugme}</button>

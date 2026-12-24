@@ -100,6 +100,11 @@
   gap: var(--as-yigin-boslugu);
 }
 
+/* Formda alanlar arası 24 px (--genis ve --dar bunu ezer). */
+.as-yigin:where(form) {
+  --as-yigin-boslugu: var(--as-bosluk-5);
+}
+
 .as-yigin--genis {
   --as-yigin-boslugu: var(--as-bosluk-6);
 }
@@ -438,6 +443,21 @@
   box-shadow: none;
   cursor: default;
   transform: none;
+}
+
+/* Dar kapta büyük düğme küçülür: tek satırlık söz daha kararlıdır. 18 px yazı ve 48 px boy korunur. Kap olan:
+   büyük düğme taşıyan kart (ortalı sütundaki kart hariç: o içeriği kadar geniştir) ve elle `.as-kap`. */
+.as-kap,
+:not(.as-ortali) > .as-kagit:has(.as-dugme--buyuk) {
+  container-type: inline-size;
+}
+
+@container (max-width: 18rem) {
+  .as-dugme--buyuk {
+    min-height: 3rem;
+    padding-inline: var(--as-bosluk-4);
+    font-size: var(--as-boy-3);
+  }
 }
 
 .as-dugmeler {
@@ -1627,6 +1647,21 @@ textarea.as-girdi {
   resize: vertical;
 }
 
+/* Açılır liste: tarayıcının oku yerine soru satırındaki ok (iki çapraz çizgi), sağdan 16 px. */
+select.as-girdi {
+  appearance: none;
+  padding-inline-end: 3rem;
+  background-image:
+    linear-gradient(45deg, transparent calc(50% - 1.5px), var(--as-soluk) 0 calc(50% + 1.5px), transparent 0),
+    linear-gradient(-45deg, transparent calc(50% - 1.5px), var(--as-soluk) 0 calc(50% + 1.5px), transparent 0);
+  background-position:
+    right calc(var(--as-bosluk-4) + 8px) center,
+    right var(--as-bosluk-4) center;
+  background-size: 8px 8px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
 .as-girdi::placeholder {
   color: var(--as-soluk);
 }
@@ -1637,8 +1672,9 @@ textarea.as-girdi {
 
 .as-girdi:disabled {
   border-color: var(--as-kenar);
-  background: var(--as-kagit-gomuk);
+  background-color: var(--as-kagit-gomuk);
   color: var(--as-soluk);
+  cursor: default;
 }
 
 .as-girdi[aria-invalid="true"] {
@@ -1699,6 +1735,21 @@ textarea.as-girdi {
   line-height: 0;
 }
 
+/* Kutu gelene dek yerinde ne olacağı yazar (boş 65 px hata gibi duruyordu). Robot denetimi kutuya bir şey
+   ekleyince söz kalkar. */
+.as-formkabugu .as-robot-yeri {
+  display: flex;
+  align-items: center;
+  min-height: 65px;
+  color: var(--as-soluk);
+  font-size: var(--as-boy-3);
+  line-height: var(--as-satir);
+}
+
+.as-formkabugu .as-robot-yeri:not(:only-child) {
+  display: none;
+}
+
 /* Denetim sözü düğmenin altında kendi satırında. */
 .as-formkabugu [data-bekleme] {
   display: block;
@@ -1741,27 +1792,44 @@ textarea.as-girdi {
 
 /* ------------------------------------------------------------------ tablo */
 
+/* Tek tablo biçimi: 12/16 px dolgu, satırlar arasında 1 px, başlığın altında 2 px çizgi; zebra yok. Dar ekranda
+   sığmayan tablo sarmalında yana kayar ve sarmal klavyeyle odaklanır:
+   <div class="as-tablo-kap" tabindex="0" role="region" aria-label="…"><table class="as-tablo">. */
+.as-tablo-kap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 .as-tablo {
   width: 100%;
   border-collapse: collapse;
   font-size: var(--as-boy-3);
 }
 
+.as-tablo caption {
+  padding: 0 var(--as-bosluk-4) var(--as-bosluk-2);
+  font-weight: 600;
+  text-align: start;
+}
+
 .as-tablo th,
 .as-tablo td {
   padding: var(--as-bosluk-3) var(--as-bosluk-4);
-  border-bottom: 1px solid var(--as-cizgi);
+  border-bottom: var(--as-hat-ayirir) solid var(--as-cizgi);
   text-align: start;
   vertical-align: top;
+  /* Dar sütunda sözcük ortasından bölünmez: tablo kayar. */
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
 }
 
-.as-tablo thead th {
-  border-bottom: 2px solid var(--as-cizgi-koyu);
+.as-tablo th {
   font-weight: 600;
 }
 
-.as-tablo tbody tr:nth-child(even) {
-  background: var(--as-arac-2);
+.as-tablo thead :is(th, td) {
+  border-bottom: 2px solid var(--as-cizgi-koyu);
 }
 
 /* ------------------------------------------------------------------ çizgi ve liste yardımcıları */
@@ -1827,6 +1895,13 @@ textarea.as-girdi {
   .as-girdi,
   .as-girdi:hover {
     border: 1px solid FieldText;
+  }
+
+  /* Çizilen ok burada renk tutmaz: tarayıcının kendi oku. */
+  select.as-girdi {
+    appearance: auto;
+    padding-inline-end: var(--as-bosluk-3);
+    background-image: none;
   }
 
   .as-girdi[aria-invalid="true"] {

@@ -47,3 +47,10 @@ test('sözleşme: sütundaki not taşmaz; büyük başlık sözcüğü yalnız s
   assert.match(parca, /\.as-ilk-baslik \{\s*overflow-wrap: break-word;\s*hyphens: manual;/);
   assert.doesNotMatch(parca, /overflow-wrap: anywhere/);
 });
+
+test('robot kutusu gelene dek yerinde söz yazar; söz özellikten değişir; kutu gelince kalkar', () => {
+  assert.match(kabuk(), /class="cf-turnstile"[^>]*><span class="as-robot-yeri">Robot denetimi burada açılır\.<\/span><\/div>/);
+  assert.match(kabuk({ metinler: { ...METINLER, robotYeri: 'The check opens here.' } }), /<span class="as-robot-yeri">The check opens here\.<\/span>/);
+  assert.doesNotMatch(kabuk({ siteAnahtari: undefined }), /as-robot-yeri|cf-turnstile/);
+  assert.match(parca, /\.as-formkabugu \.as-robot-yeri:not\(:only-child\) \{\s*display: none;/);
+});

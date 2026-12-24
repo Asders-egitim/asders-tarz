@@ -379,3 +379,78 @@ test('içindekiler: betik yoksa düz liste, hiçbir bağlantı işaretli değil'
   const govde = icindekiler({ baglar: [{ yol: '#a', ad: 'A' }] }) + '<section id="a"><h2>A</h2></section>';
   assert.equal(await ac(govde, (s) => s.$$eval('[aria-current]', (o) => o.length)), 0);
 });
+
+test('dar kapta büyük düğme küçülür (18 px, 48 px korunur); geniş kapta ve ortalı sütunda büyük kalır', { skip: atla }, async () => {
+  const dugme = '<p><button class="as-dugme as-dugme--birincil as-dugme--buyuk">Örnek haftayı deneyin</button></p>';
+  const govde =
+    `<div style="width:17rem"><div class="as-kagit" id="dar">${dugme}</div></div>` +
+    `<div style="width:30rem"><div class="as-kagit" id="genis">${dugme}</div></div>` +
+    `<div class="as-kap" id="kap" style="width:16rem">${dugme}</div>` +
+    `<div class="as-yigin as-ortali"><div class="as-kagit" id="ortali">${dugme}</div></div>`;
+  const olcum = await ac(govde, (s) =>
+    s.$$eval('[id] .as-dugme', (d) =>
+      d.map((o) => [o.closest('[id]').id, getComputedStyle(o).fontSize, Math.round(o.getBoundingClientRect().height), o.closest('[id]').getBoundingClientRect().width > 100]),
+    ),
+  );
+  assert.deepEqual(olcum, [['dar', '18px', 48, true], ['genis', '21px', 56, true], ['kap', '18px', 48, true], ['ortali', '21px', 56, true]]);
+});
+
+test('tablo: tek biçim (12/16 px, 2 px başlık çizgisi, zebra yok); sığmazsa sarmal kayar ve odaklanır', { skip: atla }, async () => {
+  const gunler = ['Pazartesi', 'Çarşamba', 'Perşembe', 'Cumartesi'];
+  const satir = `<tr><th scope="row">On ikinci sınıf</th>${gunler.map(() => '<td>Matematik</td>').join('')}</tr>`;
+  const govde = `<div class="as-tablo-kap" tabindex="0" role="region" aria-label="Haftalık dersler"><table class="as-tablo"><thead><tr><td></td>${gunler.map((g) => `<th>${g}</th>`).join('')}</tr></thead><tbody>${satir.repeat(3)}</tbody></table></div>`;
+  await ac(govde, async (s) => {
+    const [hucre] = await stil(s, 'tbody td', ['paddingTop', 'paddingLeft', 'borderBottomWidth']);
+    assert.deepEqual(hucre, { paddingTop: '12px', paddingLeft: '16px', borderBottomWidth: '1px' });
+    assert.deepEqual((await stil(s, 'thead :is(th, td)', ['borderBottomWidth'])).map((o) => o.borderBottomWidth), Array(5).fill('2px'));
+    assert.equal(new Set((await stil(s, 'tbody tr', ['backgroundColor'])).map((o) => o.backgroundColor)).size, 1);
+    const tasma = await s.evaluate(() => {
+      const kap = document.querySelector('.as-tablo-kap');
+      return [kap.scrollWidth > kap.clientWidth, document.documentElement.scrollWidth - innerWidth];
+    });
+    assert.deepEqual(tasma, [true, 0]);
+    await s.keyboard.press('Tab');
+    assert.equal(await s.evaluate(() => document.activeElement.className), 'as-tablo-kap');
+    await s.keyboard.press('ArrowRight');
+    await s.waitForFunction(() => document.querySelector('.as-tablo-kap').scrollLeft > 0);
+  }, { genislik: 320 });
+});
+
+test('form: açılır listede paketin oku, alanlar arası 24 px; robot sözü kutu gelince kalkar; hatalı alan ölçüleri', { skip: atla }, async () => {
+  const kabuk = await bilesen(oku('astro/FormKabugu.astro'), 'FormKabugu');
+  const alan = await bilesen(oku('astro/Alan.astro'), 'Alan');
+  const govde = `<div class="as-bolum">${kabuk(
+    { uc: '/x', kimlik: 'i', durumlar: [], siteAnahtari: 'k', metinler: { dugme: 'Gönder', gonderiliyor: '…', balKovasi: 'b' } },
+    {
+      default:
+        alan({ ad: 'tur', kimlik: 'tur', etiket: 'Kurum türü', tur: 'secim', secenekler: [['', 'Seçin']] }) +
+        alan({ ad: 'ad', kimlik: 'ad', etiket: 'Adınız', denetim: 'metin', bos: 'Adınızı yazmadınız.' }),
+    },
+  )}</div>`;
+  await ac(govde, async (s) => {
+    const [liste] = await stil(s, 'select', ['appearance', 'backgroundImage', 'paddingRight']);
+    assert.equal(liste.appearance, 'none');
+    assert.match(liste.backgroundImage, /linear-gradient/);
+    assert.equal(liste.paddingRight, '48px');
+    const ara = await s.$$eval('.as-alan', ([a, b]) => Math.round(b.getBoundingClientRect().top - a.getBoundingClientRect().bottom));
+    assert.equal(ara, 24);
+    const soz = s.locator('.as-robot-yeri');
+    assert.equal(await soz.isVisible(), true);
+    assert.equal(await soz.evaluate((o) => getComputedStyle(o).fontSize), '18px');
+    await s.evaluate(() => document.querySelector('.cf-turnstile').insertAdjacentHTML('beforeend', '<div></div>'));
+    assert.equal(await soz.isVisible(), false);
+    const hata = await s.evaluate(() => {
+      const girdi = document.querySelector('#ad');
+      const kutu = document.querySelector('#ad-hata');
+      girdi.setAttribute('aria-invalid', 'true');
+      kutu.textContent = girdi.dataset.bos;
+      kutu.hidden = false;
+      const stil = getComputedStyle(kutu);
+      return { boy: stil.fontSize, agirlik: stil.fontWeight, ara: Math.round(kutu.getBoundingClientRect().top - girdi.getBoundingClientRect().bottom) };
+    });
+    assert.deepEqual(hata, { boy: '18px', agirlik: '600', ara: 8 });
+    await s.hover('#ad');
+    await s.waitForTimeout(250);
+    assert.equal(hex((await stil(s, '#ad', ['borderTopColor']))[0].borderTopColor), tonlar('acik')['--as-engel'], 'hatalı kenar üstündeyken de kalır');
+  });
+});
