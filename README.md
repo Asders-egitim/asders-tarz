@@ -5,9 +5,9 @@ ASDers’in ortak tarz paketi. Tasarım dilinin adı "Masa ve Kâğıt". Siteler
 İçinde:
 
 - `css/`: belirteçler (açık ve koyu), temel, parçalar, aygıt çerçeveleri, simge ve ürün vurguları
-- `astro/`: üst ve alt bilgi, form parçaları, iletişim listesi, görsel büyütme (betiği `buyut-istemci.ts`), aygıt çerçevesi, "Açık renk / Koyu renk" düğmesi, "Bağlantıyı kendinize gönderin", simge takımı (`Simge.astro`) ve "Bu sayfada" listesi (`Icindekiler.astro`)
+- `astro/`: üst ve alt bilgi, form parçaları, iletişim listesi, görsel büyütme (betiği `buyut-istemci.ts`), aygıt çerçevesi, "Açık renk / Koyu renk" düğmesi, "Bağlantıyı kendinize gönderin", simge takımı (`Simge.astro`), "Bu sayfada" listesi (`Icindekiler.astro`) ve dar ekranda kapanan bölüm (`Acilir.astro`)
 - `form/`: form kuralları, iletişim yolları, Turnstile anahtarı kuralı ve form istemci betiği (TypeScript)
-- `js/`: tema düğmesinin betiği (`tema.js`), boyamadan önce çalışan küçük betik (`tema-erken.js`), bağlantı gönderme (`gonder.js`), bulunulan bölüm (`icindekiler.js`) ve yazdırma (`yazdir.js`)
+- `js/`: tema düğmesinin betiği (`tema.js`), boyamadan önce çalışan küçük betik (`tema-erken.js`), bağlantı gönderme (`gonder.js`), bulunulan bölüm (`icindekiler.js`), dar ekranda kapanan bölüm (`acilir.js`) ve yazdırma (`yazdir.js`)
 - `metin/`: Türkçe yazım düzeni (`yazimDuzelt`, isteğe bağlı)
 - `yazi/`: IBM Plex yazı yüzleri ve Türkçe alt kümeleri (lisansı yanında)
 - `kimlik.json`: uygulamanın 36 kimlik rengi
@@ -22,7 +22,7 @@ Derleme adımı ve çalışma bağımlılığı yoktur (testte yalnız `@astrojs
 Siteler paketi etiketle bağlar:
 
 ```json
-{ "dependencies": { "@asders/tarz": "git+https://github.com/Asders-egitim/asders-tarz.git#v0.5.0" } }
+{ "dependencies": { "@asders/tarz": "git+https://github.com/Asders-egitim/asders-tarz.git#v0.5.1" } }
 ```
 
 Yayımlanmamış bir değişikliği denemek için yan klasörden: `"file:../asders-tarz"`.
@@ -129,7 +129,7 @@ import Aygit from "@asders/tarz/astro/Aygit.astro";
 |---|---|
 | `tur` | `"ekran"`, `"telefon"` ya da `"kagit"` (zorunlu; başkasında derleme kırılır). |
 | `ad` | Çerçevenin adı. Görünmez okunur; `adGorunur` verilirse altında yazar. |
-| `baslik` | Yalnız ekran: üst çubuktaki pencere adı. |
+| `baslik` | Yalnız ekran: ince üst çubuktaki pencere adı. |
 | `kaydir` | Yalnız telefon, öntanım `true`: uzun içerik çerçevenin içinde kayar ve kaydırma kabı klavyeyle odaklanır (`role="region"`). `false`: telefon içerik kadar uzar, odak durağı olmaz. |
 | `tutturma`, `yatay` | Yalnız kâğıt: `"bant"` (`"igne"` kaldırıldı, verilirse yok sayılır); A4 yatay. |
 | `class` | Sitenin kendi sınıfı. |
@@ -142,7 +142,6 @@ Düz HTML ile (bileşenin çıktısı):
     <p class="as-aygit__baslik">ASDers Çizelge</p>
     <div class="as-aygit__ic">…</div>
   </div>
-  <span class="as-aygit__ayak" aria-hidden="true"></span>
 </figure>
 
 <figure class="as-aygit as-aygit--telefon">
@@ -161,11 +160,12 @@ Düz HTML ile (bileşenin çıktısı):
 </figure>
 ```
 
+- Tek çerçeve dili: ince koyu kasa (6 px), 14 px köşe, tek yumuşak gölge; ayak ve boyun yoktur. Telefon aynı kasadır, üstünde hoparlör şeridi vardır. Kare köşeli içerik kasanın köşesinden taşmaz (`overflow: clip`): **çerçevenin dışına taşması gereken bir şey (açılan liste, baloncuk) içine konmaz** ve odaklanan ögeler kenardan en az 5 px içeride durmalıdır (kenara dayalı görsel bağlantısının halkasını paket içe çizer).
 - İçerik küçültülmez. Ekran ve kâğıt içeriğe sarılır (en çok 72rem; kâğıt dikken 40rem, yatayken 56rem), telefon 280 px’tir (260-320 arası, `--aygit-genislik`).
 - Ekranda kenar boşluğu yoktur: canlı örnek kendi boşluğunu getirir. Telefonda 12, kâğıtta 32 px vardır; `--aygit-bosluk` ile değişir. Telefonda ve ekranda tek başına duran `img` / `picture` kenara dayanır. Görsele `width` ve `height` verin; telefona dar kırpım koyun.
 - İçerik dar ekrana kendisi uymalıdır: çerçeve sığmayan bir ızgarayı küçültmez. Örneğin sütunları ve kısaltmaları pencereye değil kutusuna (`@container`) bağlıysa ekran ile telefon yan yanayken de doğru dizilir.
 - 40rem’den dar ekranda ekran ince bir kenara iner, telefon çerçevesiz bir karta döner; 320 px’te çerçeve yoktur. 30rem’den alçak pencerede telefon içinde kaydırılmaz.
-- `.as-sahne` bir ekran ile bir telefonu 1320 px ve üstünde yan yana, altında alt alta dizer. `.as-sayfa`’nın **içine** koymayın: kendi yan boşluğu vardır ve yan yanayken 1272 px’e genişler.
+- `.as-sahne` bir ekran ile bir telefonu 1320 px ve üstünde yan yana (kasaların alt kenarı aynı çizgide, görünür adlar onun altında), altında alt alta dizer. `.as-sayfa`’nın **içine** koymayın: kendi yan boşluğu vardır ve yan yanayken 1272 px’e genişler.
 
 ## Bağlantıyı gönder (`BaglantiGonder.astro`)
 
@@ -279,7 +279,7 @@ import temaErken from "@asders/tarz/js/tema-erken.js?url";
 
 `is:inline` betiğin içini değil etiketi olduğu gibi bırakır; dosya `_astro/` altına dış dosya olarak çıkar (`script-src 'self'` yeter). `vite.build.assetsInlineLimit: 0` şarttır. `color-scheme` hep `light` kalır (`light dark` yazılmaz); koyu seçilince stil `color-scheme: dark` verir. `theme-color`’ı düğmenin betiği günceller.
 
-2. **Düğme:** alt bilgide her zaman, üst bilginin genel satırında `ust-sag` yuvasında. Üst bilgidekini paket 64rem’den dar ekranda gizler; bu yüzden alt bilgidekini atlamayın.
+2. **Düğme:** alt bilgide ve üst bilginin `ust-sag` yuvasında. İkisi aynı bölmeli parçadır; üst bilgidekini paket hiçbir genişlikte gizlemez (64rem altında kısa biçim; ayrıntı "0.5.0’dan 0.5.1’e").
 
 ```astro
 ---
@@ -365,6 +365,52 @@ Adlar: `yazici`, `telefon`, `bilgisayar`, `kilit`, `takvim`, `posta`, `indir`, `
 6. **Testler:** üst bilgi yüksekliği 112 / 120 / 164; "Robot denetimi" kutusunun boş olduğunu varsayan test (kutuda artık söz var, sahte Turnstile bir öge ekleyince gizlenir); koyu ya da üstünde hâlinde `#000000` bekleyen ölçüm; bağlantı altı çizgisini içindekilerde arayan test.
 
 **Yeni adlar:** `Simge.astro`, `simgeler.ts`, `css/simge.css`, `Icindekiler.astro`, `js/icindekiler.js`, `js/yazdir.js`; `.as-kagit--genis-ic`, `.as-kap`, `.as-hat`, `.as-hat--secili`, `.as-liste-sik`, `.as-tablo-kap`, `.as-simge`, `.as-simgeli`, `.as-icindekiler__baslik`, `.as-robot-yeri`; `--as-bosluk-kart`, `--as-bosluk-kart-genis`, `--as-hat-ayirir`, `--as-hat-secili`; `metinler.robotYeri`.
+
+## 0.5.0’dan 0.5.1’e
+
+Altıncı denetim turunun pakete düşen maddeleri. **Görünüş etiket yükseltilince hemen değişir.**
+
+**Görünen değişiklikler (kırılabilecekler):**
+
+1. **Çerçeve:** ayak ve boyun kalktı (`.as-aygit__ayak` artık yok), kasa 6 px, köşe 14, gölge `--as-kot-3`, içerik köşeden kesilir. Ekran çerçevesi 1024 px ve üstünde **44 px alçaldı** (ayak 32, kenar 12); telefon 8 px alçaldı. Çerçevenin içinden dışarı taşan açılır liste ya da baloncuk artık kesilir.
+2. **Tema düğmesi** her genişlikte ve büyütmede üst bilgidedir; 64rem altında güneş / ay ve "Açık" / "Koyu". İşaretlemesi değişti (her düğmede `.as-tema__yuz` içinde simge, `.as-tema__uzun`, `.as-tema__kisa`); ekran okuyucudaki ad yine "Açık renk" / "Koyu renk". Telefonda (356-575 px) ürün sayfasında ürün adının sağında, ASDers sayfasında adın sağında durur ve menü alta iner. İki satırlı düzende `ust-sag` yuvası **iki kez çizilir** (biri gizli): yuvaya `id` taşıyan bir şey koymayın.
+3. **"ASDers"** her sayfada ve genişlikte 21 px ve aynı yerde (0.5.0’da 24 / 18 / 21).
+4. **Üst bilgi yüksekliği (px):**
+
+| Genişlik | 1366 | 820 | 390 | 360 | 320 |
+|---|---|---|---|---|---|
+| İki satır, 0.5.0 | 112 | 112 | 120 | 120 | 164 |
+| İki satır, 0.5.1 | 116 | 116 | 128 | 128 | 164 |
+| Tek satır, 0.5.0 | 63 | 61 | 45 | 45 | 89 |
+| Tek satır, 0.5.1 | 61 | 61 | 89 | 89 | 89 |
+
+5. **Yazdırma:** kapalı bütün `details` ve dar ekranda kapalı bölümler açık basılır, sonra eski hâline döner (`js/yazdir.js`; `AltBilgi` yükler).
+6. **Bağlantıyı gönder:** düğme ile yollar arası 8 px ve yollar arasıyla hep aynı; "ya da bilgisayarınızda …" satırı sola yaslı (`.as-ortali` içinde ortalı).
+
+**Sitede yapılacaklar:**
+
+1. Etiketi `#v0.5.1` yapın.
+2. **Silinecek ezmeler:** `.as-aygit__ayak` gizleyen kurallar; ekran ve telefon çerçevesine `--aygit-kalinlik`, `--aygit-kose`, ayrı iç köşe ya da gölge veren kurallar (tek dil); `.as-tema`, `.as-tema__secenek` görünüş kuralları; `.as-ad` yazı boyu; `.as-gonder` boşluğu ve `.as-gonder__adres` hizası.
+3. **Uçtan uca testler:** düğmeyi rolüyle bulun (`getByRole("button", { name: "Koyu renk" })`): `[data-tema-sec]` artık ürün sayfasında üç tanedir ve düğmenin metni iki sözü de taşır. Üst bilgi yüksekliği tablosu; ilk ekran ölçüleri (ASDers sayfasında telefonda üst bilgi 44 px uzadı).
+4. **Kâğıda künye:** `<AltBilgi baski={{ adres: site.alanAdi, eposta: site.eposta }} …>`. Yalnız yazdırmada görünür; adresi site verir.
+5. **Dar ekranda kapanan bölümler** kendi "+" düğmeleri yerine (arama ve çapa bağlantısı bölümü açar):
+
+```astro
+---
+import Acilir from "@asders/tarz/astro/Acilir.astro";
+---
+
+<Acilir ac="Kısaltmaları göster" kapa="Kısaltmaları gizle" id="kisaltmalar">
+  <Kisaltmalar />
+</Acilir>
+```
+
+`medya` kapandığı ekranı söyler (öntanım `(max-width: 39.99rem)`, her genişlikte `"all"`). Tek başına açılır satır için `<details class="as-acilir"><summary>…</summary>…</details>`. React’te aynı işaretleme ve `@asders/tarz/js/acilir.js`.
+
+6. **Ad bölünmesin:** başlık ve cümle içinde `<span class="as-bolunmez">ASDers Çizelge</span>`.
+7. **Düğme rengi:** ASDers sayfalarında dolu düğme mürekkep; ürün sayfasında ve ürüne götüren düğmede ürün vurgusu; bir ekranda tek dolu düğme (tasarım dili, bölüm 12).
+
+**Yeni adlar:** `Acilir.astro`, `js/acilir.js`; `.as-acilir`, `.as-acilir__dugme`, `.as-acilir__soz`, `.as-acilir__govde`, `.as-ustbilgi__sag`, `.as-tema__yuz`, `.as-tema__simge`, `.as-tema__uzun`, `.as-tema__kisa`, `.as-bolunmez`, `.as-urun-adi`, `.as-baski-kunye`; simgeler `gunes`, `ay`; `AltBilgi` `baski`; `TemaDugmesi` `acikKisa`, `koyuKisa`.
 
 ## 0.6.0 için
 

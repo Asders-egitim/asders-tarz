@@ -187,7 +187,9 @@ Kaynak `css/belirtec.css`. Bu tablo ondan üretildi. Kullanan taraf ham değeri 
 | `.as-adimlar` | Gerçek bir sıra | Sırasız özellik listesi |
 | `.as-ekran` | Gerçek uygulama görüntüsü ve sözü | Stok çizim, küçültülmüş tam ekran |
 | `.as-gorsel--yumusat` | Koyu görünümde göz alan, açık zeminli ekran görüntüsü (bölüm 11) | Her görsele; fotoğrafa, simgeye |
-| `.as-tema` (`TemaDugmesi.astro`) | "Açık renk" / "Koyu renk" seçimi: alt bilgide her zaman, geniş ekranda üst bilgide | Tek başına simge olarak |
+| `.as-tema` (`TemaDugmesi.astro`) | "Açık renk" / "Koyu renk" seçimi: alt bilgide ve her genişlikte üst bilgide, aynı bölmeli parça | Tek başına simge olarak |
+| `.as-acilir` (`Acilir.astro`), `details.as-acilir` | Tek açılır bölüm biçimi (oklu satır): dar ekranda uzayan yardımcı bilgi; açıkken adı "gizle" biçimine döner | Herkesin okuması gereken bilgiyi saklamak; düğme kılığında "+" |
+| `.as-bolunmez` | Cümle ve başlık içinde marka ve ürün adı satır ortasında bölünmesin | Uzun sözler (dar ekranda taşar) |
 | `.as-aygit` (`--ekran`, `--telefon`, `--kagit`; `Aygit.astro`) | Ürünü aygıtın içinde göstermek (bölüm 10) | Süs olarak, metnin ya da formun çevresinde |
 | `.as-sahne` | Bir ekran ile bir telefon: 1320 px ve üstünde yan yana, altında alt alta | İkiden çok nesne, sekme |
 | `.as-icindekiler` (`Icindekiler.astro`), `.as-yanli` | Uzun sayfanın bölüm listesi: "Bu sayfada" başlığı, çizgisiz bağlantılar, bulunulan bölümde vurgu; 80rem’den geniş ekranda yanda yapışır | Kısa sayfa |
@@ -206,12 +208,13 @@ Kaynak `css/belirtec.css`. Bu tablo ondan üretildi. Kullanan taraf ham değeri 
 
 | | Genel satır (ürün sayfasında) | Ürün satırı |
 |---|---|---|
-| Ad | Serif 600, **18 px**, mürekkep | Sans 700, 24 px (dar ekranda 21), vurgu |
+| Ad | Serif 600, **21 px**, mürekkep; tek satırlı üst bilgideki "ASDers" ile aynı boy, aynı yer | Sans 700, 24 px (dar ekranda 21), vurgu |
 | Bağlantı | 18 px, 400; geçerli olan 600 ve alttan 3 px çizili | 18 px, 500; geçerli olan 600 ve vurgu çizgisi |
-| Satır | **44 px**, dikey boşluk yok | 64 px (dar ekranda ad 28 + menü 44) ve 3 px vurgu çizgisi |
-| Sağ uç | "Açık renk / Koyu renk", çerçevesiz (64rem ve üstü) | Tek eylem düğmesi; dokunmatik tablette gönderme düğmesi |
+| Satır | **44 px**; geniş ekranda üstünde 8 px (tek satırlı üst bilgiyle aynı taban çizgisi) | 60 px (dar ekranda ad 36 + menü 44) ve 3 px vurgu çizgisi |
+| Sağ uç | Tema düğmesi (her genişlikte) | Tek eylem düğmesi; dokunmatik tablette gönderme düğmesi; 356-575 px’te ürün adının sağında tema düğmesi |
 
-- Ölçülen toplam boy: 1366 ve 820’de 112 px, 390 ve 360’ta 120, 320’de 164. Sınırlar: 112, 120 (390), 124 (360), 168 (320).
+- Ölçülen toplam boy: 1366 ve 820’de 116 px, 390 ve 360’ta 128, 320’de 164. Sınırlar: 120, 128 (390), 132 (360), 176 (320). Tek satırlı üst bilgi: 61 px; 576 px’ten dar ekranda 89 (ad ve tema düğmesi üstte, menü altında).
+- **Tema düğmesi kaybolmaz.** 64rem ve üstünde "Açık renk / Koyu renk"; altında (büyütme dahil) güneş / ay ve "Açık" / "Koyu". Genel satırın sağındadır; 356-575 px’te ürün sayfasında genel satırda yer olmadığı için ürün adının sağına iner.
 - 360 px’te ad ile "Ürünler", "Biz kimiz", "İletişim" tek satırdır. Sığmayan menü adın altına iner ve sarar: kesilmez, kaymaz, yana taşmaz.
 - 32rem’den dar ekranda ürün adının 44 px’lik bağlantı kutusu 4 px üstteki satıra, 12 px menünün iç boşluğuna biner (yazılar binmez). Adın tek başına kalan basma payı 32 px’tir.
 - Fareli ekranda 448 px ve üstünde (büyük yakınlaştırma) eylem düğmesi görünür, sığmazsa alt satıra iner.
@@ -278,12 +281,14 @@ Bordo elendi: kırmızıya yakın durur ve hata gibi okunabilir.
 
 ## 10. Aygıt çerçeveleri
 
-Çerçeve, görülen şeyin nerede görüldüğünü anlatır: program bilgisayarda hazırlanır, PDF telefonda okunur, kâğıt panoya asılır. Üç tür vardır: **ekran** (ince koyu kenar, boyun ve ayak; istenirse pencere adı), **telefon** (yuvarlak gövde, hoparlör çizgisi), **kâğıt** (A4, hafif gölge; istenirse iki bant; iğne yoktur: gri yuvarlaklar vida deliği gibi okunuyordu). Akıllı tahta için `tahta` ileride eklenecek.
+Çerçeve, görülen şeyin nerede görüldüğünü anlatır: program bilgisayarda hazırlanır, PDF telefonda okunur, kâğıt panoya asılır. Üç tür vardır: **ekran** (ince koyu kasa; istenirse ince üst çubukta pencere adı), **telefon** (aynı kasa, üstte hoparlör şeridi), **kâğıt** (A4, hafif gölge; istenirse iki bant; iğne yoktur: gri yuvarlaklar vida deliği gibi okunuyordu). Akıllı tahta için `tahta` ileride eklenecek.
 
 **Ne zaman:** ürünün kendisini gösterirken (canlı örnek, gerçek ekran görüntüsü, gerçek çıktı).
 
 **Ne zaman değil:** süs için, metnin, formun, fiyatın ya da sık sorulanların çevresinde; ürünün çalışmadığı bir aygıtı çalışıyor gibi göstermek için (Çizelge telefonda kullanılmaz: telefonda yalnız gönderilen PDF durur ve yanında bu yazar).
 
+- **Tek çerçeve dili:** kasa 6 px koyu, köşe 14, tek yumuşak gölge (`--as-kot-3`); ayak, boyun, üçüncü bir kenar biçimi yok. Canlı örnek, ekran görüntüsü ve ana sayfa aynı bileşeni aynı görünüşle kullanır; site kalınlığı ve köşeyi ezmez.
+- Kare köşeli içerik kasanın köşesinden taşmaz (`overflow: clip`).
 - İçerik küçültülmez (`transform: scale` yok). Sığmayan şey küçültülmez, kırpılır ya da dar ekran için ayrıca hazırlanır.
 - Gerçekçi aygıt çizimi, marka izi, çentik, kamera adası, üç renkli pencere noktası ve sahte adres çubuğu yoktur.
 - Anlam biçime değil söze dayanır: çerçevenin adı ya da yanındaki başlık neyin gösterildiğini söyler.
@@ -303,7 +308,7 @@ Bordo elendi: kırmızıya yakın durur ve hata gibi okunabilir.
 - **Kimlik renkleri** değişmez: bir öğretmenin rengi her yerde aynıdır ve üstündeki yazı her iki görünümde koyudur.
 - **Görseller:** varsayılan olarak dokunulmaz. Göz alan açık bir ekran görüntüsüne `as-gorsel--yumusat` verilir: süzgeçsiz, ince kenar ve hafif karışma.
 - **Yazdırma** her zaman açık renktir. **Zorlanmış renklerde** (Windows karşıtlık temaları) sistem renkleri geçerlidir; seçili seçenek dolu kalır.
-- **Düğme:** iki seçenek de yazıyla yan yana durur, geçerli olan ✓ ile işaretlidir; alt bilgide çerçeveli ve geçerli olan mürekkep dolu, üst bilgide her sayfada çerçevesiz. Rengi hep mürekkeptir. Tek bir aç-kapa düğmesi seçilmedi: üstünde "Koyu renk" yazan düğmenin şimdiki hâli mi yapılacak işi mi söylediği anlaşılmaz. Hedef 44 px; betik yoksa hiç görünmez.
+- **Düğme:** iki seçenek de yazıyla yan yana duran tek bölmeli parça; geçerli olan mürekkep dolu ve ✓ ile işaretli. Üstte ve altta aynıdır. Üst bilgide yer daralınca ✓ yerine güneş / ay gelir, sözler "Açık" / "Koyu" olur (ekran okuyucuda tam ad). Rengi hep mürekkeptir. Tek bir aç-kapa düğmesi seçilmedi: üstünde "Koyu renk" yazan düğmenin şimdiki hâli mi yapılacak işi mi söylediği anlaşılmaz. Basma hedefi 44 px (görünen kutu 36); betik yoksa hiç görünmez.
 - Böyle yapılır: kendi stilinizde `var(--as-kagit)` ve `var(--as-metin)`.
 - Böyle yapılmaz: `background: #fff` (koyuda beyaz ada kalır); `@media (prefers-color-scheme: dark)`.
 
@@ -316,16 +321,20 @@ Bordo elendi: kırmızıya yakın durur ve hata gibi okunabilir.
 - **İki çizgi.** 1 px `--as-cizgi` ayırır; 3 px `--as-vurgu` seçileni gösterir (menü, bölüm listesi, soru satırı, ürün satırı).
 - **Madde imi** doludur, satır 1,6, maddeler arası 8 px; sık liste `.as-liste-sik`.
 - **Her kontrolün üstünde, basılı ve odak hâli vardır.** Geçiş 150 ms (`--as-sure-hizli`), hareketi azaltta 0. Aşağı inen yalnız düğmedir; basılı satır ve seçenek `--as-cizgi-ince` zemin alır. Odak 3 px, 2 px boşluk.
+- **Dolu düğmenin rengi bağlamdır.** ASDers sayfalarında mürekkep; ürün sayfalarında ve ASDers sayfasındaki ürüne götüren düğmede ürün vurgusu (düğmenin kabına ürün sınıfı verilir). **Bir ekranda tek dolu düğme**; öbürleri çerçeveli. Bağlantı rengi de aynı bağlamdan gelir: bir bölümde iki bağlantı rengi olmaz.
+  - Böyle yapılır: ürün sayfasında "Programı diz" dolu, "Tarayıcıda aç" tek.
+  - Böyle yapılmaz: aynı ekranda hem siyah hem mavi dolu düğme.
+- **Tek açılır bölüm biçimi:** oklu satır (`.as-sss`, `.as-acilir`). Açık bölümün adı "göster" demez. Dar ekranda kapanan bölüm sayfa içi aramayla ve çapa bağlantısıyla açılır (`hidden="until-found"`).
 - **Dar kapta büyük düğme küçülür** (18rem’den dar: 18 px yazı, 48 px boy). Düğme sözü en çok üç sözcüktür.
 - **Tek tablo:** 12/16 px dolgu, satırlar arasında 1 px, başlık altında 2 px, zebra yok; dar ekranda sarmal kayar ve klavyeyle odaklanır.
 - **Form:** alanlar arası 24 px; açılır listenin oku soru satırındaki oktur; boş görünen robot denetimi yerinde ne açılacağı yazar; hata alanın altında, sözle.
-- **Kâğıda basılan sayfa** düğmesiz, açık renkli ve bölünmemiş çıkar: görsel, kart ve tablo satırı iki sayfaya ayrılmaz, başlık metninden kopmaz, tembel yüklenen görseller baskıdan önce istenir.
+- **Kâğıda basılan sayfa** düğmesiz, açık renkli ve bölünmemiş çıkar: görsel, kart ve tablo satırı iki sayfaya ayrılmaz, başlık metninden kopmaz, tembel yüklenen görseller baskıdan önce istenir. Kapalı yanıtlar ve bölümler açık basılır; sayfanın sonunda site adresi ve e-posta kalır (`AltBilgi` `baski`).
 
 ## 13. Simge
 
-Tek takım: Lucide (ISC; lisans `astro/LUCIDE-LISANS.txt`), yalnız on iki çizim pakete gömülüdür (`astro/simgeler.ts`); çalışma zamanı bağımlılığı yoktur. Uygulama da Lucide kullanır.
+Tek takım: Lucide (ISC; lisans `astro/LUCIDE-LISANS.txt`), yalnız on dört çizim pakete gömülüdür (`astro/simgeler.ts`); çalışma zamanı bağımlılığı yoktur. Uygulama da Lucide kullanır.
 
 - 24 px, çizgi 2 px, `currentColor`, `aria-hidden="true"`; **hep sözün solunda**, 8 px boşluk.
 - **Sözsüz simge yoktur.** Anlamı söz taşır; simge yalnız yerini buldurur.
 - Yeri azdır: özet kutuları, "Büyüt", iletişim yolları, not başı, eylem düğmesi. Başlık dizisine ve menüye süs diye konmaz.
-- Takım: yazıcı, telefon, bilgisayar, kilit, takvim, posta, indir, büyüt, onay, bilgi, dış bağlantı, ok. Yeni çizim ancak söz yetmiyorsa eklenir.
+- Takım: yazıcı, telefon, bilgisayar, kilit, takvim, posta, indir, büyüt, onay, bilgi, dış bağlantı, ok, güneş, ay. Yeni çizim ancak söz yetmiyorsa eklenir.
