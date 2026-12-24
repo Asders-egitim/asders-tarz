@@ -43,9 +43,19 @@ test('css: üç çerçeve ve sahne sınıfları var; tahta henüz yok', () => {
   assert.doesNotMatch(css, /as-aygit--tahta/);
 });
 
-test('css: içerik ölçeklenmez ve gövde taşanı kesmez', () => {
+test('css: içerik ölçeklenmez; taşan `clip` ile kesilir, `hidden` yok (kaydırma kabı olmasın)', () => {
   assert.doesNotMatch(css, /scale\s*\(|(^|[\s;{])(scale|zoom)\s*:/);
-  assert.doesNotMatch(css, /overflow(-x)?\s*:\s*(hidden|clip)/);
+  assert.doesNotMatch(css, /overflow(-x|-y)?\s*:\s*hidden/);
+  assert.match(css, /\.as-aygit--ekran > \.as-aygit__govde \{\s*overflow: clip;/);
+  assert.match(css, /\.as-aygit--uzar \.as-aygit__ic \{\s*max-height: none;\s*overflow: clip;/);
+  // Kâğıtta bant gövdenin dışına taşar: orada kesilmez.
+  assert.doesNotMatch(css, /\.as-aygit--kagit > \.as-aygit__govde \{[^}]*overflow/);
+});
+
+test('css: tek çerçeve dili: ayak ve boyun yok, ekran ve telefon aynı 6 px kasa, 14 px köşe', () => {
+  for (const metin of [css, oku('astro/Aygit.astro'), oku('ornek/index.html')]) assert.doesNotMatch(metin, /as-aygit__ayak|--ayakli/);
+  assert.match(css, /\.as-aygit \{[^}]*--aygit-kalinlik: 0\.375rem;[^}]*--aygit-kose: var\(--as-kose-lg\);/);
+  assert.doesNotMatch(css.slice(css.indexOf('.as-aygit--telefon {'), css.indexOf('.as-aygit--kagit {')), /--aygit-(kalinlik|kose):/);
 });
 
 test('css: yeni renk yok, yalnız belirteçler ve sistem renkleri', () => {
@@ -55,6 +65,7 @@ test('css: yeni renk yok, yalnız belirteçler ve sistem renkleri', () => {
 test('css: sahne 82.5rem’den geniş ekranda iki sütun, 24 px aralık, alt kenarlar hizalı', () => {
   const genis = medya('(min-width: 82.5rem)');
   assert.match(genis, /\.as-sahne \{\s*grid-template-columns: minmax\(0, 1fr\) auto;\s*align-items: end;/);
+  assert.match(genis, /\.as-sahne > \.as-aygit \{[^}]*grid-template-rows: subgrid;/);
   assert.match(css, /\.as-sahne \{[^}]*grid-template-columns: minmax\(0, 1fr\);[^}]*gap: var\(--as-bosluk-5\);/);
 });
 
@@ -62,9 +73,9 @@ test('css: telefon genişliği 260-320 px arasında', () => {
   assert.match(css, /width: clamp\(16\.25rem, var\(--aygit-genislik\), 20rem\);/);
 });
 
-test('css: 40rem altında ayak gizli, telefon karttır; 20rem’de çerçeve yok', () => {
+test('css: 40rem altında ince kenar, telefon karttır; 20rem’de çerçeve yok', () => {
   const dar = medya('(max-width: 39.99rem)');
-  assert.match(dar, /\.as-aygit__ayak,\s*\.as-aygit__hoparlor \{\s*display: none;/);
+  assert.match(dar, /\.as-aygit__hoparlor \{\s*display: none;/);
   assert.match(dar, /\.as-aygit--telefon \.as-aygit__ic \{[^}]*max-height: none;/);
   assert.match(medya('(max-width: 20rem)'), /\.as-aygit > \.as-aygit__govde \{\s*border: 0;/);
 });
@@ -73,14 +84,14 @@ test('css: zorlanmış renkte sistem rengiyle kenar, gölgesiz; yazdırmada süs
   const zorla = medya('(forced-colors: active)');
   assert.match(zorla, /\.as-aygit > \.as-aygit__govde \{\s*border-color: CanvasText;\s*box-shadow: none;/);
   const baski = medya('print');
-  assert.match(baski, /\.as-aygit__ayak,\s*\.as-aygit__hoparlor,\s*\.as-aygit__tutturma,\s*\.as-aygit__baslik \{\s*display: none;/);
+  assert.match(baski, /\.as-aygit__hoparlor,\s*\.as-aygit__tutturma,\s*\.as-aygit__baslik \{\s*display: none;/);
   assert.match(baski, /box-shadow: none;/);
 });
 
-test('ekran: başlık çubuğu, içerik, süs ayak; görselin ölçüsü korunur; odak durağı yok', () => {
+test('ekran: başlık çubuğu ve içerik, başka süs yok; görselin ölçüsü korunur; odak durağı yok', () => {
   const html = cerceve({ tur: 'ekran', baslik: 'ASDers Çizelge', ad: 'Bilgisayar ekranı' });
   assert.match(html, /^<figure class="as-aygit as-aygit--ekran" aria-label="Bilgisayar ekranı"><div class="as-aygit__govde"><p class="as-aygit__baslik">ASDers Çizelge<\/p><div class="as-aygit__ic">/);
-  assert.match(html, /<\/div><\/div><span class="as-aygit__ayak" aria-hidden="true"><\/span><\/figure>$/);
+  assert.match(html, /<\/div><\/div><\/figure>$/);
   assert.ok(html.includes(ICERIK));
   assert.doesNotMatch(html, /tabindex|role=|<figcaption|hoparlor|tutturma/);
   assert.doesNotMatch(cerceve({ tur: 'ekran' }), /__baslik|aria-label/);

@@ -5,12 +5,14 @@
      <div class="as-aygit__govde"><div class="as-aygit__ic">içerik</div></div>
    </figure>
 
-   İçerik küçültülmez: doğal boyunda durur, çerçeve ona sarılır. Gövdeye `overflow: hidden` verilmez (yapışkan
-   satırlar ve odak halkaları bozulur). Süs parçaları (ayak, hoparlör, bant) `aria-hidden` taşır. */
+   Tek çerçeve dili: ince koyu kasa (6 px), 14 px köşe, tek yumuşak gölge; ayak ve boyun yoktur. Telefon aynı kasadır,
+   üstünde hoparlör şeridi vardır. İçerik küçültülmez: doğal boyunda durur, çerçeve ona sarılır. Kasanın köşesinden
+   içerik taşmaz: `overflow: clip` (`hidden` değil: kaydırma kabı olmaz, yapışkan satırlar bozulmaz). Süs parçaları
+   (hoparlör, bant) `aria-hidden` taşır. */
 
 .as-aygit {
   --aygit-cerceve: var(--as-cerceve);
-  --aygit-kalinlik: 0.75rem;
+  --aygit-kalinlik: 0.375rem; /* 6 px: ekran ve telefon aynı kasa */
   --aygit-kose: var(--as-kose-lg);
   --aygit-bosluk: 0rem;
   --aygit-en-cok: var(--as-sayfa);
@@ -74,32 +76,26 @@
 
 /* ------------------------------------------------------------------ ekran */
 
-/* Koyu görünümde çerçeve zeminle karışmasın: dışında ince açık çizgi (--as-cerceve-cizgi; açıkta saydam). */
+/* Gövde taşanı keser: kare köşeli içerik (başlık çubuğu, görsel, canlı örnek) kasanın yuvarlak köşesine binmez;
+   içeriğin köşesi kendiliğinden kasanın iç eğrisini (14 - 6 = 8 px) izler. Koyu görünümde kasa zeminle karışmasın:
+   dışında ince açık çizgi (--as-cerceve-cizgi; açıkta saydam). */
 .as-aygit--ekran > .as-aygit__govde {
+  overflow: clip;
   box-shadow:
     0 0 0 1px var(--as-cerceve-cizgi),
-    var(--as-kot-2);
+    var(--as-kot-3);
 }
 
-/* İçeriğin köşesi kenarın iç eğrisini izler; kare kalsaydı ince kenarın köşesini örterdi. */
-.as-aygit--ekran .as-aygit__baslik,
-.as-aygit--ekran .as-aygit__ic {
-  border-radius: calc(var(--aygit-kose) - var(--aygit-kalinlik));
+/* Kenara dayalı görsel bağlantısının odak halkası içe çizilir: dışı kesilirdi. */
+.as-aygit--ekran .as-aygit__ic > a:focus-visible,
+.as-aygit--ekran .as-aygit__ic :is(.as-ekran, .as-buyut) > a:focus-visible {
+  outline-offset: -5px;
 }
 
-.as-aygit--ekran .as-aygit__baslik {
-  border-end-start-radius: 0;
-  border-end-end-radius: 0;
-}
-
-.as-aygit--ekran .as-aygit__baslik + .as-aygit__ic {
-  border-start-start-radius: 0;
-  border-start-end-radius: 0;
-}
-
+/* İsteğe bağlı ince üst çubuk (`baslik`). */
 .as-aygit__baslik {
   max-width: none;
-  padding: var(--as-bosluk-2) var(--as-bosluk-4);
+  padding: var(--as-bosluk-1) var(--as-bosluk-4);
   border-bottom: 1px solid var(--as-cizgi);
   background: var(--as-arac);
   font-size: var(--as-boy-3);
@@ -108,35 +104,10 @@
   text-align: start;
 }
 
-/* Boyun ve ayak. */
-.as-aygit__ayak {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.as-aygit__ayak::before {
-  content: "";
-  width: 4.5rem;
-  height: 1.5rem;
-  background: var(--as-cizgi-koyu);
-}
-
-.as-aygit__ayak::after {
-  content: "";
-  width: 12rem;
-  height: 0.5rem;
-  border-radius: var(--as-kose-md) var(--as-kose-md) 2px 2px;
-  background: var(--aygit-cerceve);
-  box-shadow: 0 0 0 1px var(--as-cerceve-cizgi);
-}
-
 /* ------------------------------------------------------------------ telefon */
 
 .as-aygit--telefon {
   --aygit-genislik: 17.5rem; /* 280 px; 260-320 arasında kalır */
-  --aygit-kalinlik: 0.5rem;
-  --aygit-kose: 2rem;
   --aygit-bosluk: 0.75rem;
 
   width: clamp(16.25rem, var(--aygit-genislik), 20rem);
@@ -144,16 +115,16 @@
 }
 
 .as-aygit--telefon > .as-aygit__govde {
-  padding: 1rem 0 0.25rem; /* üstte hoparlör çizgisinin yeri */
+  padding-top: 1rem; /* hoparlör şeridi */
   background: var(--aygit-cerceve);
   box-shadow:
     0 0 0 1px var(--as-cerceve-cizgi),
-    var(--as-kot-2);
+    var(--as-kot-3);
 }
 
 .as-aygit__hoparlor {
   position: absolute;
-  top: 0.25rem;
+  top: 0.3125rem;
   left: 50%;
   width: 3.5rem;
   height: 0.3125rem;
@@ -167,21 +138,21 @@
   min-height: 30rem;
   max-height: 32rem;
   overflow-y: auto;
-  border-radius: 1.125rem;
+  border-radius: calc(var(--aygit-kose) - var(--aygit-kalinlik));
   overflow-wrap: break-word;
   scrollbar-width: thin;
 }
 
-/* `kaydir={false}`: telefon içerik kadar uzar. */
+/* `kaydir={false}`: telefon içerik kadar uzar; kare köşeli içerik yuvarlak köşeden taşmaz. */
 .as-aygit--uzar .as-aygit__ic {
   max-height: none;
-  overflow-y: visible;
+  overflow: clip;
 }
 
 /* Halka ekranın içine çizilir: dışındaki koyu çerçevede görünmezdi. */
 .as-aygit__ic:focus-visible {
   outline-offset: -5px;
-  border-radius: 1.125rem;
+  border-radius: calc(var(--aygit-kose) - var(--aygit-kalinlik));
 }
 
 /* ------------------------------------------------------------------ kâğıt */
@@ -283,6 +254,8 @@
   width: 100%;
 }
 
+/* Yan yana: ekranın ve telefonun kasaları aynı alt çizgide durur; görünür adlar (`adGorunur`) altta ayrı satırdadır,
+   biri adlı öbürü adsız olsa da alt kenarlar kaymaz. */
 @media (min-width: 82.5rem) {
   .as-sahne {
     grid-template-columns: minmax(0, 1fr) auto;
@@ -290,15 +263,23 @@
     max-width: 82.5rem;
     padding-inline: var(--as-bosluk-5);
   }
+
+  .as-sahne > .as-aygit {
+    display: grid;
+    grid-row: span 2;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    align-items: end;
+    align-self: stretch;
+  }
+
+  .as-sahne > .as-aygit > .as-aygit__ad {
+    align-self: start;
+  }
 }
 
 /* ------------------------------------------------------------------ dar ekran */
-
-@media (max-width: 63.99rem) {
-  .as-aygit--ekran {
-    --aygit-kalinlik: 0.5rem;
-  }
-}
 
 /* Telefon boyu: ekran ince bir kenara iner, telefon çerçevesiz bir karta döner. */
 @media (max-width: 39.99rem) {
@@ -312,7 +293,6 @@
     box-shadow: none;
   }
 
-  .as-aygit__ayak,
   .as-aygit__hoparlor {
     display: none;
   }
@@ -334,8 +314,8 @@
   .as-aygit--telefon .as-aygit__ic {
     min-height: 0;
     max-height: none;
-    overflow-y: visible;
-    border-radius: var(--as-kose-lg);
+    overflow: clip;
+    border-radius: calc(var(--aygit-kose) - var(--aygit-kalinlik));
   }
 
   .as-aygit--kagit {
@@ -352,7 +332,7 @@
   .as-aygit--telefon .as-aygit__ic {
     min-height: 0;
     max-height: none;
-    overflow-y: visible;
+    overflow: clip;
   }
 }
 
@@ -376,6 +356,10 @@
     border-radius: 0;
     box-shadow: none;
     aspect-ratio: auto;
+  }
+
+  .as-aygit--ekran > .as-aygit__govde {
+    box-shadow: none;
   }
 
   .as-aygit__baslik {
@@ -415,15 +399,6 @@
     border-bottom-color: CanvasText;
   }
 
-  .as-aygit__ayak::before {
-    border-inline: 2px solid CanvasText;
-  }
-
-  .as-aygit__ayak::after {
-    border: 2px solid CanvasText;
-    box-shadow: none;
-  }
-
   .as-aygit__hoparlor {
     height: 0;
     border-top: 3px solid CanvasText;
@@ -448,7 +423,7 @@
      eğrisine oturur. */
   .as-aygit--telefon .as-aygit__ic {
     border-top: 1px solid CanvasText;
-    border-radius: 1.875rem;
+    border-radius: calc(var(--aygit-kose) - 2px);
   }
 }
 
@@ -456,7 +431,6 @@
 
 /* Süsler basılmaz; içerik tam boyuyla, ince bir çizgi içinde basılır. */
 @media print {
-  .as-aygit__ayak,
   .as-aygit__hoparlor,
   .as-aygit__tutturma,
   .as-aygit__baslik {
@@ -470,9 +444,10 @@
     background: none;
     box-shadow: none;
     aspect-ratio: auto;
+    overflow: visible;
   }
 
-  .as-aygit--telefon .as-aygit__ic {
+  .as-aygit .as-aygit__ic {
     min-height: 0;
     max-height: none;
     overflow: visible;
