@@ -454,3 +454,19 @@ test('form: açılır listede paketin oku, alanlar arası 24 px; robot sözü ku
     assert.equal(hex((await stil(s, '#ad', ['borderTopColor']))[0].borderTopColor), tonlar('acik')['--as-engel'], 'hatalı kenar üstündeyken de kalır');
   });
 });
+
+test('yazdırma: düğme basılmaz, kart ve tablo satırı bölünmez, koyu seçiliyken de açık renk', { skip: atla }, async () => {
+  const govde =
+    '<main class="as-bolum"><h2>Başlık</h2><div class="as-kagit"><p>Kart</p><p><a class="as-dugme" href="#a">Tarayıcıda aç</a></p></div>' +
+    '<figure class="as-ekran"><img src="/ornek/gorsel.svg" alt="x" loading="lazy" width="56" height="40"></figure><table class="as-tablo"><tbody><tr><td>x</td></tr></tbody></table></main>';
+  await ac(govde, async (s) => {
+    await s.emulateMedia({ media: 'print' });
+    assert.equal(await s.locator('.as-dugme').isVisible(), false);
+    for (const secici of ['figure', '.as-kagit', 'tr']) assert.equal((await stil(s, secici, ['breakInside']))[0].breakInside, 'avoid', secici);
+    assert.equal((await stil(s, 'h2', ['breakAfter']))[0].breakAfter, 'avoid');
+    assert.equal(hex((await stil(s, 'body', ['color']))[0].color), tonlar('acik')['--as-metin']);
+    await s.evaluate(() => dispatchEvent(new Event('beforeprint')));
+    assert.equal(await s.locator('img').evaluate((g) => g.loading), 'eager');
+    assert.ok((await s.pdf()).length > 1000);
+  }, { koyu: true, betik: ['yazdir.js'] });
+});

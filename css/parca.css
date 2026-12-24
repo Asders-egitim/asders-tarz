@@ -1960,14 +1960,40 @@ select.as-girdi {
 }
 
 @media print {
+  /* Kâğıtta basılacak düğme yoktur: silik bir kutu olarak çıkardı. */
   .as-ustbilgi,
   .as-altbilgi,
   .as-ustserit,
+  .as-dugme,
   .as-dugmeler,
   .as-tema,
   .as-altbilgi__tema,
   .as-buyut__soz {
     display: none;
+  }
+
+  /* Görsel, kart ve tablo satırı iki sayfaya bölünmez; başlık metninden kopmaz. */
+  figure,
+  .as-kagit,
+  tr {
+    break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+
+  .as-icindekiler {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .as-tablo-kap {
+    overflow: visible;
   }
 
   .as-bolum,

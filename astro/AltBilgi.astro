@@ -3,6 +3,7 @@
 // Şeritte 48 kare vardır; CSS ekrana göre 12, 24 ya da 48'ini tam kare olarak çizer.
 // İmza cümlesi `imza` yuvasına yazılır (içinde üst markaya bağlantı olur). `tema` yuvası: "Açık renk / Koyu renk"
 // düğmesi (TemaDugmesi.astro); yuva boşsa hiçbir şey eklenmez.
+// Alt bilgi her sayfada olduğu için yazdırma betiğini (js/yazdir.js) de o yükler.
 interface Baglanti {
   ad: string;
   href: string;
@@ -52,3 +53,7 @@ const { sutunlar, telif, ad = "Alt bilgi" } = Astro.props;
     </div>
   </div>
 </footer>
+
+<script>
+  import "../js/yazdir.js";
+</script>
