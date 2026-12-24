@@ -4,6 +4,8 @@
 // dar, ya da yatay telefon) bağlantının sözü "Tamamını gör"dür ve pencere sığdırılmış açılır; bunun için
 // çağrıda bir şey değişmez (söz CSS'te, açılış buyut-istemci.ts'te). Betik yoksa bağlantı görsele gider. Küçük görsel varsayılan yuvaya (img ya da picture), görsel altı yazısı `altyazi` yuvasına.
 // CSP: satır içi betik yok; kullanan site vite.build.assetsInlineLimit = 0 ile derlemeli.
+import Simge from "./Simge.astro";
+
 interface Props {
   /** Büyük görselin adresi. */
   href: string;
@@ -45,7 +47,7 @@ const darAd = etiket === undefined ? adlandir(tamaminiGor) : undefined;
 <figure class="as-ekran as-buyut" data-buyut>
   <a href={href} aria-label={baglantiAdi || undefined} data-dar-etiket={darAd}>
     <slot />
-    <span class="as-buyut__soz"><span class="as-buyut__genis">{buyut}</span><span class="as-buyut__dar">{tamaminiGor}</span></span>
+    <span class="as-buyut__soz"><Simge ad="buyut" /><span class="as-buyut__genis">{buyut}</span><span class="as-buyut__dar">{tamaminiGor}</span></span>
   </a>
   {Astro.slots.has("altyazi") && <figcaption><slot name="altyazi" /></figcaption>}
   <dialog class="as-pencere" aria-label={ad}>

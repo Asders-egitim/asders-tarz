@@ -313,3 +313,35 @@ test('not: şerit düz iner; menü yazısı adla aynı hizada', { skip: atla }, 
   const [menu] = await ac(govde, (s) => stil(s, '.as-menu a', ['borderTopWidth', 'borderBottomWidth', 'borderTopColor']));
   assert.deepEqual(menu, { borderTopWidth: '3px', borderBottomWidth: '3px', borderTopColor: 'rgba(0, 0, 0, 0)' });
 });
+
+const simge = await bilesen(oku('astro/Simge.astro'), 'Simge');
+
+test('simge: 24 px, sözün solunda 8 px, yazının renginde; zorlanmış renkte de görünür', { skip: atla }, async () => {
+  const govde =
+    `<p id="duz">${simge({ ad: 'bilgi' })}Bilgi</p><button class="as-dugme">${simge({ ad: 'yazici' })}<span>Yazdır</span></button>` +
+    `<p class="as-simgeli" style="max-width:14rem">${simge({ ad: 'kilit' })}<span>Bilgileriniz bu bilgisayarda kalır, dışarı gitmez.</span></p>`;
+  for (const zorlu of ['none', 'active']) {
+    const olcum = await ac(govde, (s) =>
+      s.$$eval('.as-simge', (hepsi) =>
+        hepsi.map((o) => {
+          const k = o.getBoundingClientRect();
+          const soz = document.createRange();
+          soz.selectNodeContents(o.nextSibling);
+          const ilk = soz.getClientRects()[0];
+          return {
+            boy: [k.width, k.height],
+            aralik: Math.round(ilk.left - k.right),
+            ortaFarki: Math.abs((k.top + k.bottom) / 2 - (ilk.top + ilk.bottom) / 2),
+            renk: getComputedStyle(o).stroke === getComputedStyle(o.parentElement).color,
+            gorunur: getComputedStyle(o).stroke !== getComputedStyle(document.body).backgroundColor,
+          };
+        }),
+      ),
+      { ek: { forcedColors: zorlu } },
+    );
+    for (const [i, o] of olcum.entries()) {
+      assert.deepEqual([o.boy, o.aralik, o.renk, o.gorunur], [[24, 24], 8, true, true], `${zorlu} ${i}`);
+      assert.ok(o.ortaFarki <= 3, `${zorlu} ${i}: ${o.ortaFarki} px`);
+    }
+  }
+});

@@ -1319,6 +1319,7 @@
 .as-buyut__soz {
   display: inline-flex;
   align-items: center;
+  gap: var(--as-bosluk-2);
   min-height: 2.75rem;
 }
 

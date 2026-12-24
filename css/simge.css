@@ -1,0 +1,29 @@
+/* ASDers ortak tarzı: simge (astro/Simge.astro, Lucide çizimleri). 24 px, çizgi 2 px, yazının rengi. Hep sözün
+   solunda, sözle arasında 8 px; sözsüz simge yoktur. Rengi `currentColor` olduğu için koyu görünümde ve Windows
+   karşıtlık temalarında yanındaki sözle birlikte döner. */
+
+.as-simge {
+  display: inline-block;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-inline-end: var(--as-bosluk-2);
+  vertical-align: -0.375em;
+}
+
+/* Aralığı kabı veriyorsa simge kendi boşluğunu bırakmaz (8 px iki kez sayılmasın). */
+:is(.as-dugme, .as-simgeli, .as-buyut__soz) > .as-simge {
+  margin: 0;
+}
+
+/* Simgeli satır: söz iki satıra taşarsa simge ilk satırda kalır. <p class="as-simgeli"><svg/><span>Söz</span></p> */
+.as-simgeli {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--as-bosluk-2);
+}
+
+.as-simgeli > .as-simge {
+  margin-block-start: 0.15em;
+  margin-block-start: calc((1lh - 1.5rem) / 2);
+}

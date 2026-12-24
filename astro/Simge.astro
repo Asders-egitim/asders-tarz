@@ -1,0 +1,20 @@
+---
+// Bir simge (stil css/simge.css, çizimler simgeler.ts). 24 px, çizgi 2 px, rengi yazınınki (`currentColor`).
+// Süs değil yön gösterir ve hep bir sözün solunda durur: sözsüz simge yoktur, bu yüzden ekran okuyucudan
+// gizlidir (`aria-hidden`); anlamı yanındaki söz taşır. Düğmede ve `.as-simgeli` satırında aralığı kap verir
+// (8 px), düz metinde simge kendi 8 px'ini bırakır.
+import { SIMGELER, type SimgeAdi } from "./simgeler.ts";
+
+interface Props {
+  ad: SimgeAdi;
+  class?: string;
+}
+
+const { ad, class: sinif } = Astro.props;
+const yollar: readonly string[] | undefined = SIMGELER[ad];
+if (!yollar) throw new Error(`Simge: "${ad}" yok. Olanlar: ${Object.keys(SIMGELER).join(", ")}`);
+---
+
+<svg class:list={["as-simge", sinif]} viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {yollar.map((d) => <path d={d} />)}
+</svg>
