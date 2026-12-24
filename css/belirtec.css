@@ -42,7 +42,7 @@
 
   /* ---- Vurgu. Ürün dosyası yalnız bu dördünü değiştirir. Öntanım: mürekkep (ASDers nötrdür). */
   --as-vurgu: #131a25;
-  --as-vurgu-koyu: #000000;
+  --as-vurgu-koyu: #34435e; /* üstüne gelinen düğme ve gidilmiş bağlantı: mürekkepten gözle ayrılır (1,76:1) */
   --as-vurgu-zemin: #e2e8f1;
   --as-vurgu-ustu: #ffffff;
 
@@ -130,6 +130,14 @@
   --as-bosluk-8: 4rem;
   --as-bosluk-9: 6rem;
 
+  /* ---- Kartın iç boşluğu: tek ölçü. Ürün ve form kartı (.as-kagit--genis-ic) geniş ekranda 32 px. */
+  --as-bosluk-kart: var(--as-bosluk-5);
+  --as-bosluk-kart-genis: var(--as-bosluk-6);
+
+  /* ---- Çizginin iki türü: ince olan ayırır (--as-cizgi), kalın olan seçileni gösterir (--as-vurgu). */
+  --as-hat-ayirir: 1px;
+  --as-hat-secili: 3px;
+
   /* ---- Yerleşim. Tek eksen, ortalı. */
   --as-sayfa: 72rem;
   --as-sayfa-dar: 46rem;
@@ -137,7 +145,7 @@
   --as-kenar-boslugu: clamp(1rem, 4vw, 2.5rem);
 
   /* ---- Hareket. Kontrol hızlı cevap verir; düzlem daha ağır kayar. */
-  --as-sure-hizli: 110ms;
+  --as-sure-hizli: 150ms;
   --as-sure: 180ms;
   --as-yay: cubic-bezier(0.2, 0, 0, 1);
   --as-basma: 1px;
@@ -168,7 +176,7 @@
     --as-soluk: #b6bfd0;
 
     --as-vurgu: #d5ddeb;
-    --as-vurgu-koyu: #eef2f9;
+    --as-vurgu-koyu: #9fb0d0;
     --as-vurgu-zemin: #2a3449;
     --as-vurgu-ustu: #121826;
 

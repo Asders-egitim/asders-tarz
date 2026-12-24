@@ -46,7 +46,7 @@
       "belirtec": "--as-arac-2",
       "acik": "#ecf0f6",
       "koyu": "#111722",
-      "gorev": "İkinci araç zemini: üst marka şeridi, tablonun çift satırı."
+      "gorev": "İkinci araç zemini: üst marka şeridi."
     },
     {
       "belirtec": "--as-kagit",
@@ -104,8 +104,8 @@
     },
     {
       "belirtec": "--as-vurgu-koyu",
-      "acik": "#000000",
-      "koyu": "#eef2f9",
+      "acik": "#34435e",
+      "koyu": "#9fb0d0",
       "gorev": "Üstüne gelinen ve gidilmiş bağlantı."
     },
     {

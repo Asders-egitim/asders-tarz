@@ -65,7 +65,7 @@ Kaynak `css/belirtec.css`. Bu tablo ondan üretildi. Kullanan taraf ham değeri 
 |---|---|---|---|
 | `--as-masa` | `#cfd8e4` | `#0b0f17` | masa zemini; yalnız ilk ekran ve kapanış |
 | `--as-arac` | `#f3f6fb` | `#151b27` | üst bilgi, şerit, alt bilgi |
-| `--as-arac-2` | `#ecf0f6` | `#111722` | üst marka şeridi, tablonun çift satırı |
+| `--as-arac-2` | `#ecf0f6` | `#111722` | üst marka şeridi |
 | `--as-kagit` | `#ffffff` | `#1c2332` | okunan her şeyin zemini |
 | `--as-kagit-gomuk` | `#f1f5fa` | `#141a26` | kâğıtta gömük yüzey, kapalı düğme |
 | `--as-cizgi-ince` | `#e0e4eb` | `#2b3447` | kabuğun çizgisi |
@@ -76,7 +76,7 @@ Kaynak `css/belirtec.css`. Bu tablo ondan üretildi. Kullanan taraf ham değeri 
 | `--as-soluk` | `#464d58` | `#b6bfd0` | ikincil yazı; masada kullanılmaz |
 | `--as-renk-ustu` | `#1b1f24` | aynı | kimlik renginin üstündeki yazı |
 | `--as-vurgu` | `#131a25` | `#d5ddeb` | ana eylem, bağlantı, odak |
-| `--as-vurgu-koyu` | `#000000` | `#eef2f9` | vurgunun üstüne gelinen hâli |
+| `--as-vurgu-koyu` | `#34435e` | `#9fb0d0` | vurgunun üstüne gelinen hâli ve gidilmiş bağlantı |
 | `--as-vurgu-zemin` | `#e2e8f1` | `#2a3449` | not, rozet, seçili zemin |
 | `--as-vurgu-ustu` | `#ffffff` | `#121826` | vurgu dolgusunun üstündeki yazı |
 | `--as-olur` | `#177431` | `#74e79f` | olur: kenar ve nokta |
@@ -136,11 +136,15 @@ Kaynak `css/belirtec.css`. Bu tablo ondan üretildi. Kullanan taraf ham değeri 
 | `--as-bosluk-7` | `3rem` | aynı | boşluk basamağı 7 |
 | `--as-bosluk-8` | `4rem` | aynı | boşluk basamağı 8 |
 | `--as-bosluk-9` | `6rem` | aynı | boşluk basamağı 9 |
+| `--as-bosluk-kart` | `var(--as-bosluk-5)` | aynı | kartın iç boşluğu |
+| `--as-bosluk-kart-genis` | `var(--as-bosluk-6)` | aynı | ürün ve form kartı, 60rem ve üstü |
+| `--as-hat-ayirir` | `1px` | aynı | ayıran çizgi (`--as-cizgi` ile) |
+| `--as-hat-secili` | `3px` | aynı | seçileni gösteren çizgi (`--as-vurgu` ile) |
 | `--as-sayfa` | `72rem` | aynı | geniş içerik genişliği |
 | `--as-sayfa-dar` | `46rem` | aynı | okuma genişliği |
 | `--as-olcu` | `35rem` | aynı | satır uzunluğu |
 | `--as-kenar-boslugu` | `clamp(1rem, 4vw, 2.5rem)` | aynı | sayfanın yan boşluğu |
-| `--as-sure-hizli` | `110ms` | aynı | kontrolün cevabı |
+| `--as-sure-hizli` | `150ms` | aynı | kontrolün cevabı |
 | `--as-sure` | `180ms` | aynı | açılıp kapanan düzlem |
 | `--as-yay` | `cubic-bezier(0.2, 0, 0, 1)` | aynı | hareket eğrisi |
 | `--as-basma` | `1px` | aynı | basılan düğmenin inişi |

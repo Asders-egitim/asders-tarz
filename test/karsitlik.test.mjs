@@ -1,7 +1,7 @@
 // Belirteçlerin karşıtlık ölçümü. Değer değişince bu test yeniden ölçer; tutmuyorsa değer yanlıştır.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { cekirdek, oran, temalar, urunler } from './renk.mjs';
+import { cekirdek, oku, oran, temalar, urunler } from './renk.mjs';
 
 function olc(baslik, degerler, on, arka, esik) {
   test(`${baslik}: ${on} / ${arka} >= ${esik}:1`, () => {
@@ -27,10 +27,13 @@ const NOTR = [
   ['kenar', ['kagit', 'kagit-gomuk', 'arac', 'arac-2', 'masa'], 3],
   ['cizgi-koyu', ['kagit'], 3],
   ['engel', ['kagit'], 3],
+  // Basılı satır ve seçenek (--as-cizgi-ince zemin); alt bilgide seçili tema (mürekkep zemin, kâğıt yazı).
+  ['metin', ['cizgi-ince'], 7],
+  ['kagit', ['metin'], 7],
 ];
 /** Vurgu dörtlüsü: her ürün dosyasında ayrıca ölçülür (düğme zemini ve bağlantı rengi olarak ayrı ayrı). */
 const VURGULU = [
-  ['vurgu-ustu', ['vurgu', 'vurgu-koyu'], 4.5], // birincil düğme, seçili tema, adım numarası
+  ['vurgu-ustu', ['vurgu', 'vurgu-koyu'], 4.5], // birincil düğme, adım numarası
   ['vurgu', ['kagit', 'kagit-gomuk', 'arac', 'arac-2'], 4.5], // bağlantı, ürün adı
   ['vurgu', ['masa'], 3], // odak halkası
   ['vurgu-koyu', ['kagit', 'arac'], 7], // araç zeminindeki ve gidilmiş bağlantı
@@ -71,4 +74,31 @@ test('ürün dosyaları yalnız vurgu dörtlüsünü yazar', () => {
     for (const tema of ['acik', 'koyu']) assert.deepEqual(Object.keys(urun[tema]).sort(), dortlu, `${urun.ad}, ${tema}`);
     assert.deepEqual(urun.kagit, {}, `${urun.ad}: kâğıt adasını yumuşatan yalnız belirtec.css`);
   }
+});
+
+// Üstüne gelinen ASDers düğmesi gözle ayrılır (0.4.0'da mürekkep ile siyah 1,20:1 idi); iki görünümde de.
+for (const urun of urunler.filter((u) => u.ad === 'asders')) {
+  for (const tema of ['acik', 'koyu']) {
+    test(`asders, ${tema}: düğmenin üstünde hâli durağandan en az 1,5:1 ayrılır`, () => {
+      const d = temalar(urun)[tema];
+      assert.ok(oran(d['--as-vurgu'], d['--as-vurgu-koyu']) >= 1.5);
+      assert.ok(oran(temalar({ acik: {}, koyu: {} })[tema]['--as-vurgu'], temalar({ acik: {}, koyu: {} })[tema]['--as-vurgu-koyu']) >= 1.5);
+    });
+  }
+}
+
+// Koyu görünümde kart kenarı (--as-cizgi) zeminde erimez: kâğıt, araç ve masa bandında en az 1,6:1.
+for (const z of ['kagit', 'arac', 'masa']) {
+  test(`koyu: kart kenarı ${z} zemininde en az 1,6:1`, () => {
+    const d = temalar({ acik: {}, koyu: {} }).koyu;
+    assert.ok(oran(d['--as-cizgi'], d[`--as-${z}`]) >= 1.6);
+  });
+}
+
+test('geçiş süresi belirteci 100-200 ms; hareketi azaltta sıfır', () => {
+  const css = oku('css/belirtec.css');
+  const sure = Number.parseInt(cekirdek.acik['--as-sure-hizli'], 10);
+  assert.ok(sure >= 100 && sure <= 200, `${sure} ms`);
+  assert.ok(Number.parseInt(cekirdek.acik['--as-sure'], 10) <= 200);
+  assert.match(css, /prefers-reduced-motion: reduce\) \{\s*:root \{\s*--as-sure-hizli: 0ms;\s*--as-sure: 0ms;/);
 });

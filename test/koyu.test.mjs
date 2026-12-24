@@ -16,7 +16,7 @@ const cssDosyalari = readdirSync(new URL('css/', kok), { recursive: true })
 /* ---------------------------------------------------------------- belirteçler */
 
 /** Renk olmayan belirteç aileleri. Yeni bir renk eklenip koyusu unutulursa aşağıdaki test kırılır. */
-const RENK_DEGIL = /^--as-(kose|yazi|boy|satir|bosluk|sayfa|olcu|kenar-boslugu|sure|yay|basma|odak-boslugu)/;
+const RENK_DEGIL = /^--as-(kose|yazi|boy|satir|bosluk|sayfa|olcu|kenar-boslugu|sure|yay|basma|odak-boslugu|hat)/;
 /** Temayla bilerek değişmeyenler: kimlik renkleri ve üstündeki yazı; odak halkası `--as-vurgu`yu izler. */
 const SABIT = /^--as-(renk-ustu|kimlik-\d+|odak)$/;
 

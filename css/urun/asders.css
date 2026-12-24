@@ -3,7 +3,7 @@
 :root,
 :root[data-tema="koyu"] .as-aygit--kagit > .as-aygit__govde {
   --as-vurgu: #131a25;
-  --as-vurgu-koyu: #000000;
+  --as-vurgu-koyu: #34435e;
   --as-vurgu-zemin: #e2e8f1;
   --as-vurgu-ustu: #ffffff;
 }
@@ -11,7 +11,7 @@
 @media screen {
   :root[data-tema="koyu"] {
     --as-vurgu: #d5ddeb;
-    --as-vurgu-koyu: #eef2f9;
+    --as-vurgu-koyu: #9fb0d0;
     --as-vurgu-zemin: #2a3449;
     --as-vurgu-ustu: #121826;
   }
