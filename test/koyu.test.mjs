@@ -255,3 +255,11 @@ test('tarz.json ve TASARIM-DILI tablosu CSS’teki iki değeri gösterir', () =>
     assert.equal(k === 'aynı' ? a : k.slice(1, -1), koyu(ad), ad);
   }
 });
+
+test('örnek sayfaların renk listesi CSS’teki iki değeri yazar', () => {
+  for (const sayfa of ['ornek/index.html', 'ornek/asders.html']) {
+    const satirlar = [...oku(sayfa).matchAll(/<code>(--as-[\w-]+)<\/code><span>açık (#[0-9a-f]{6})<\/span><span>koyu (#[0-9a-f]{6})<\/span>/g)];
+    assert.ok(satirlar.length > 20, sayfa);
+    for (const [, ad, a, k] of satirlar) assert.deepEqual([a, k], [cekirdek.acik[ad], cekirdek.koyu[ad]], `${sayfa}: ${ad}`);
+  }
+});
