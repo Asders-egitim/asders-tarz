@@ -1,6 +1,17 @@
 /* ASDers ortak tarzı: parçalar. Hepsi `as-` önekli sınıf; React'te de Astro'da da aynı çalışır.
    Bir türev yeni kural yazmaz, değişken değiştirir (ör. .as-dugme--birincil yalnız --dugme-* atar). */
 
+/* Her kontrol aynı hızda cevap verir (150 ms; hareketi azaltta 0). Bağlantılar temel.css'te, düğme aşağıda. */
+.as-tema__secenek,
+.as-sss summary,
+.as-girdi {
+  transition:
+    background-color var(--as-sure-hizli) var(--as-yay),
+    border-color var(--as-sure-hizli) var(--as-yay),
+    color var(--as-sure-hizli) var(--as-yay),
+    text-decoration-color var(--as-sure-hizli) var(--as-yay);
+}
+
 /* ------------------------------------------------------------------ yerleşim */
 
 .as-sayfa {
@@ -614,7 +625,8 @@
   max-width: none;
   padding: var(--as-bosluk-4) var(--as-bosluk-5);
   border-inline-start: 4px solid var(--as-vurgu);
-  border-radius: var(--as-kose-md);
+  /* Şerit düz iner: köşede kıvrılmaz. */
+  border-radius: 0 var(--as-kose-md) var(--as-kose-md) 0;
   background: var(--as-vurgu-zemin);
   color: var(--as-metin);
 }
@@ -752,7 +764,8 @@
   align-items: center;
   min-height: 2.75rem;
   padding-inline: var(--as-bosluk-2);
-  border-bottom: 3px solid transparent;
+  /* Üstte de aynı saydam kenar: yalnız altta olsaydı yazı 1,5 px yukarı kayar, adla aynı çizgide durmazdı. */
+  border-block: var(--as-hat-secili) solid transparent;
   color: var(--as-metin);
   font-size: var(--as-boy-3);
   font-weight: 500;
@@ -808,7 +821,7 @@
 
   /* Satır tam 44 px; menü yazısı 24 px'lik ad yazısıyla aynı taban çizgisine iner. */
   .as-ustbilgi__ic--sigdir .as-menu a {
-    padding-block-start: var(--as-bosluk-1);
+    padding-block-start: calc(var(--as-bosluk-1) - var(--as-hat-secili)); /* üstteki saydam kenar payı */
     vertical-align: top;
   }
 }
@@ -876,7 +889,7 @@
     margin-inline: -3px;
     padding-inline: 3px;
     /* Dikey boşluk olmadığı için seçili çizgisi kutunun dibinde satır çizgisine değerdi: sözün altında durur. */
-    border-bottom: 0;
+    border-block: 0;
     text-underline-offset: 0.5em;
     text-decoration-thickness: 3px;
   }
@@ -975,7 +988,7 @@
 }
 
 .as-ustbilgi--ustte .as-menu a {
-  border-bottom: 0;
+  border-block: 0;
   font-weight: 400;
   text-underline-offset: 0.5em;
   text-decoration-thickness: 3px;
@@ -988,26 +1001,6 @@
 .as-ustbilgi--ustte .as-menu a[aria-current] {
   font-weight: 600;
   text-decoration-color: var(--as-metin);
-}
-
-/* Alçak satırda "Açık renk / Koyu renk" çerçevesiz ve dolgusuzdur: dolu kutu 44 px'lik satırın iki kenarına
-   yapışırdı. Geçerli seçenek ✓ ile bellidir (ve `aria-pressed`); basma hedefi 44 px kalır. */
-.as-ustbilgi--ustte .as-tema {
-  border: 0;
-  background: none;
-}
-
-.as-ustbilgi--ustte .as-tema .as-tema__secenek {
-  padding-inline: var(--as-bosluk-1);
-  background: none;
-  color: var(--as-metin);
-  font-weight: 500;
-  forced-color-adjust: auto;
-}
-
-.as-ustbilgi--ustte .as-tema .as-tema__secenek:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
 }
 
 /* Büyük yakınlaştırmada (%200 ve %300: fareli ekran, 448-703 px) ürünün eylemi kaybolmaz, sığmazsa alt satıra
@@ -1046,7 +1039,8 @@
 /* ------------------------------------------------------------------ tema düğmesi */
 
 /* "Açık renk" / "Koyu renk" (astro/TemaDugmesi.astro, js/tema.js). İki seçenek de yazıyla görünür; geçerli olan
-   dolu ve işaretlidir. Betik yoksa `hidden` kalır: çalışmayan düğme gösterilmez. */
+   işaretlidir (✓). Üst bilgide her zaman çerçevesiz, alt bilgide çerçeveli ve geçerli olan dolu; rengi hep
+   mürekkeptir (ürün vurgusu değil). Betik yoksa `hidden` kalır: çalışmayan düğme gösterilmez. */
 .as-tema {
   display: inline-flex;
   flex-wrap: wrap;
@@ -1082,6 +1076,10 @@
   background: var(--as-vurgu-zemin);
 }
 
+.as-tema__secenek[aria-pressed="false"]:active {
+  background: var(--as-cizgi-ince);
+}
+
 /* İşaretin yeri her iki seçenekte ayrılır: seçim değişince düğme yerinden oynamaz. */
 .as-tema__secenek::before {
   content: "";
@@ -1095,8 +1093,8 @@
 }
 
 .as-tema__secenek[aria-pressed="true"] {
-  background: var(--as-vurgu);
-  color: var(--as-vurgu-ustu);
+  background: var(--as-metin);
+  color: var(--as-kagit);
 }
 
 .as-tema__secenek[aria-pressed="true"]::before {
@@ -1109,6 +1107,35 @@
   .as-ustserit .as-tema {
     display: none;
   }
+}
+
+/* Üst bilgide (ve üst şeritte) "Açık renk / Koyu renk" her sayfada çerçevesiz ve dolgusuzdur: dolu kutu satırın
+   en ağır ögesi olup adı ve menüyü bastırırdı. Geçerli seçenek ✓ ile bellidir (ve `aria-pressed`); basma hedefi
+   44 px kalır. Saydam kenar satırın boyunu korur; 44 px'lik ürün sayfası satırında kalkar. */
+:is(.as-ustbilgi, .as-ustserit) .as-tema {
+  border-color: transparent;
+  background: none;
+}
+
+.as-ustbilgi--ustte .as-tema {
+  border: 0;
+}
+
+:is(.as-ustbilgi, .as-ustserit) .as-tema .as-tema__secenek {
+  padding-inline: var(--as-bosluk-1);
+  background: none;
+  color: var(--as-metin);
+  font-weight: 500;
+  forced-color-adjust: auto;
+}
+
+:is(.as-ustbilgi, .as-ustserit) .as-tema .as-tema__secenek:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+:is(.as-ustbilgi, .as-ustserit) .as-tema .as-tema__secenek:active {
+  background: var(--as-cizgi-ince);
 }
 
 .as-altbilgi__tema {
@@ -1483,6 +1510,10 @@
   background: var(--as-vurgu-zemin);
 }
 
+.as-sss summary:active {
+  background: var(--as-cizgi-ince);
+}
+
 /* Soru başlık listesine girsin: <summary><h3>Soru</h3></summary>. Başlık yazısını summary'den alır. */
 .as-sss summary > :is(h2, h3, h4) {
   margin: 0;
@@ -1787,7 +1818,7 @@ textarea.as-girdi {
 
   /* Saydam kenar burada görünür olur: seçili olmayan menü ögesinin çizgisi zemine boyanır. */
   .as-menu a {
-    border-bottom-color: Canvas;
+    border-block-color: Canvas;
   }
 
   .as-menu a:hover {

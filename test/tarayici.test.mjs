@@ -247,3 +247,69 @@ test('madde imi tek ve dolu; iç içe listede de', { skip: atla }, async () => {
   assert.deepEqual(tur.map((t) => t.listStyleType), ['disc', 'disc', 'disc', 'disc']);
   assert.deepEqual(sik, [{ marginTop: '4px', lineHeight: '23.4px' }]);
 });
+
+const KONTROLLER =
+  '<a id="bag" href="#x">bağlantı</a><div class="as-ustbilgi"><ul class="as-menu"><li><a href="#m">Menü</a></li></ul>' +
+  '<div class="as-tema"><button class="as-tema__secenek" aria-pressed="true">Açık renk</button><button class="as-tema__secenek" aria-pressed="false">Koyu renk</button></div></div>' +
+  '<div class="as-altbilgi__tema"><div class="as-tema" id="alt-tema"><button class="as-tema__secenek" aria-pressed="true">Açık renk</button><button class="as-tema__secenek" aria-pressed="false">Koyu renk</button></div></div>' +
+  '<div class="as-sss"><details><summary>Soru</summary><p>Yanıt</p></details></div><input class="as-girdi" aria-label="g"><button class="as-dugme">Düğme</button>';
+const KONTROL = ['#bag', '.as-menu a', '.as-tema__secenek', '.as-sss summary', '.as-girdi', '.as-dugme'];
+
+test('her kontrolün geçişi 150 ms; hareketi azaltta 0', { skip: atla }, async () => {
+  for (const [hareket, beklenen] of [['no-preference', '0.15s'], ['reduce', '0s']]) {
+    const sureler = await ac(KONTROLLER, async (s) => {
+      const hepsi = [];
+      for (const secici of KONTROL) {
+        const [o] = await stil(s, secici, ['transitionDuration', 'transitionProperty']);
+        assert.match(o.transitionProperty, /background-color/, secici);
+        hepsi.push(...new Set(o.transitionDuration.split(', ')));
+      }
+      return hepsi;
+    }, { ek: { reducedMotion: hareket } });
+    assert.deepEqual(sureler, KONTROL.map(() => beklenen), hareket);
+  }
+});
+
+test('basılı hâl: bağlantı, menü, soru satırı ve tema seçeneği cevap verir; yalnız düğme iner', { skip: atla }, async () => {
+  await ac(KONTROLLER, async (s) => {
+    for (const secici of ['#bag', '.as-menu a', '.as-sss summary', '.as-ustbilgi .as-tema__secenek >> nth=1', '#alt-tema .as-tema__secenek >> nth=1', '.as-dugme']) {
+      const oge = s.locator(secici).first();
+      const hal = () => oge.evaluate((o) => [getComputedStyle(o).backgroundColor, getComputedStyle(o).transform]);
+      const once = await hal();
+      await oge.hover();
+      await s.waitForTimeout(250);
+      await s.mouse.down();
+      await s.waitForTimeout(250); // geçiş 150 ms
+      const basili = await hal();
+      await s.mouse.move(0, 690);
+      await s.mouse.up();
+      assert.notEqual(basili[0], once[0], `${secici}: zemin`);
+      assert.equal(basili[1] !== 'none', secici === '.as-dugme', `${secici}: iniş`);
+    }
+  }, { ek: { reducedMotion: 'no-preference' } });
+});
+
+test('tema düğmesi: üstte çerçevesiz, altta çerçeveli; geçerli seçenek mürekkeptir ve ✓ taşır', { skip: atla }, async () => {
+  for (const tema of ['acik', 'koyu']) {
+    const d = tonlar(tema);
+    const [ust, alt, secili, isaret] = await ac(KONTROLLER, async (s) => [
+      (await stil(s, '.as-ustbilgi .as-tema', ['borderTopColor', 'backgroundColor']))[0],
+      (await stil(s, '#alt-tema', ['borderTopColor']))[0],
+      await stil(s, '.as-tema__secenek[aria-pressed="true"]', ['backgroundColor', 'color']),
+      await s.$$eval('.as-tema__secenek[aria-pressed="true"]', (o) => o.map((e) => getComputedStyle(e, '::before').visibility)),
+    ], { koyu: tema === 'koyu' });
+    assert.deepEqual(ust, { borderTopColor: 'rgba(0, 0, 0, 0)', backgroundColor: 'rgba(0, 0, 0, 0)' }, tema);
+    assert.equal(hex(alt.borderTopColor), d['--as-kenar'], tema);
+    assert.deepEqual([secili[0].backgroundColor, hex(secili[0].color)], ['rgba(0, 0, 0, 0)', d['--as-metin']], tema);
+    assert.deepEqual([hex(secili[1].backgroundColor), hex(secili[1].color)], [d['--as-metin'], d['--as-kagit']], tema);
+    assert.deepEqual(isaret, ['visible', 'visible']);
+  }
+});
+
+test('not: şerit düz iner; menü yazısı adla aynı hizada', { skip: atla }, async () => {
+  const [not] = await ac('<p class="as-not">x</p>', (s) => stil(s, '.as-not', ['borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomLeftRadius', 'borderBottomRightRadius']));
+  assert.deepEqual(Object.values(not), ['0px', '8px', '0px', '8px']);
+  const govde = '<div class="as-ustbilgi"><div class="as-sayfa as-ustbilgi__ic"><a class="as-ad" href="#">ASDers</a><nav><ul class="as-menu"><li><a href="#">Menü</a></li></ul></nav></div></div>';
+  const [menu] = await ac(govde, (s) => stil(s, '.as-menu a', ['borderTopWidth', 'borderBottomWidth', 'borderTopColor']));
+  assert.deepEqual(menu, { borderTopWidth: '3px', borderBottomWidth: '3px', borderTopColor: 'rgba(0, 0, 0, 0)' });
+});

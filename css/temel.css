@@ -262,6 +262,17 @@ a {
   color: var(--as-vurgu);
   text-decoration-thickness: 0.08em;
   text-underline-offset: 0.18em;
+  transition:
+    background-color var(--as-sure-hizli) var(--as-yay),
+    border-color var(--as-sure-hizli) var(--as-yay),
+    color var(--as-sure-hizli) var(--as-yay),
+    text-decoration-color var(--as-sure-hizli) var(--as-yay);
+}
+
+/* Basılı: parmağın ya da farenin altındaki bağlantı cevap verir. :where özgüllüğü düşük tutar: düğme kendi
+   zeminini korur. */
+a:where(:active) {
+  background-color: var(--as-cizgi-ince);
 }
 
 /* Gidilmiş bağlantı bir ton koyu. :where özgüllüğü düşük tutar: düğme ve menü kendi rengini korur. */
